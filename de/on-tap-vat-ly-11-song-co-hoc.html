@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Ôn tập Vật lý 11 - Sóng cơ học</title>
+  <style>
+    /* =========================================
+       1. DESIGN TOKENS & THEME VARIABLES
+       ========================================= */
+    :root {
+      --bg-page: #f3f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #eef2f7;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --text-main: #182230;
+      --text-muted: #526071;
+      --border-color: #dce3ec;
+      --primary: #2563eb;
+      --primary-soft: #e0ecff;
+      --primary-text: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --svg-axis: #334155;
+      --svg-grid: #cbd5e1;
+      --svg-wave: #2563eb;
+      --svg-accent: #dc2626;
+      --svg-text: #0f172a;
+      --svg-bg: #f8fafc;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #151e32;
+      --bg-subtle: #1e293b;
+      --bg-header: rgba(21, 30, 50, 0.94);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #2c3a52;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --primary-text: #93c5fd;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.16);
+      --success-border: rgba(34, 197, 94, 0.45);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --danger-border: rgba(239, 68, 68, 0.45);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.4);
+      --svg-axis: #cbd5e1;
+      --svg-grid: #334155;
+      --svg-wave: #60a5fa;
+      --svg-accent: #f87171;
+      --svg-text: #f1f5f9;
+      --svg-bg: #0f172a;
+    }
+
+    /* =========================================
+       2. BASE & MOBILE-FIRST RESET
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+      font-size: 16px; /* Prevents iOS auto-zoom */
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 48px;
+      position: relative;
+    }
+
+    /* =========================================
+       3. COMPACT AUTO-HIDING TOP BAR
+       ========================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-header);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 12px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar.hidden {
+      transform: translateY(-100%);
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.05rem;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .collapsible-panel {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topbar.collapsed .collapsible-panel {
+      display: none;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 6px 4px;
+      transition: all 0.2s;
+      line-height: 1.2;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-card);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Stats & Progress */
+    .stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .score-pill {
+      color: var(--primary-text);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #60a5fa);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Utility Action Row */
+    .util-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+    }
+
+    .util-btn {
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 0 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .util-btn:active {
+      transform: scale(0.98);
+    }
+
+    .util-btn.primary-outline {
+      border-color: var(--primary);
+      color: var(--primary-text);
+      background: var(--primary-soft);
+    }
+
+    /* Filter Chips */
+    .filter-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* =========================================
+       4. MAIN CONTENT & QUESTION CARDS
+       ========================================= */
+    .content {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-banner {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary-text);
+      background: var(--primary-soft);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      margin-top: 4px;
+    }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+
+    .q-tags {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .badge.calc {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .q-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    /* SVG Diagram Container */
+    .svg-box {
+      background: var(--svg-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* MCQ Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      line-height: 1.4;
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    /* True / False Items */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tf-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tf-stmt {
+      font-size: 0.94rem;
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tf-btn {
+      min-width: 58px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 0 8px;
+    }
+
+    .tf-btn.selected-correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .tf-btn.selected-wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .tf-btn.reveal-correct {
+      border-color: var(--success);
+      color: var(--success);
+      background: var(--success-bg);
+    }
+
+    /* Short Answer */
+    .sa-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sa-input {
+      flex: 1;
+      min-height: 46px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .sa-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .sa-submit {
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Explanation Box */
+    .explain-box {
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border-left: 4px solid var(--primary);
+      background: var(--bg-subtle);
+    }
+
+    .explain-box.is-correct {
+      border-left-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .explain-box.is-wrong {
+      border-left-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .explain-title {
+      font-weight: 800;
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px dashed var(--border-color);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1e293b;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 100;
+      transition: transform 0.25s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Compact Auto-Hiding Top Bar -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <span class="brand-title">⚡ Vật lý 11: Sóng cơ học</span>
+          <span class="brand-sub" id="examSubtitle">Ôn tập KTTX 3</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="themeBtn" aria-label="Chuyển chế độ Sáng/Tối" title="Sáng / Tối">🌙</button>
+          <button class="icon-btn" id="collapseBtn" aria-label="Thu gọn/Mở rộng thanh công cụ" title="Thu gọn / Mở rộng">▲</button>
+        </div>
+      </div>
+
+      <div class="collapsible-panel">
+        <!-- 3 Exam Tabs -->
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="kttx3" role="tab">Ôn tập KTTX 3</button>
+          <button class="tab-btn" data-tab="de5" role="tab">Đề 5</button>
+          <button class="tab-btn" data-tab="de6" role="tab">Đề 6</button>
+        </div>
+
+        <!-- Live Score & Progress -->
+        <div class="stats-row">
+          <span id="progressText">Đã làm: 0/0 ý</span>
+          <span class="score-pill" id="scoreText">Đúng: 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Shuffle & Reset -->
+        <div class="util-row">
+          <button class="util-btn primary-outline" id="shuffleAllBtn">🔀 Trộn lại đề &amp; đáp án</button>
+          <button class="util-btn" id="resetBtn">↺ Làm lại</button>
+        </div>
+
+        <!-- Quick Filters -->
+        <div class="filter-scroll" id="filterBar">
+          <button class="chip active" data-filter="all">Tất cả</button>
+          <button class="chip" data-filter="unanswered">Chưa làm</button>
+          <button class="chip" data-filter="wrong">Làm sai</button>
+          <button class="chip" data-filter="tf">Đúng/Sai</button>
+          <button class="chip" data-filter="calc">Tính toán/Đồ thị</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Questions Container -->
+    <main class="content" id="questionList"></main>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================
+       1. INLINE SVG DIAGRAMS (THEME-ADAPTIVE)
+       ========================================= */
+    const SVG_DIAGRAMS = {
+      // KTTX3 Câu 30: u(cm) vs x(cm), A=6, M(2,-6), N(6,6), λ=8cm, ticks 0..20
+      kttx3_30: `
+        <svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" aria-label="Đồ thị sóng KTTX3 Câu 30">
+          <!-- Grid lines -->
+          <g stroke="var(--svg-grid)" stroke-width="0.8" stroke-dasharray="3 3">
+            <line x1="40" y1="30" x2="340" y2="30"/>
+            <line x1="40" y1="150" x2="340" y2="150"/>
+            <line x1="70" y1="25" x2="70" y2="155"/>
+            <line x1="100" y1="25" x2="100" y2="155"/>
+            <line x1="130" y1="25" x2="130" y2="155"/>
+            <line x1="160" y1="25" x2="160" y2="155"/>
+            <line x1="190" y1="25" x2="190" y2="155"/>
+            <line x1="220" y1="25" x2="220" y2="155"/>
+            <line x1="250" y1="25" x2="250" y2="155"/>
+            <line x1="280" y1="25" x2="280" y2="155"/>
+            <line x1="340" y1="25" x2="340" y2="155"/>
+          </g>
+          <!-- Axes -->
+          <line x1="40" y1="165" x2="40" y2="15" stroke="var(--svg-axis)" stroke-width="1.8"/>
+          <polygon points="40,10 36,19 44,19" fill="var(--svg-axis)"/>
+          <line x1="35" y1="90" x2="348" y2="90" stroke="var(--svg-axis)" stroke-width="1.8"/>
+          <polygon points="353,90 344,86 344,94" fill="var(--svg-axis)"/>
+          <!-- Wave: u = -6 sin(pi*x/4) => x=0:0, x=2:-6(y=150), x=4:0, x=6:+6(y=30), x=8:0, x=10:-6, x=12:0, x=14:+6, x=16:0 -->
+          <path d="M 40 90 C 51 128, 59 150, 70 150 C 81 150, 89 128, 100 90 C 111 52, 119 30, 130 30 C 141 30, 149 52, 160 90 C 171 128, 179 150, 190 150 C 201 150, 209 128, 220 90 C 231 52, 239 30, 250 30 C 261 30, 269 52, 280 90"
+                fill="none" stroke="var(--svg-wave)" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Points M & N -->
+          <circle cx="70" cy="150" r="4" fill="var(--svg-accent)"/>
+          <text x="66" y="168" fill="var(--svg-accent)" font-size="12" font-weight="700">M</text>
+          <circle cx="130" cy="30" r="4" fill="var(--svg-accent)"/>
+          <text x="125" y="22" fill="var(--svg-accent)" font-size="12" font-weight="700">N</text>
+          <!-- Axis Labels -->
+          <text x="46" y="18" fill="var(--svg-text)" font-size="11" font-weight="700">u (cm)</text>
+          <text x="318" y="82" fill="var(--svg-text)" font-size="11" font-weight="700">x (cm)</text>
+          <text x="20" y="34" fill="var(--svg-text)" font-size="11">6</text>
+          <text x="22" y="94" fill="var(--svg-text)" font-size="11">0</text>
+          <text x="16" y="154" fill="var(--svg-text)" font-size="11">-6</text>
+          <!-- X ticks -->
+          <g fill="var(--svg-text)" font-size="10" text-anchor="middle">
+            <text x="70" y="103">2</text>
+            <text x="100" y="103">4</text>
+            <text x="130" y="103">6</text>
+            <text x="160" y="103">8</text>
+            <text x="190" y="103">10</text>
+            <text x="220" y="103">12</text>
+            <text x="250" y="103">14</text>
+            <text x="280" y="103">16</text>
+            <text x="340" y="103">20</text>
+          </g>
+        </svg>
+      `,
+
+      // Đề 5 Câu 7: A(VTCB) -> B(crest) -> C(VTCB, arrow down) -> D(trough) -> E(VTCB)
+      de5_7: `
+        <svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" aria-label="Hình sóng ngang Đề 5 Câu 7">
+          <!-- Equilibrium line -->
+          <line x1="20" y1="75" x2="320" y2="75" stroke="var(--svg-axis)" stroke-width="1.6" stroke-dasharray="5 4"/>
+          <!-- Sine wave: A(40,75) -> B(105,25) -> C(170,75) -> D(235,125) -> E(300,75) -->
+          <path d="M 40 75 C 65 42, 83 25, 105 25 C 127 25, 145 42, 170 75 C 195 108, 213 125, 235 125 C 257 125, 275 108, 300 75"
+                fill="none" stroke="var(--svg-wave)" stroke-width="2.8" stroke-linecap="round"/>
+          <!-- Points -->
+          <circle cx="40" cy="75" r="3.8" fill="var(--svg-text)"/>
+          <circle cx="105" cy="25" r="3.8" fill="var(--svg-text)"/>
+          <circle cx="170" cy="75" r="4.2" fill="var(--svg-accent)"/>
+          <circle cx="235" cy="125" r="3.8" fill="var(--svg-text)"/>
+          <circle cx="300" cy="75" r="3.8" fill="var(--svg-text)"/>
+          <!-- Down arrow at C -->
+          <line x1="170" y1="75" x2="170" y2="112" stroke="var(--svg-accent)" stroke-width="2.4"/>
+          <polygon points="170,118 165,107 175,107" fill="var(--svg-accent)"/>
+          <!-- Labels -->
+          <text x="32" y="95" fill="var(--svg-text)" font-size="13" font-weight="700">A</text>
+          <text x="100" y="17" fill="var(--svg-text)" font-size="13" font-weight="700">B</text>
+          <text x="178" y="68" fill="var(--svg-accent)" font-size="13" font-weight="700">C</text>
+          <text x="230" y="143" fill="var(--svg-text)" font-size="13" font-weight="700">D</text>
+          <text x="296" y="95" fill="var(--svg-text)" font-size="13" font-weight="700">E</text>
+        </svg>
+      `,
+
+      // Đề 5 Câu 11: u(cm) vs x(cm), A=6, A at crest (0,6), VTCB1(2 ô), trough(4 ô), VTCB2=28(6 ô), B(8 ô)
+      de5_11: `
+        <svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" aria-label="Đồ thị sóng Đề 5 Câu 11">
+          <!-- 8 horizontal grid units from x=40 to x=320 (each = 35px) -->
+          <g stroke="var(--svg-grid)" stroke-width="0.8" stroke-dasharray="3 3">
+            <line x1="40" y1="30" x2="335" y2="30"/>
+            <line x1="40" y1="150" x2="335" y2="150"/>
+            <line x1="75" y1="25" x2="75" y2="155"/>
+            <line x1="110" y1="25" x2="110" y2="155"/>
+            <line x1="145" y1="25" x2="145" y2="155"/>
+            <line x1="180" y1="25" x2="180" y2="155"/>
+            <line x1="215" y1="25" x2="215" y2="155"/>
+            <line x1="250" y1="25" x2="250" y2="155"/>
+            <line x1="285" y1="25" x2="285" y2="155"/>
+            <line x1="320" y1="25" x2="320" y2="155"/>
+          </g>
+          <!-- Axes -->
+          <line x1="40" y1="165" x2="40" y2="15" stroke="var(--svg-axis)" stroke-width="1.8"/>
+          <polygon points="40,10 36,19 44,19" fill="var(--svg-axis)"/>
+          <line x1="35" y1="90" x2="345" y2="90" stroke="var(--svg-axis)" stroke-width="1.8"/>
+          <polygon points="350,90 341,86 341,94" fill="var(--svg-axis)"/>
+          <!-- Cosine wave: x=0(40):+6(30), 2ô(110):0(90), 4ô(180):-6(150), 6ô(250):0(90), 8ô(320):+6(30) -->
+          <path d="M 40 30 C 66 30, 86 52, 110 90 C 134 128, 154 150, 180 150 C 206 150, 226 128, 250 90 C 274 52, 294 30, 320 30"
+                fill="none" stroke="var(--svg-wave)" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Points A, B, and 28 -->
+          <circle cx="40" cy="30" r="4" fill="var(--svg-accent)"/>
+          <text x="48" y="26" fill="var(--svg-accent)" font-size="12" font-weight="700">A</text>
+          <circle cx="320" cy="30" r="4" fill="var(--svg-accent)"/>
+          <text x="315" y="21" fill="var(--svg-accent)" font-size="12" font-weight="700">B</text>
+          <circle cx="250" cy="90" r="3.5" fill="var(--svg-text)"/>
+          <text x="250" y="108" fill="var(--svg-text)" font-size="12" font-weight="700" text-anchor="middle">28</text>
+          <!-- Labels -->
+          <text x="46" y="16" fill="var(--svg-text)" font-size="11" font-weight="700">u (cm)</text>
+          <text x="318" y="81" fill="var(--svg-text)" font-size="11" font-weight="700">x (cm)</text>
+          <text x="20" y="34" fill="var(--svg-text)" font-size="11">6</text>
+          <text x="22" y="94" fill="var(--svg-text)" font-size="11">0</text>
+          <text x="16" y="154" fill="var(--svg-text)" font-size="11">-6</text>
+        </svg>
+      `,
+
+      // Đề 6 Câu 8: Dashed axis AB, from A down to trough then up to crest, M on rising slope (arrow up), N on same rising slope near crest
+      de6_8: `
+        <svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" aria-label="Hình sóng truyền theo phương AB Đề 6 Câu 8">
+          <line x1="25" y1="75" x2="315" y2="75" stroke="var(--svg-axis)" stroke-width="1.6" stroke-dasharray="6 4"/>
+          <!-- Wave starting at A going down to trough, then up to crest, then down -->
+          <path d="M 40 75 C 62 110, 78 125, 100 125 C 122 125, 138 110, 160 75 C 182 40, 198 25, 220 25 C 242 25, 258 40, 280 75"
+                fill="none" stroke="var(--svg-wave)" stroke-width="2.8" stroke-linecap="round"/>
+          <!-- Point M on rising slope below axis -->
+          <circle cx="136" cy="108" r="4.2" fill="var(--svg-accent)"/>
+          <line x1="136" y1="108" x2="136" y2="79" stroke="var(--svg-accent)" stroke-width="2.2"/>
+          <polygon points="136,73 131,83 141,83" fill="var(--svg-accent)"/>
+          <text x="142" y="122" fill="var(--svg-accent)" font-size="13" font-weight="700">M</text>
+          <!-- Point N on same rising slope near crest -->
+          <circle cx="186" cy="40" r="4.2" fill="var(--svg-accent)"/>
+          <text x="171" y="34" fill="var(--svg-accent)" font-size="13" font-weight="700">N</text>
+          <!-- Axis labels A and B -->
+          <text x="14" y="79" fill="var(--svg-text)" font-size="13" font-weight="700">A</text>
+          <text x="320" y="79" fill="var(--svg-text)" font-size="13" font-weight="700">B</text>
+        </svg>
+      `,
+
+      // Đề 6 Câu 10: A(VTCB) -> B(crest) -> C(VTCB, arrow up) -> D(trough) -> E(VTCB)
+      de6_10: `
+        <svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" aria-label="Hình sóng ngang Đề 6 Câu 10">
+          <line x1="20" y1="75" x2="320" y2="75" stroke="var(--svg-axis)" stroke-width="1.6" stroke-dasharray="5 4"/>
+          <path d="M 40 75 C 65 42, 83 25, 105 25 C 127 25, 145 42, 170 75 C 195 108, 213 125, 235 125 C 257 125, 275 108, 300 75"
+                fill="none" stroke="var(--svg-wave)" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="40" cy="75" r="3.8" fill="var(--svg-text)"/>
+          <circle cx="105" cy="25" r="3.8" fill="var(--svg-text)"/>
+          <circle cx="170" cy="75" r="4.2" fill="var(--svg-accent)"/>
+          <circle cx="235" cy="125" r="3.8" fill="var(--svg-text)"/>
+          <circle cx="300" cy="75" r="3.8" fill="var(--svg-text)"/>
+          <!-- Up arrow at C -->
+          <line x1="170" y1="75" x2="170" y2="38" stroke="var(--svg-accent)" stroke-width="2.4"/>
+          <polygon points="170,32 165,43 175,43" fill="var(--svg-accent)"/>
+          <text x="32" y="95" fill="var(--svg-text)" font-size="13" font-weight="700">A</text>
+          <text x="100" y="17" fill="var(--svg-text)" font-size="13" font-weight="700">B</text>
+          <text x="178" y="92" fill="var(--svg-accent)" font-size="13" font-weight="700">C</text>
+          <text x="230" y="143" fill="var(--svg-text)" font-size="13" font-weight="700">D</text>
+          <text x="296" y="95" fill="var(--svg-text)" font-size="13" font-weight="700">E</text>
+        </svg>
+      `,
+
+      // Đề 6 Câu 13: Hình 4.1, u from -10 to 10, 1 grid = 15cm, crest 1 at grid 1(x=15), trough at grid 4(x=60), crest 2 at grid 7(x=105)
+      de6_13: `
+        <svg viewBox="0 0 360 195" xmlns="http://www.w3.org/2000/svg" aria-label="Đồ thị Hình 4.1 Đề 6 Câu 13">
+          <!-- 8 horizontal grids from x=40, step = 36px -->
+          <g stroke="var(--svg-grid)" stroke-width="0.9">
+            <line x1="40" y1="30" x2="328" y2="30"/>
+            <line x1="40" y1="60" x2="328" y2="60"/>
+            <line x1="40" y1="120" x2="328" y2="120"/>
+            <line x1="40" y1="150" x2="328" y2="150"/>
+            <line x1="76" y1="25" x2="76" y2="155"/>
+            <line x1="112" y1="25" x2="112" y2="155"/>
+            <line x1="148" y1="25" x2="148" y2="155"/>
+            <line x1="184" y1="25" x2="184" y2="155"/>
+            <line x1="220" y1="25" x2="220" y2="155"/>
+            <line x1="256" y1="25" x2="256" y2="155"/>
+            <line x1="292" y1="25" x2="292" y2="155"/>
+            <line x1="328" y1="25" x2="328" y2="155"/>
+          </g>
+          <!-- Axes -->
+          <line x1="40" y1="168" x2="40" y2="15" stroke="var(--svg-axis)" stroke-width="1.8"/>
+          <polygon points="40,10 36,19 44,19" fill="var(--svg-axis)"/>
+          <line x1="35" y1="90" x2="345" y2="90" stroke="var(--svg-axis)" stroke-width="1.8"/>
+          <polygon points="350,90 341,86 341,94" fill="var(--svg-axis)"/>
+          <!-- Wave: u = 10 cos(pi*(x-15)/45). Grid 0(40): y=60(+5), Grid 1(76): y=30(+10), Grid 2.5(130): y=90(0), Grid 4(184): y=150(-10), Grid 5.5(238): y=90(0), Grid 7(292): y=30(+10), Grid 8(328): y=60(+5) -->
+          <path d="M 40 60 C 52 40, 63 30, 76 30 C 98 30, 114 55, 130 90 C 146 125, 162 150, 184 150 C 206 150, 222 125, 238 90 C 254 55, 270 30, 292 30 C 305 30, 316 40, 328 60"
+                fill="none" stroke="var(--svg-wave)" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Key markers -->
+          <text x="76" y="106" fill="var(--svg-accent)" font-size="11" font-weight="700" text-anchor="middle">15</text>
+          <text x="46" y="17" fill="var(--svg-text)" font-size="11" font-weight="700">u (cm)</text>
+          <text x="318" y="81" fill="var(--svg-text)" font-size="11" font-weight="700">x (cm)</text>
+          <text x="16" y="34" fill="var(--svg-text)" font-size="11">10</text>
+          <text x="22" y="94" fill="var(--svg-text)" font-size="11">0</text>
+          <text x="12" y="154" fill="var(--svg-text)" font-size="11">-10</text>
+          <text x="184" y="184" fill="var(--svg-text)" font-size="12" font-weight="700" text-anchor="middle">Hình 4.1</text>
+        </svg>
+      `
+    };
+
+    /* =========================================
+       2. QUESTION BANK (3 EXAMS)
+       ========================================= */
+    const EXAMS = {
+      kttx3: {
+        title: "Ôn tập KTTX 3",
+        questions: [
+          // Phần I - Trắc nghiệm (1..28)
+          { id: "k1", part: "Phần I - Trắc nghiệm", num: 1, type: "mcq", tags: [], text: "Trong các môi trường dưới đây, tốc độ truyền sóng âm thường lớn nhất ở môi trường nào?", correct: "Thanh thép.", wrong: ["Khí hiđrô.", "Không khí.", "Nước tinh khiết."], explain: "Tốc độ truyền sóng âm tuân theo thứ tự v<sub>rắn</sub> &gt; v<sub>lỏng</sub> &gt; v<sub>khí</sub>. Thanh thép là chất rắn nên truyền âm nhanh nhất." },
+          { id: "k2", part: "Phần I - Trắc nghiệm", num: 2, type: "mcq", tags: [], text: "Để đo tần số của sóng âm do âm thoa phát ra bằng dao động ký điện tử, ta cần đọc giá trị đại lượng nào trực tiếp từ đồ thị sóng trên màn hình dao động ký?", correct: "Chu kì T của tín hiệu âm.", wrong: ["Bước sóng λ.", "Tốc độ truyền âm v.", "Khối lượng của âm thoa."], explain: "Màn hình dao động ký hiển thị đồ thị theo thời gian, giúp đọc trực tiếp chu kì T, từ đó tính f = 1/T." },
+          { id: "k3", part: "Phần I - Trắc nghiệm", num: 3, type: "mcq", tags: ["calc"], text: "Một sóng cơ học truyền trong một môi trường với bước sóng λ = 1,2 m. Hai điểm gần nhau nhất trên cùng một phương truyền sóng dao động ngược pha nhau thì cách nhau một khoảng bằng", correct: "0,6 m.", wrong: ["1,2 m.", "0,3 m.", "2,4 m."], explain: "Khoảng cách gần nhất giữa 2 điểm dao động ngược pha là d = λ/2 = 1,2/2 = 0,6 m." },
+          { id: "k4", part: "Phần I - Trắc nghiệm", num: 4, type: "mcq", tags: [], text: "Khi nén rồi thả nhẹ một đầu của lò xo dài đặt nằm ngang, sóng cơ lan truyền dọc theo trục lò xo là", correct: "sóng dọc.", wrong: ["sóng ngang.", "sóng ánh sáng.", "sóng vô tuyến."], explain: "Các vòng lò xo dao động dọc theo trục lò xo (trùng phương truyền sóng) nên là sóng dọc." },
+          { id: "k5", part: "Phần I - Trắc nghiệm", num: 5, type: "mcq", tags: ["calc"], text: "Một chiến sĩ hải quân quan sát một chiếc phao tiêu trên biển thấy phao thực hiện được 15 dao động toàn phần trong thời gian 30 s. Khoảng cách giữa 4 ngọn sóng liên tiếp đo được là 6 m. Tốc độ truyền sóng biển là", correct: "1,0 m/s.", wrong: ["0,75 m/s.", "4,0 m/s.", "1,5 m/s."], explain: "T = 30/15 = 2 s. 4 ngọn sóng liên tiếp cách nhau 3λ = 6 m ⇒ λ = 2 m. Tốc độ v = λ/T = 2/2 = 1,0 m/s." },
+          { id: "k6", part: "Phần I - Trắc nghiệm", num: 6, type: "mcq", tags: ["calc"], text: "Một nguồn sóng âm có công suất 15 W phát âm ra môi trường xung quanh. Tại vị trí cách nguồn sóng âm 5 m, cường độ sóng có giá trị xấp xỉ", correct: "0,05 W/m².", wrong: ["0,025 W/m².", "0,075 W/m².", "0,0025 W/m²."], explain: "I = P / (4πr²) = 15 / (4π × 5²) ≈ 0,0477 W/m² ≈ 0,05 W/m²." },
+          { id: "k7", part: "Phần I - Trắc nghiệm", num: 7, type: "mcq", tags: [], text: "Đơn vị nào sau đây không là đơn vị cường độ sóng?", correct: "J/m²", wrong: ["W/m²", "J/(s.m²)", "N/(s.m)"], explain: "Cường độ sóng I = P/S = E/(t.S) có đơn vị W/m² = J/(s.m²) = N/(s.m). Do đó J/m² không phải đơn vị cường độ sóng." },
+          { id: "k8", part: "Phần I - Trắc nghiệm", num: 8, type: "mcq", tags: [], text: "Gọi d là khoảng cách giữa hai điểm liên tiếp trên phương truyền sóng dao động cùng pha. Bước sóng của sóng này bằng", correct: "d.", wrong: ["2d.", "4d.", "3d."], explain: "Theo định nghĩa, bước sóng λ là khoảng cách giữa hai điểm gần nhau nhất (liên tiếp) trên cùng phương truyền sóng dao động cùng pha." },
+          { id: "k9", part: "Phần I - Trắc nghiệm", num: 9, type: "mcq", tags: [], text: "Trong sự truyền sóng cơ, chu kì dao động của một phần tử môi trường có sóng truyền qua gọi là", correct: "chu kì của sóng.", wrong: ["biên độ của sóng.", "tốc độ truyền sóng.", "năng lượng sóng."], explain: "Chu kì của sóng bằng chu kì dao động của các phần tử môi trường có sóng truyền qua." },
+          { id: "k10", part: "Phần I - Trắc nghiệm", num: 10, type: "mcq", tags: [], text: "Tần số âm nào sau đây mà tai người không thể nghe được?", correct: "180 000 Hz.", wrong: ["180 Hz.", "1800 Hz.", "18 000 Hz."], explain: "Tai người nghe được âm có tần số từ 16 Hz đến 20 000 Hz. 180 000 Hz là siêu âm nên không nghe được." },
+          { id: "k11", part: "Phần I - Trắc nghiệm", num: 11, type: "mcq", tags: [], text: "Kết luận nào sau đây không đúng khi nói về tính chất của sự truyền sóng trong môi trường?", correct: "Các sóng âm có tần số khác nhau nhưng truyền đi với vận tốc như nhau trong mọi môi trường.", wrong: ["Sóng truyền được trong các môi trường rắn, lỏng, khí.", "Quá trình truyền sóng là quá trình truyền năng lượng.", "Sóng truyền đi không mang theo vật chất của môi trường."], explain: "Tốc độ truyền sóng phụ thuộc vào bản chất của môi trường, không thể như nhau trong mọi môi trường." },
+          { id: "k12", part: "Phần I - Trắc nghiệm", num: 12, type: "mcq", tags: [], text: "Lượng năng lượng được sóng âm truyền trong một đơn vị thời gian qua một đơn vị diện tích đặt vuông góc với phương truyền âm gọi là", correct: "cường độ sóng âm.", wrong: ["vận tốc truyền âm.", "chu kì âm.", "năng lượng âm."], explain: "Đây là định nghĩa của cường độ sóng âm I = E / (t.S)." },
+          { id: "k13", part: "Phần I - Trắc nghiệm", num: 13, type: "mcq", tags: ["calc"], text: "Một lá thép dao động với chu kì 80 ms. Âm nó phát ra là", correct: "hạ âm.", wrong: ["siêu âm.", "âm nghe được.", "không phải sóng."], explain: "f = 1/T = 1/0,08 = 12,5 Hz &lt; 16 Hz ⇒ hạ âm." },
+          { id: "k14", part: "Phần I - Trắc nghiệm", num: 14, type: "mcq", tags: [], text: "Siêu âm là âm thanh", correct: "có tần số trên 20 000 Hz.", wrong: ["có tần số bé hơn tần số âm thanh thông thường.", "có cường độ rất lớn có thể gây điếc vĩnh viễn.", "có thể truyền trong mọi môi trường nhanh hơn âm thanh thông thường."], explain: "Siêu âm có tần số f &gt; 20 000 Hz." },
+          { id: "k15", part: "Phần I - Trắc nghiệm", num: 15, type: "mcq", tags: ["calc"], text: "Một nam châm điện dùng dòng điện xoay chiều có chu kì 62,5 μs. Nam châm tác dụng lên một lá thép mỏng làm cho lá thép dao động điều hoà và tạo ra sóng âm. Biết tần số dao động của lá thép gấp đôi tần số của dòng điện. Sóng âm do nó phát ra truyền trong không khí là", correct: "siêu âm.", wrong: ["sóng ngang.", "hạ âm.", "âm tai người có thể nghe được."], explain: "f<sub>điện</sub> = 1 / (62,5×10<sup>−6</sup>) = 16 000 Hz ⇒ f<sub>thép</sub> = 2 × 16 000 = 32 000 Hz &gt; 20 000 Hz ⇒ siêu âm." },
+          { id: "k16", part: "Phần I - Trắc nghiệm", num: 16, type: "mcq", tags: [], text: "Chọn nhận xét sai về quá trình truyền sóng", correct: "Quá trình truyền sóng là quá trình lan truyền phần tử vật chất trong môi trường truyền sóng theo thời gian", wrong: ["Quá trình truyền sóng là quá trình lan truyền dao động trong môi trường vật chất theo thời gian", "Quá trình truyền sóng là quá trình lan truyền trạng thái dao động trong môi trường truyền sóng theo thời gian", "Quá trình truyền sóng là quá trình truyền năng lượng dao động trong môi trường truyền sóng theo thời gian"], explain: "Khi sóng truyền đi, các phần tử vật chất chỉ dao động tại chỗ quanh vị trí cân bằng, không truyền đi theo sóng." },
+          { id: "k17", part: "Phần I - Trắc nghiệm", num: 17, type: "mcq", tags: [], text: "Nhận xét nào là đúng về sóng cơ học", correct: "Sóng cơ học chỉ truyền được trong môi trường vật chất", wrong: ["Sóng cơ học truyền môi trường chất lỏng thì chỉ truyền trên mặt thoáng", "Sóng cơ học không truyền trong môi trường chân không và cả môi trường vật chất", "Sóng cơ học truyền được trong tất cả các môi trường"], explain: "Sóng cơ chỉ truyền trong môi trường vật chất (rắn, lỏng, khí), không truyền trong chân không." },
+          { id: "k18", part: "Phần I - Trắc nghiệm", num: 18, type: "mcq", tags: [], text: "Sóng ngang:", correct: "Là sóng trên mặt nước", wrong: ["Chỉ truyền được trong chất rắn.", "Không truyền được trong chất rắn", "Truyền được trong chất rắn, chất lỏng và chất khí"], explain: "Sóng ngang truyền trong chất rắn và trên bề mặt chất lỏng (như mặt nước)." },
+          { id: "k19", part: "Phần I - Trắc nghiệm", num: 19, type: "mcq", tags: [], text: "Điều nào sau đây là đúng khi nói về phương dao động của sóng dọc?", correct: "Theo phương truyền sóng", wrong: ["Nằm theo phương ngang", "Nằm theo phương thẳng đứng", "Vuông góc với phương truyền sóng"], explain: "Sóng dọc có phương dao động trùng với (theo) phương truyền sóng." },
+          { id: "k20", part: "Phần I - Trắc nghiệm", num: 20, type: "mcq", tags: [], text: "Sóng dọc", correct: "Truyền được trong chất rắn, chất lỏng, chất khí", wrong: ["Có phương dao động vuông góc với phương truyền sóng", "Truyền được qua chân không", "Chỉ truyền được trong chất rắn"], explain: "Sóng dọc truyền được trong cả 3 môi trường rắn, lỏng, khí." },
+          { id: "k21", part: "Phần I - Trắc nghiệm", num: 21, type: "mcq", tags: [], text: "Nhận xét nào sau đây là đúng đối với quá trình truyền sóng?", correct: "Vận tốc truyền sóng không phụ thuộc vào tần số của sóng", wrong: ["Vận tốc truyền sóng không phụ thuộc vào môi trường truyền sóng", "Năng lượng sóng càng giảm khi sóng truyền đi càng xa nguồn", "Pha dao động không đổi trong quá trình truyền sóng"], explain: "Tốc độ truyền sóng cơ chỉ phụ thuộc vào bản chất môi trường, không phụ thuộc vào tần số của sóng." },
+          { id: "k22", part: "Phần I - Trắc nghiệm", num: 22, type: "mcq", tags: [], text: "Trong hiện tượng sóng trên mặt nước do một nguồn sóng gây ra, nếu gọi bước sóng là λ, thì khoảng cách giữa n vòng tròn sóng (gợn nhô) liên tiếp nhau sẽ là:", correct: "(n - 1)λ", wrong: ["nλ", "0,5nλ", "(n + 1)λ"], explain: "Giữa n gợn sóng liên tiếp có (n − 1) khoảng bước sóng." },
+          { id: "k23", part: "Phần I - Trắc nghiệm", num: 23, type: "mcq", tags: [], text: "Điều nào sau đây là không đúng khi nói về sự truyền của sóng cơ học?", correct: "Khi truyền trong một môi trường nếu tần số dao động của sóng càng lớn thì tốc độ truyền sóng càng lớn.", wrong: ["Tần số dao động của sóng tại một điểm luôn bằng tần số dao động của nguồn sóng.", "Khi truyền trong một môi trường thì bước sóng tỉ lệ nghịch với tần số dao động của sóng.", "Tần số dao động của một sóng không thay đổi khi truyền đi trong các môi trường khác nhau."], explain: "Trong một môi trường xác định, tốc độ truyền sóng v không đổi, không phụ thuộc tần số." },
+          { id: "k24", part: "Phần I - Trắc nghiệm", num: 24, type: "mcq", tags: [], text: "Tốc độ truyền sóng phụ thuộc vào", correct: "môi trường truyền sóng.", wrong: ["chu kỳ sóng.", "biên độ sóng.", "tần số sóng."], explain: "Tốc độ truyền sóng chỉ phụ thuộc vào bản chất của môi trường truyền sóng." },
+          { id: "k25", part: "Phần I - Trắc nghiệm", num: 25, type: "mcq", tags: [], text: "Trong khoảng thời gian gấp đôi chu kỳ dao động, sóng truyền được quãng đường", correct: "2λ.", wrong: ["λ/2.", "λ.", "λ/4."], explain: "Trong 1 chu kì sóng truyền được 1λ, nên trong 2T sóng truyền được 2λ." },
+          { id: "k26", part: "Phần I - Trắc nghiệm", num: 26, type: "mcq", tags: [], text: "Một sóng cơ học lan truyền trên một sợi dây đàn hồi. Bước sóng của sóng đó không phụ thuộc vào", correct: "Thời gian truyền đi của sóng.", wrong: ["Tốc độ truyền của sóng", "Chu kì dao động của sóng.", "Tần số dao động của sóng"], explain: "λ = v.T = v/f nên không phụ thuộc vào thời gian truyền đi của sóng." },
+          { id: "k27", part: "Phần I - Trắc nghiệm", num: 27, type: "mcq", tags: [], text: "Mối liên hệ giữa bước sóng λ, vận tốc truyền sóng v, chu kì T và tần số f của một sóng là", correct: "f = 1/T = v/λ", wrong: ["v = 1/f = T/λ", "λ = T/v = f/v", "λ = v/T = v.f"], explain: "Từ λ = v.T = v/f suy ra f = 1/T = v/λ." },
+          { id: "k28", part: "Phần I - Trắc nghiệm", num: 28, type: "mcq", tags: [], text: "Sóng cơ học lan truyền trong môi trường nước, khi tăng tần số sóng lên 4 lần thì tốc độ truyền sóng", correct: "không đổi.", wrong: ["tăng 4 lần.", "tăng 2 lần.", "giảm 4 lần."], explain: "Môi trường nước không đổi nên tốc độ truyền sóng không đổi." },
+
+          // Phần II - Đúng/Sai (29..32)
+          {
+            id: "k29", part: "Phần II - Đúng/Sai", num: 29, type: "tf", tags: ["calc"],
+            text: "Một sóng cơ lan truyền trong một môi trường đàn hồi với tốc độ v = 1,5 m/s và bước sóng λ = 30 cm.",
+            items: [
+              { key: "a", text: "a) Tần số của sóng bằng 5 Hz.", ans: true, explain: "f = v/λ = 1,5 / 0,3 = 5 Hz." },
+              { key: "b", text: "b) Chu kì dao động của các phần tử môi trường là 0,2 s.", ans: true, explain: "T = 1/f = 1/5 = 0,2 s." },
+              { key: "c", text: "c) Trong thời gian 1 s, sóng truyền đi được quãng đường 30 cm.", ans: false, explain: "S = v.t = 1,5 × 1 = 1,5 m = 150 cm." },
+              { key: "d", text: "d) Sóng cơ này không thể truyền qua khoảng chân không.", ans: true, explain: "Sóng cơ chỉ truyền trong môi trường vật chất." }
+            ]
+          },
+          {
+            id: "k30", part: "Phần II - Đúng/Sai", num: 30, type: "tf", tags: ["calc"], svg: "kttx3_30",
+            text: "Hình vẽ bên biểu diễn đồ thị li độ u theo tọa độ x của một sóng truyền dọc theo phương Ox tại một thời điểm xác định. Biết tần số của sóng là f = 10 Hz.",
+            items: [
+              { key: "a", text: "a) Biên độ sóng bằng 6 cm.", ans: true, explain: "Đỉnh sóng tại u = 6 cm nên A = 6 cm." },
+              { key: "b", text: "b) Bước sóng bằng 16 cm.", ans: false, explain: "Từ x = 2 cm đến x = 10 cm là 1 bước sóng ⇒ λ = 8 cm." },
+              { key: "c", text: "c) Tốc độ truyền sóng bằng 80 cm/s.", ans: true, explain: "v = λ.f = 8 × 10 = 80 cm/s." },
+              { key: "d", text: "d) Khoảng cách giữa hai điểm M và N theo phương truyền sóng bằng nửa bước sóng.", ans: true, explain: "M tại x = 2 cm, N tại x = 6 cm ⇒ Δx = 4 cm = λ/2." }
+            ]
+          },
+          {
+            id: "k31", part: "Phần II - Đúng/Sai", num: 31, type: "tf", tags: [],
+            text: "Xác định nhận định đúng/sai:",
+            items: [
+              { key: "a", text: "a) Sóng ngang có phương dao động vuông góc với phương truyền sóng.", ans: true, explain: "Đúng theo định nghĩa sóng ngang." },
+              { key: "b", text: "b) Sóng cơ làm lan truyền vật chất trên phương truyền sóng.", ans: false, explain: "Không truyền vật chất, chỉ truyền dao động và năng lượng." },
+              { key: "c", text: "c) Sóng cơ lan truyền trong chất khí là sóng dọc.", ans: true, explain: "Trong chất khí chỉ truyền được sóng dọc." },
+              { key: "d", text: "d) Bước sóng là quãng đường sóng truyền được trong thời gian bằng một chu kì sóng.", ans: true, explain: "Đúng theo định nghĩa bước sóng λ = v.T." },
+              { key: "e", text: "e) Sóng mà trong đó các phần tử của môi trường dao động theo phương trùng với phương truyền sóng gọi là sóng dọc.", ans: true, explain: "Đúng theo định nghĩa sóng dọc." },
+              { key: "f", text: "f) Sóng âm khi truyền trong không khí hay trong chất lỏng là sóng dọc.", ans: true, explain: "Sóng âm trong chất khí và chất lỏng là sóng dọc." },
+              { key: "g", text: "g) Sóng truyền trên mặt nước là sóng dọc.", ans: false, explain: "Sóng truyền trên mặt nước là sóng ngang." }
+            ]
+          },
+          {
+            id: "k32", part: "Phần II - Đúng/Sai", num: 32, type: "tf", tags: ["calc"],
+            text: "Một nguồn sóng nước dao động điều hòa với tần số 25 Hz. Xét phần tử vật chất tại điểm M trên phương truyền sóng cách nguồn 6 m, sóng từ nguồn truyền đến điểm M trong 5 s. Biết khoảng cách từ ngọn sóng tới mức cân bằng của mặt nước là 15 cm.",
+            items: [
+              { key: "a", text: "a) Biên độ của sóng là 15 m.", ans: false, explain: "Biên độ là 15 cm = 0,15 m (cẩn thận bẫy đơn vị!)." },
+              { key: "b", text: "b) Chu kỳ của nguồn sóng là 40 ms.", ans: true, explain: "T = 1/f = 1/25 = 0,04 s = 40 ms." },
+              { key: "c", text: "c) Bước sóng của sóng này là 48 cm.", ans: false, explain: "v = 6/5 = 1,2 m/s ⇒ λ = v/f = 1,2/25 = 0,048 m = 4,8 cm." },
+              { key: "d", text: "d) Tốc độ dao động cực đại phần tử vật chất tại M là 1,2 m/s.", ans: false, explain: "1,2 m/s là tốc độ truyền sóng; v<sub>max</sub> = ωA = 2π×25×0,15 ≈ 23,56 m/s." }
+            ]
+          }
+        ]
+      },
+
+      de5: {
+        title: "Đề 5",
+        questions: [
+          // Phần I - Trắc nghiệm (1..10)
+          { id: "d5_1", part: "Phần I - Trắc nghiệm", num: 1, type: "mcq", tags: [], text: "Trong sự truyền sóng cơ, chu kì dao động của một phần tử môi trường có sóng truyền qua gọi là", correct: "chu kì của sóng.", wrong: ["biên độ của sóng.", "tốc độ truyền sóng.", "năng lượng sóng."], explain: "Chu kì của sóng bằng chu kì dao động của các phần tử môi trường có sóng truyền qua." },
+          { id: "d5_2", part: "Phần I - Trắc nghiệm", num: 2, type: "mcq", tags: [], text: "Tần số âm nào sau đây mà tai người không thể nghe được?", correct: "180 000 Hz.", wrong: ["180 Hz.", "1800 Hz.", "18 000 Hz."], explain: "Tai người chỉ nghe được âm từ 16 Hz đến 20 000 Hz. 180 000 Hz là siêu âm." },
+          { id: "d5_3", part: "Phần I - Trắc nghiệm", num: 3, type: "mcq", tags: [], text: "Sóng ngang", correct: "Truyền được trong chất rắn và bề mặt chất lỏng", wrong: ["Chỉ truyền được trong chất rắn.", "Không truyền được trong chất rắn", "Truyền được trong chất rắn, chất lỏng và chất khí"], explain: "Sóng ngang truyền được trong chất rắn và trên bề mặt chất lỏng." },
+          { id: "d5_4", part: "Phần I - Trắc nghiệm", num: 4, type: "mcq", tags: [], text: "Kết luận nào sau đây không đúng khi nói về tính chất của sự truyền sóng trong môi trường?", correct: "Các sóng âm có tần số khác nhau nhưng truyền đi với vận tốc như nhau trong mọi môi trường.", wrong: ["Sóng truyền được trong các môi trường rắn, lỏng, khí.", "Quá trình truyền sóng là quá trình truyền năng lượng.", "Sóng truyền đi không mang theo vật chất của môi trường."], explain: "Tốc độ truyền sóng phụ thuộc vào bản chất của từng môi trường." },
+          { id: "d5_5", part: "Phần I - Trắc nghiệm", num: 5, type: "mcq", tags: [], text: "Một sóng cơ học lan truyền trên một sợi dây đàn hồi. Bước sóng của sóng đó không phụ thuộc vào", correct: "Thời gian truyền đi của sóng.", wrong: ["Tốc độ truyền của sóng", "Chu kì dao động của sóng.", "Tần số dao động của sóng"], explain: "λ = v.T = v/f nên không phụ thuộc vào thời gian truyền đi của sóng." },
+          { id: "d5_6", part: "Phần I - Trắc nghiệm", num: 6, type: "mcq", tags: [], text: "Trong hiện tượng sóng trên mặt nước do một nguồn sóng gây ra, nếu gọi bước sóng là λ, thì khoảng cách giữa n vòng tròn sóng (gợn nhô) liên tiếp nhau sẽ là:", correct: "(n - 1)λ", wrong: ["nλ", "0,5nλ", "(n + 1)λ"], explain: "Giữa n gợn sóng liên tiếp có (n − 1) khoảng bước sóng." },
+          { id: "d5_7", part: "Phần I - Trắc nghiệm", num: 7, type: "mcq", tags: ["calc"], svg: "de5_7", text: "Một sóng ngang truyền trên bề mặt với tần số f = 10 Hz. Tại một thời điểm nào đó một phần mặt cắt của nước có hình dạng như hình vẽ. Trong đó khoảng cách từ vị trí cân bằng của A đến vị trí cân bằng của D là 60 cm và điểm C đang đi xuống qua vị trí cân bằng. Chiều truyền sóng và tốc độ truyền sóng là:", correct: "Từ E đến A với tốc độ 8 m/s.", wrong: ["Từ A đến E với tốc độ 8 m/s.", "Từ A đến E với tốc độ 6 m/s.", "Từ E đến A với tốc độ 6 m/s."], explain: "AD = 3λ/4 = 60 cm ⇒ λ = 80 cm = 0,8 m ⇒ v = λ.f = 0,8 × 10 = 8 m/s. C đang đi xuống ở sườn bên phải đỉnh B nên sóng truyền từ E đến A." },
+          { id: "d5_8", part: "Phần I - Trắc nghiệm", num: 8, type: "mcq", tags: [], text: "Sóng cơ học lan truyền trong một môi trường, khi tăng tần số sóng lên 2 lần thì tốc độ truyền sóng", correct: "không đổi.", wrong: ["tăng 4 lần.", "tăng 2 lần.", "giảm 2 lần."], explain: "Trong cùng một môi trường, tốc độ truyền sóng không phụ thuộc tần số." },
+          { id: "d5_9", part: "Phần I - Trắc nghiệm", num: 9, type: "mcq", tags: [], text: "Chọn trả lời sai", correct: "Sóng cơ học là sự lan truyền các phần tử trong một môi trường.", wrong: ["Sóng cơ học là dao động cơ lan truyền trong một môi trường.", "Phương trình sóng cơ là một hàm biến thiên tuần hoàn theo thời gian với chu kì là T.", "Phương trình sóng cơ là một hàm biến thiên tuần hoàn trong không gian với bước sóng là λ."], explain: "Sóng cơ học không làm lan truyền các phần tử vật chất mà chỉ lan truyền dao động và năng lượng." },
+          { id: "d5_10", part: "Phần I - Trắc nghiệm", num: 10, type: "mcq", tags: [], text: "Sóng dọc (sóng cơ) truyền được trong các môi trường nào?", correct: "Truyền được trong chất rắn và chất lỏng và chất khí.", wrong: ["Chỉ trong chất rắn và trên bề mặt chất lỏng.", "Truyền được trong chất rắn, chất lỏng, chất khí và cả chân không.", "Không truyền được trong chất rắn."], explain: "Sóng dọc truyền được trong cả 3 môi trường vật chất: rắn, lỏng và khí." },
+
+          // Phần II - Đúng/Sai (11..12)
+          {
+            id: "d5_11", part: "Phần II - Đúng/Sai", num: 11, type: "tf", tags: ["calc"], svg: "de5_11",
+            text: "Một sóng cơ học truyền dọc theo trục Ox có hình dạng như hình 3.4. Biết tốc độ truyền sóng là 3 m/s.",
+            items: [
+              { key: "a", text: "a) Biên độ sóng là 6 cm.", ans: true, explain: "Đỉnh sóng tại u = 6 cm." },
+              { key: "b", text: "b) Bước sóng của sóng cơ học này là 28 cm.", ans: false, explain: "28 cm ứng với 3/4 bước sóng ⇒ λ = 28 × 4/3 ≈ 37,33 cm." },
+              { key: "c", text: "c) Tần số của sóng là 10,7 Hz.", ans: false, explain: "f = v/λ = 300 / 37,33 ≈ 8,04 Hz." },
+              { key: "d", text: "d) Thời gian sóng truyền từ A đến B mất gần 0,06 s.", ans: false, explain: "Từ A đến B là 1 bước sóng ⇒ t = T = 1/8,04 ≈ 0,124 s." }
+            ]
+          },
+          {
+            id: "d5_12", part: "Phần II - Đúng/Sai", num: 12, type: "tf", tags: ["calc"],
+            text: "Một sóng cơ học truyền đi trong nước với tốc độ 2 m/s, tần số dao động của nguồn sóng là 10 Hz.",
+            items: [
+              { key: "a", text: "a) Khi sóng truyền từ nước ra ngoài không khí, tần số sóng trong không khí là 10 Hz.", ans: true, explain: "Tần số sóng không đổi khi truyền qua các môi trường." },
+              { key: "b", text: "b) Bước sóng của sóng này trong nước là 20 cm.", ans: true, explain: "λ = v/f = 2/10 = 0,2 m = 20 cm." },
+              { key: "c", text: "c) Khoảng cách giữa 3 ngọn sóng liên tiếp theo phương truyền sóng là 0,6 m.", ans: false, explain: "3 ngọn sóng liên tiếp cách nhau 2λ = 0,4 m." },
+              { key: "d", text: "d) Bước sóng của sóng này khi truyền sang môi trường không khí giảm đi.", ans: true, explain: "v<sub>khí</sub> &lt; v<sub>nước</sub> và f không đổi ⇒ λ giảm." }
+            ]
+          },
+
+          // Phần III - Trả lời ngắn (13..16)
+          { id: "d5_13", part: "Phần III - Trả lời ngắn", num: 13, type: "sa", tags: ["calc"], text: "Một nguồn sóng dao động điều hòa thực hiện 15 dao động trong thời gian 20 giây. Tốc độ truyền sóng v = 5 m/s. Bước sóng của sóng này có giá trị bao nhiêu m? (Làm tròn đến chữ số thập phân thứ 2 sau dấu phẩy)", answer: 6.67, displayAns: "6,67", explain: "T = 20/15 = 4/3 s ⇒ λ = v.T = 5 × 4/3 ≈ 6,67 m." },
+          { id: "d5_14", part: "Phần III - Trả lời ngắn", num: 14, type: "sa", tags: ["calc"], text: "Tốc độ truyền âm trong không khí là 340 m/s, khoảng cách giữa hai điểm gần nhau nhất trên một phương truyền sóng dao động ngược pha cách nhau 0,8 m. Tần số của sóng âm là bao nhiêu Hz?", answer: 212.5, displayAns: "212,5", explain: "λ/2 = 0,8 m ⇒ λ = 1,6 m ⇒ f = v/λ = 340 / 1,6 = 212,5 Hz." },
+          { id: "d5_15", part: "Phần III - Trả lời ngắn", num: 15, type: "sa", tags: ["calc"], text: "Một nguồn phát sóng trên mặt nước tạo dao động với tần số 100 Hz gây ra các sóng tròn lan rộng trên mặt nước. Biết khoảng cách giữa 7 gợn lồi liên tiếp là 3 cm. Tốc độ truyền sóng trên mặt nước là bao nhiêu (tính theo đơn vị m/s)?", answer: 0.5, displayAns: "0,5", explain: "7 gợn lồi liên tiếp cách nhau 6λ = 3 cm ⇒ λ = 0,5 cm = 0,005 m ⇒ v = λ.f = 0,005 × 100 = 0,5 m/s." },
+          { id: "d5_16", part: "Phần III - Trả lời ngắn", num: 16, type: "sa", tags: ["calc"], text: "Sóng trên mặt nước là sóng ngang. Một người quan sát thấy một chiếc phao trên mặt biển nhô lên cao 10 lần trong 36 giây và đo được khoảng cách hai đỉnh lân cận là 10 m. Tốc độ truyền sóng trên mặt biển là bao nhiêu m/s?", answer: 2.5, displayAns: "2,5", explain: "Nhô lên 10 lần ứng với 9T = 36 s ⇒ T = 4 s. Hai đỉnh lân cận là λ = 10 m ⇒ v = λ/T = 10/4 = 2,5 m/s." }
+        ]
+      },
+
+      de6: {
+        title: "Đề 6",
+        questions: [
+          // Phần I - Trắc nghiệm (1..12)
+          { id: "d6_1", part: "Phần I - Trắc nghiệm", num: 1, type: "mcq", tags: [], text: "Lượng năng lượng được sóng âm truyền trong một đơn vị thời gian qua một đơn vị diện tích đặt vuông góc với phương truyền âm gọi là", correct: "cường độ sóng âm.", wrong: ["vận tốc truyền âm.", "chu kì âm.", "năng lượng âm."], explain: "Đây là định nghĩa của cường độ sóng âm I = E / (t.S)." },
+          { id: "d6_2", part: "Phần I - Trắc nghiệm", num: 2, type: "mcq", tags: [], text: "Chọn nhận xét sai về quá trình truyền sóng", correct: "Quá trình truyền sóng là quá trình lan truyền phần tử vật chất trong môi trường truyền sóng theo thời gian", wrong: ["Quá trình truyền sóng là quá trình lan truyền dao động trong môi trường vật chất theo thời gian", "Quá trình truyền sóng là quá trình lan truyền trạng thái dao động trong môi trường truyền sóng theo thời gian", "Quá trình truyền sóng là quá trình truyền năng lượng dao động trong môi trường truyền sóng theo thời gian"], explain: "Các phần tử vật chất chỉ dao động tại chỗ quanh VTCB, không bị truyền đi theo sóng." },
+          { id: "d6_3", part: "Phần I - Trắc nghiệm", num: 3, type: "mcq", tags: [], text: "Nhận xét nào là đúng về sóng cơ học", correct: "Sóng cơ học chỉ truyền được trong môi trường vật chất", wrong: ["Sóng cơ học truyền môi trường chất lỏng thì chỉ truyền trên mặt thoáng", "Sóng cơ học không truyền trong môi trường chân không và cả môi trường vật chất", "Sóng cơ học truyền được trong tất cả các môi trường"], explain: "Sóng cơ học chỉ truyền được trong các môi trường vật chất (rắn, lỏng, khí)." },
+          { id: "d6_4", part: "Phần I - Trắc nghiệm", num: 4, type: "mcq", tags: [], text: "Để phân loại sóng ngang và sóng dọc người ta căn cứ vào", correct: "Phương dao động và phương truyền sóng", wrong: ["Môi trường truyền sóng", "Phương dao động của phần tử vật chất", "Vận tốc truyền sóng"], explain: "Sóng ngang có phương dao động vuông góc phương truyền sóng; sóng dọc có phương dao động trùng phương truyền sóng." },
+          { id: "d6_5", part: "Phần I - Trắc nghiệm", num: 5, type: "mcq", tags: [], text: "Điều nào sau đây là đúng khi nói về phương dao động của sóng ngang?", correct: "Vuông góc với phương truyền sóng", wrong: ["Nằm theo phương ngang", "Nằm theo phương thẳng đứng", "Trùng với phương truyền sóng"], explain: "Sóng ngang có phương dao động vuông góc với phương truyền sóng." },
+          { id: "d6_6", part: "Phần I - Trắc nghiệm", num: 6, type: "mcq", tags: [], text: "Tốc độ truyền sóng cơ học phụ thuộc vào yếu tố nào?", correct: "Bản chất của môi trường truyền sóng.", wrong: ["Tần số sóng.", "Biên độ của sóng.", "Bước sóng."], explain: "Tốc độ truyền sóng cơ chỉ phụ thuộc vào bản chất (tính đàn hồi, mật độ, nhiệt độ) của môi trường." },
+          { id: "d6_7", part: "Phần I - Trắc nghiệm", num: 7, type: "mcq", tags: [], text: "Sóng cơ học lan truyền trong môi trường đàn hồi với tốc độ v không đổi, khi tăng chu kỳ sóng lên 3 lần thì bước sóng", correct: "tăng 3 lần.", wrong: ["tăng 9 lần.", "không đổi.", "giảm 3 lần."], explain: "λ = v.T, khi v không đổi và T tăng 3 lần thì λ tăng 3 lần." },
+          { id: "d6_8", part: "Phần I - Trắc nghiệm", num: 8, type: "mcq", tags: ["calc"], svg: "de6_8", text: "Một sóng truyền theo phương AB. Tại một thời điểm nào đó, hình dạng sóng có dạng như hình vẽ. Biết rằng điểm M đang đi lên vị trí cân bằng. Khi đó điểm N đang chuyển động:", correct: "đi lên.", wrong: ["đi xuống.", "đứng yên.", "chạy ngang."], explain: "M và N nằm trên cùng một sườn sóng (từ đáy lên đỉnh) nên chúng chuyển động cùng chiều; M đang đi lên thì N cũng đang đi lên." },
+          { id: "d6_9", part: "Phần I - Trắc nghiệm", num: 9, type: "mcq", tags: [], text: "Nhận xét nào sau đây là đúng đối với quá trình truyền sóng?", correct: "Vận tốc truyền sóng không phụ thuộc vào tần số của sóng", wrong: ["Vận tốc truyền sóng không phụ thuộc vào môi trường truyền sóng", "Năng lượng sóng càng giảm khi sóng truyền đi càng xa nguồn", "Pha dao động không đổi trong quá trình truyền sóng"], explain: "Tốc độ truyền sóng chỉ phụ thuộc vào bản chất môi trường, không phụ thuộc tần số." },
+          { id: "d6_10", part: "Phần I - Trắc nghiệm", num: 10, type: "mcq", tags: ["calc"], svg: "de6_10", text: "Một sóng ngang truyền trên mặt nước có tần số 10 Hz. Tại một thời điểm nào đó một phần mặt nước có hình dạng như hình vẽ. Trong đó điểm C ở vị trí cân bằng đang đi lên qua. Biết khoảng cách từ các vị trí cân bằng của A đến vị trí cân bằng của C là 60 cm. Chiều truyền sóng và tốc độ truyền sóng lần lượt là", correct: "từ A đến E, 12 m/s.", wrong: ["từ E đến A, 12 m/s.", "từ E đến A, 6 m/s.", "từ A đến E, 6 m/s."], explain: "AC = λ/2 = 60 cm ⇒ λ = 120 cm = 1,2 m ⇒ v = λ.f = 1,2 × 10 = 12 m/s. C đang đi lên ở sườn bên phải đỉnh B nên sóng truyền từ A đến E." },
+          { id: "d6_11", part: "Phần I - Trắc nghiệm", num: 11, type: "mcq", tags: ["calc"], text: "Một nguồn sóng cơ dao động với biên độ không đổi, tần số dao động 100 Hz. Hai điểm MN = 0,5 m gần nhau nhất trên phương truyền sóng luôn dao động vuông pha với nhau. Vận tốc truyền sóng là", correct: "200 m/s", wrong: ["50 m/s", "150 m/s", "100 m/s"], explain: "Khoảng cách gần nhất giữa 2 điểm vuông pha là λ/4 = 0,5 m ⇒ λ = 2 m ⇒ v = λ.f = 2 × 100 = 200 m/s." },
+          { id: "d6_12", part: "Phần I - Trắc nghiệm", num: 12, type: "mcq", tags: [], text: "Bước sóng λ của sóng cơ học là:", correct: "là quãng đường sóng truyền đi trong thời gian 1 chu kỳ sóng", wrong: ["là khoảng cách giữa hai điểm dao động đồng pha trên phương truyền sóng", "là quãng đường sóng truyền được trong 1 s", "là khoảng cách ngắn nhất giữa hai điểm vuông pha trên phương truyền sóng"], explain: "Theo định nghĩa, bước sóng λ là quãng đường sóng truyền đi được trong 1 chu kì sóng (λ = v.T)." },
+
+          // Phần II - Đúng/Sai (13..14)
+          {
+            id: "d6_13", part: "Phần II - Đúng/Sai", num: 13, type: "tf", tags: ["calc"], svg: "de6_13",
+            text: "Một sóng cơ học truyền dọc theo trục Ox có hình dạng như hình 4.1. Biết tốc độ truyền sóng là 3 m/s.",
+            items: [
+              { key: "a", text: "a) Biên độ sóng là 10 cm.", ans: true, explain: "Đỉnh sóng tại u = 10 cm." },
+              { key: "b", text: "b) Bước sóng của sóng cơ học này là 90 cm.", ans: true, explain: "1 bước sóng dài 6 ô × 15 cm = 90 cm." },
+              { key: "c", text: "c) Tần số của sóng là 2,5 Hz.", ans: false, explain: "f = v/λ = 300 / 90 ≈ 3,33 Hz." },
+              { key: "d", text: "d) Khoảng cách từ đỉnh sóng đến hõm sóng kế cận là 60 cm.", ans: false, explain: "Khoảng cách từ đỉnh đến hõm kế cận là λ/2 = 45 cm." }
+            ]
+          },
+          {
+            id: "d6_14", part: "Phần II - Đúng/Sai", num: 14, type: "tf", tags: [],
+            text: "Xác định nhận định đúng/sai:",
+            items: [
+              { key: "A", text: "A) Sóng ngang có phương dao động vuông góc với phương truyền sóng.", ans: true, explain: "Đúng theo định nghĩa sóng ngang." },
+              { key: "B", text: "B) Sóng cơ làm lan truyền vật chất trên phương truyền sóng.", ans: false, explain: "Không truyền vật chất, chỉ truyền dao động và năng lượng." },
+              { key: "C", text: "C) Sóng cơ lan truyền trong chất khí là sóng dọc.", ans: true, explain: "Trong chất khí chỉ truyền được sóng dọc." },
+              { key: "D", text: "D) Bước sóng là quãng đường sóng truyền được trong thời gian bằng một chu kì sóng.", ans: true, explain: "Đúng theo định nghĩa λ = v.T." },
+              { key: "E", text: "E) Sóng mà trong đó các phần tử của môi trường dao động theo phương trùng với phương truyền sóng gọi là sóng dọc.", ans: true, explain: "Đúng theo định nghĩa sóng dọc." },
+              { key: "F", text: "F) Sóng âm khi truyền trong không khí hay trong chất lỏng là sóng dọc.", ans: true, explain: "Sóng âm trong chất khí và chất lỏng là sóng dọc." },
+              { key: "G", text: "G) Sóng truyền trên mặt nước là sóng dọc.", ans: false, explain: "Sóng truyền trên mặt nước là sóng ngang." },
+              { key: "H", text: "H) Quá trình truyền sóng là quá trình truyền pha dao động.", ans: true, explain: "Quá trình truyền sóng là quá trình truyền pha (trạng thái) dao động." }
+            ]
+          }
+        ]
+      }
+    };
+
+    /* =========================================
+       3. APP STATE & FISHER-YATES SHUFFLE
+       ========================================= */
+    const LETTERS = ["A", "B", "C", "D"];
+    let currentTab = "kttx3";
+    let currentFilter = "all";
+
+    // Runtime state per exam: { questionsOrder: [...], shuffledOptions: { qId: [{text, isCorrect}] }, answers: {} }
+    const state = {};
+
+    function fisherYates(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function initExamState(tabKey, shuffleQuestions = false) {
+      const exam = EXAMS[tabKey];
+      const shuffledOptions = {};
+      exam.questions.forEach(q => {
+        if (q.type === "mcq") {
+          const opts = [
+            { text: q.correct, isCorrect: true },
+            ...q.wrong.map(w => ({ text: w, isCorrect: false }))
+          ];
+          shuffledOptions[q.id] = fisherYates(opts);
+        }
+      });
+
+      let order = exam.questions.map(q => q.id);
+      if (shuffleQuestions) {
+        // Shuffle within each part so sections stay organized
+        const parts = [...new Set(exam.questions.map(q => q.part))];
+        order = [];
+        parts.forEach(p => {
+          const ids = exam.questions.filter(q => q.part === p).map(q => q.id);
+          order.push(...fisherYates(ids));
+        });
+      }
+
+      state[tabKey] = {
+        order,
+        shuffledOptions,
+        answers: {} // mcq: { selectedIdx, isCorrect }, tf: { itemKey: { chosen, isCorrect } }, sa: { raw, isCorrect }
+      };
+    }
+
+    // Initialize all 3 exams on load
+    Object.keys(EXAMS).forEach(k => initExamState(k, false));
+
+    /* =========================================
+       4. SCORING & FILTERING HELPERS
+       ========================================= */
+    function getStats(tabKey) {
+      const exam = EXAMS[tabKey];
+      const st = state[tabKey];
+      let total = 0;
+      let answered = 0;
+      let correct = 0;
+
+      exam.questions.forEach(q => {
+        if (q.type === "mcq" || q.type === "sa") {
+          total += 1;
+          const a = st.answers[q.id];
+          if (a) {
+            answered += 1;
+            if (a.isCorrect) correct += 1;
+          }
+        } else if (q.type === "tf") {
+          total += q.items.length;
+          const a = st.answers[q.id] || {};
+          q.items.forEach(it => {
+            if (a[it.key]) {
+              answered += 1;
+              if (a[it.key].isCorrect) correct += 1;
+            }
+          });
+        }
+      });
+      return { total, answered, correct };
+    }
+
+    function matchesFilter(q, st) {
+      if (currentFilter === "all") return true;
+      if (currentFilter === "tf") return q.type === "tf";
+      if (currentFilter === "calc") return q.tags.includes("calc") || Boolean(q.svg);
+
+      if (currentFilter === "unanswered") {
+        if (q.type === "tf") {
+          const a = st.answers[q.id] || {};
+          return Object.keys(a).length < q.items.length;
+        }
+        return !st.answers[q.id];
+      }
+
+      if (currentFilter === "wrong") {
+        if (q.type === "tf") {
+          const a = st.answers[q.id] || {};
+          return Object.values(a).some(v => v && !v.isCorrect);
+        }
+        return Boolean(st.answers[q.id] && !st.answers[q.id].isCorrect);
+      }
+      return true;
+    }
+
+    /* =========================================
+       5. RENDER UI
+       ========================================= */
+    const questionListEl = document.getElementById("questionList");
+    const progressTextEl = document.getElementById("progressText");
+    const scoreTextEl = document.getElementById("scoreText");
+    const progressFillEl = document.getElementById("progressFill");
+    const examSubtitleEl = document.getElementById("examSubtitle");
+
+    function updateHeaderStats() {
+      const { total, answered, correct } = getStats(currentTab);
+      progressTextEl.textContent = `Đã làm: ${answered}/${total} ý`;
+      scoreTextEl.textContent = `Đúng: ${correct}/${answered || 0}`;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      progressFillEl.style.width = `${pct}%`;
+      examSubtitleEl.textContent = EXAMS[currentTab].title;
+    }
+
+    function renderQuestions() {
+      updateHeaderStats();
+      const exam = EXAMS[currentTab];
+      const st = state[currentTab];
+      const qMap = Object.fromEntries(exam.questions.map(q => [q.id, q]));
+      const orderedQs = st.order.map(id => qMap[id]).filter(q => matchesFilter(q, st));
+
+      if (orderedQs.length === 0) {
+        questionListEl.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:1.8rem;margin-bottom:6px;">🎯</div>
+            <strong>Không có câu hỏi nào khớp bộ lọc này.</strong>
+            <div style="font-size:0.88rem;margin-top:4px;">Hãy chọn bộ lọc "Tất cả" để xem toàn bộ đề.</div>
+          </div>
+        `;
+        return;
+      }
+
+      let html = "";
+      let lastPart = "";
+
+      orderedQs.forEach(q => {
+        if (q.part !== lastPart) {
+          html += `<div class="section-banner">${q.part}</div>`;
+          lastPart = q.part;
+        }
+        html += renderCard(q, st);
+      });
+
+      questionListEl.innerHTML = html;
+    }
+
+    function renderCard(q, st) {
+      const tagsHtml = [
+        q.type === "tf" ? `<span class="badge">Đúng/Sai</span>` : "",
+        q.type === "sa" ? `<span class="badge">Trả lời ngắn</span>` : "",
+        q.tags.includes("calc") ? `<span class="badge calc">Tính toán</span>` : "",
+        q.svg ? `<span class="badge calc">Đồ thị/Hình</span>` : ""
+      ].join("");
+
+      const svgHtml = q.svg ? `<div class="svg-box">${SVG_DIAGRAMS[q.svg]}</div>` : "";
+
+      let bodyHtml = "";
+      if (q.type === "mcq") {
+        bodyHtml = renderMcqBody(q, st);
+      } else if (q.type === "tf") {
+        bodyHtml = renderTfBody(q, st);
+      } else if (q.type === "sa") {
+        bodyHtml = renderSaBody(q, st);
+      }
+
+      return `
+        <article class="q-card" data-qid="${q.id}">
+          <div class="q-header">
+            <span class="q-num">Câu ${q.num}</span>
+            <div class="q-tags">${tagsHtml}</div>
+          </div>
+          <p class="q-text">${q.text}</p>
+          ${svgHtml}
+          ${bodyHtml}
+        </article>
+      `;
+    }
+
+    function renderMcqBody(q, st) {
+      const opts = st.shuffledOptions[q.id];
+      const ans = st.answers[q.id];
+      const correctIdx = opts.findIndex(o => o.isCorrect);
+      const correctLetter = LETTERS[correctIdx];
+
+      const optsHtml = opts.map((opt, idx) => {
+        let cls = "opt-btn";
+        if (ans) {
+          if (idx === correctIdx) cls += " correct";
+          else if (idx === ans.selectedIdx && !ans.isCorrect) cls += " wrong";
+        }
+        return `
+          <button class="${cls}" data-action="mcq" data-qid="${q.id}" data-idx="${idx}" ${ans ? "disabled" : ""}>
+            <span class="opt-letter">${LETTERS[idx]}</span>
+            <span>${opt.text}</span>
+          </button>
+        `;
+      }).join("");
+
+      let explainHtml = "";
+      if (ans) {
+        const statusTitle = ans.isCorrect
+          ? `✅ Chính xác! Đáp án đúng là ${correctLetter}.`
+          : `❌ Chưa đúng! Đáp án đúng là ${correctLetter}.`;
+        explainHtml = `
+          <div class="explain-box ${ans.isCorrect ? "is-correct" : "is-wrong"}">
+            <span class="explain-title">${statusTitle}</span>
+            <div>${q.explain}</div>
+          </div>
+        `;
+      }
+
+      return `<div class="options-list">${optsHtml}</div>${explainHtml}`;
+    }
+
+    function renderTfBody(q, st) {
+      const ansMap = st.answers[q.id] || {};
+      const itemsHtml = q.items.map(it => {
+        const res = ansMap[it.key];
+        let trueCls = "tf-btn";
+        let falseCls = "tf-btn";
+
+        if (res) {
+          if (res.chosen === true) {
+            trueCls += res.isCorrect ? " selected-correct" : " selected-wrong";
+            if (!res.isCorrect) falseCls += " reveal-correct";
+          } else {
+            falseCls += res.isCorrect ? " selected-correct" : " selected-wrong";
+            if (!res.isCorrect) trueCls += " reveal-correct";
+          }
+        }
+
+        const expHtml = res ? `
+          <div class="explain-box ${res.isCorrect ? "is-correct" : "is-wrong"}" style="padding:8px 10px;font-size:0.86rem;">
+            <span class="explain-title">${res.isCorrect ? "✅ Đúng" : "❌ Sai"} — Đáp án: ${it.ans ? "Đúng" : "Sai"}</span>
+            <div>${it.explain}</div>
+          </div>
+        ` : "";
+
+        return `
+          <div class="tf-item">
+            <div class="tf-row">
+              <div class="tf-stmt">${it.text}</div>
+              <div class="tf-btns">
+                <button class="${trueCls}" data-action="tf" data-qid="${q.id}" data-key="${it.key}" data-val="true" ${res ? "disabled" : ""}>Đúng</button>
+                <button class="${falseCls}" data-action="tf" data-qid="${q.id}" data-key="${it.key}" data-val="false" ${res ? "disabled" : ""}>Sai</button>
+              </div>
+            </div>
+            ${expHtml}
+          </div>
+        `;
+      }).join("");
+
+      return `<div class="tf-list">${itemsHtml}</div>`;
+    }
+
+    function renderSaBody(q, st) {
+      const res = st.answers[q.id];
+      const val = res ? res.raw : "";
+      let explainHtml = "";
+      if (res) {
+        explainHtml = `
+          <div class="explain-box ${res.isCorrect ? "is-correct" : "is-wrong"}">
+            <span class="explain-title">${res.isCorrect ? "✅ Chính xác!" : `❌ Chưa đúng! Đáp án: ${q.displayAns}`}</span>
+            <div>${q.explain}</div>
+          </div>
+        `;
+      }
+      return `
+        <div class="sa-group">
+          <input type="text" inputmode="decimal" class="sa-input" id="sa_${q.id}" placeholder="Nhập đáp số (vd: ${q.displayAns})..." value="${val}" ${res ? "disabled" : ""}/>
+          <button class="sa-submit" data-action="sa" data-qid="${q.id}" ${res ? "disabled" : ""}>Kiểm tra</button>
+        </div>
+        ${explainHtml}
+      `;
+    }
+
+    /* =========================================
+       6. INTERACTION HANDLERS
+       ========================================= */
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    // Event delegation for all question interactions
+    questionListEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn || btn.disabled) return;
+
+      const action = btn.dataset.action;
+      const qid = btn.dataset.qid;
+      const st = state[currentTab];
+      const q = EXAMS[currentTab].questions.find(item => item.id === qid);
+
+      if (action === "mcq") {
+        const idx = Number(btn.dataset.idx);
+        const isCorrect = st.shuffledOptions[qid][idx].isCorrect;
+        st.answers[qid] = { selectedIdx: idx, isCorrect };
+        renderQuestions();
+      } else if (action === "tf") {
+        const key = btn.dataset.key;
+        const chosen = btn.dataset.val === "true";
+        const item = q.items.find(i => i.key === key);
+        if (!st.answers[qid]) st.answers[qid] = {};
+        st.answers[qid][key] = { chosen, isCorrect: chosen === item.ans };
+        renderQuestions();
+      } else if (action === "sa") {
+        const inputEl = document.getElementById(`sa_${qid}`);
+        const raw = (inputEl.value || "").trim();
+        if (!raw) {
+          showToast("Vui lòng nhập đáp án trước khi kiểm tra!");
+          inputEl.focus();
+          return;
+        }
+        const normalized = parseFloat(raw.replace(",", "."));
+        const isCorrect = !Number.isNaN(normalized) && Math.abs(normalized - q.answer) < 0.015;
+        st.answers[qid] = { raw, isCorrect };
+        renderQuestions();
+      }
+    });
+
+    // Allow pressing Enter in Short Answer input
+    questionListEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && e.target.classList.contains("sa-input")) {
+        const qid = e.target.id.replace("sa_", "");
+        const btn = questionListEl.querySelector(`button[data-action="sa"][data-qid="${qid}"]`);
+        if (btn && !btn.disabled) btn.click();
+      }
+    });
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.dataset.tab;
+        renderQuestions();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // Filter switching
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentFilter = chip.dataset.filter;
+        renderQuestions();
+      });
+    });
+
+    // Reset current exam (also reshuffles MCQ options)
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      initExamState(currentTab, false);
+      renderQuestions();
+      showToast("Đã làm lại đề và trộn mới đáp án!");
+    });
+
+    // Shuffle both question order & options
+    document.getElementById("shuffleAllBtn").addEventListener("click", () => {
+      initExamState(currentTab, true);
+      renderQuestions();
+      showToast("🔀 Đã trộn ngẫu nhiên thứ tự câu hỏi & đáp án!");
+    });
+
+    // Light / Dark Mode Toggle
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeBtn.textContent = isDark ? "🌙" : "☀️";
+    });
+
+    // Collapse / Expand Top Bar
+    const topbar = document.getElementById("topbar");
+    const collapseBtn = document.getElementById("collapseBtn");
+    collapseBtn.addEventListener("click", () => {
+      const collapsed = topbar.classList.toggle("collapsed");
+      collapseBtn.textContent = collapsed ? "▼" : "▲";
+    });
+
+    // Auto-hide top bar on scroll down, show on scroll up
+    let lastScrollY = window.scrollY;
+    window.addEventListener("scroll", () => {
+      const currentY = window.scrollY;
+      if (currentY > 110 && currentY > lastScrollY + 6) {
+        topbar.classList.add("hidden");
+      } else if (currentY < lastScrollY - 6 || currentY <= 40) {
+        topbar.classList.remove("hidden");
+      }
+      lastScrollY = currentY;
+    }, { passive: true });
+
+    // Initial Render
+    renderQuestions();
+  </script>
+</body>
+</html>

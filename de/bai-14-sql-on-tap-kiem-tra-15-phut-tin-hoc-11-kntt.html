@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 14: SQL - Ôn tập kiểm tra 15 phút (Tin học 11 KNTT)</title>
+  <style>
+    /* =========================================================
+       DESIGN TOKENS (LIGHT / DARK MODE)
+       ========================================================= */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-text: #1e40af;
+
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
+      --warning-border: #fcd34d;
+
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --inline-code-bg: #e2e8f0;
+      --inline-code-text: #0f172a;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 8px 22px rgba(15, 23, 42, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+
+      --primary: #60a5fa;
+      --primary-hover: #3b82f6;
+      --primary-soft: #172554;
+      --primary-text: #bfdbfe;
+
+      --success: #4ade80;
+      --success-bg: #052e16;
+      --success-border: #166534;
+
+      --danger: #f87171;
+      --danger-bg: #450a0a;
+      --danger-border: #991b1b;
+
+      --warning-bg: #451a03;
+      --warning-text: #fde68a;
+      --warning-border: #92400e;
+
+      --code-bg: #020617;
+      --code-text: #93c5fd;
+      --inline-code-bg: #1e293b;
+      --inline-code-text: #93c5fd;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    /* =========================================================
+       BASE & MOBILE-FIRST SHELL (MAX-WIDTH 480PX)
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 56px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      color: var(--inline-code-text);
+      padding: 2px 6px;
+      border-radius: 5px;
+      word-break: break-word;
+    }
+
+    pre {
+      margin: 10px 0 12px;
+      padding: 12px 14px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+      word-break: normal;
+      white-space: pre;
+    }
+
+    /* =========================================================
+       SMART AUTO-HIDE & COLLAPSIBLE TOP BAR
+       ========================================================= */
+    .smart-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.24s ease;
+    }
+
+    .smart-topbar.slide-hidden {
+      transform: translateY(-100%);
+    }
+
+    .topbar-inner {
+      padding: 10px 12px 8px;
+    }
+
+    .topbar-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-block {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .score-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .score-pill {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      padding: 1px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .collapse-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .topbar-collapsible {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topbar-collapsible.is-collapsed {
+      display: none;
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      min-height: 44px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .tool-btn:active {
+      transform: scale(0.97);
+    }
+
+    .tool-btn.primary-soft {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-text);
+      flex: 1;
+    }
+
+    .tool-btn.primary-solid {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      flex: 1;
+    }
+
+    .tool-btn.timer-running {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .tool-btn.timer-warn {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease;
+    }
+
+    /* Floating reopen button when topbar auto-hides */
+    .floating-bar-btn {
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      z-index: 55;
+      min-height: 44px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-bar-btn.visible {
+      display: inline-flex;
+    }
+
+    /* Inline Toast & Reset Confirmation (NO alert/confirm) */
+    .toast-banner {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .toast-banner.open {
+      display: block;
+    }
+
+    .confirm-banner {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--warning-bg);
+      color: var(--warning-text);
+      border: 1px solid var(--warning-border);
+      font-size: 13.5px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .confirm-banner.open {
+      display: flex;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* =========================================================
+       FILTER PILLS
+       ========================================================= */
+    .filter-section {
+      padding: 12px 12px 4px;
+    }
+
+    .scroll-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .scroll-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* =========================================================
+       QUIZ CARDS
+       ========================================================= */
+    .quiz-container {
+      padding: 8px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-divider {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--primary-text);
+      background: var(--primary-soft);
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--primary);
+      margin-top: 4px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .q-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .q-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-text);
+    }
+
+    .q-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 12px;
+    }
+
+    /* Part I: MCQ */
+    .mcq-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mcq-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.4;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .mcq-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .mcq-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex: 0 0 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+
+    .mcq-btn.is-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .mcq-btn.is-correct .opt-letter {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    .mcq-btn.is-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .mcq-btn.is-wrong .opt-letter {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    /* Part II: True/False */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tf-item {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .tf-stmt {
+      font-size: 15px;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+
+    .tf-stmt strong {
+      color: var(--primary-text);
+    }
+
+    .tf-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tf-btn {
+      min-height: 46px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tf-btn:disabled {
+      cursor: default;
+      opacity: 0.68;
+    }
+
+    .tf-btn.is-correct {
+      opacity: 1;
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .tf-btn.is-wrong {
+      opacity: 1;
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    /* Part III: Short Answer */
+    .short-form {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .short-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 46px;
+      padding: 10px 12px;
+      font-size: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      outline: none;
+    }
+
+    .short-input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .short-input.is-correct {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .short-input.is-wrong {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .check-btn {
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .check-btn:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    /* Explanation Box */
+    .exp-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      line-height: 1.45;
+      border-left: 4px solid var(--primary);
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .exp-box.exp-correct {
+      border-left-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .exp-box.exp-wrong {
+      border-left-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .exp-title {
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .exp-correct .exp-title {
+      color: var(--success);
+    }
+
+    .exp-wrong .exp-title {
+      color: var(--danger);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 6px 14px 20px;
+    }
+
+    /* =========================================================
+       SQL CHEATSHEET MODAL
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 86vh;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--primary-soft);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary-text);
+      margin: 0;
+    }
+
+    .modal-close {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 18px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 14px 16px 20px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14px;
+    }
+
+    .cheat-block {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .cheat-block h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-text);
+    }
+
+    .cheat-block ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .cheat-tip {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+      border: 1px solid var(--warning-border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .cheat-tip h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--warning-text);
+    }
+
+    .cheat-tip ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+  </style>
+</head>
+<body>
+  <!-- FLOATING REOPEN BUTTON WHEN TOPBAR AUTO-HIDES -->
+  <button type="button" class="floating-bar-btn" id="floatingShowBtn" aria-label="Hiện thanh điều khiển">
+    ▼ <span id="floatingScore">0/70</span>
+  </button>
+
+  <div class="app-shell">
+    <!-- SMART AUTO-HIDE & COLLAPSIBLE TOP BAR -->
+    <header class="smart-topbar" id="smartTopbar">
+      <div class="topbar-inner">
+        <div class="topbar-row-1">
+          <div class="brand-block">
+            <div class="brand-title">Bài 14: SQL – Tin học 11 (KNTT)</div>
+            <div class="score-line">
+              <span id="scoreText">Đúng: 0 / 0 (Tổng 70 ý)</span>
+              <span class="score-pill" id="accPill">0%</span>
+            </div>
+          </div>
+          <button type="button" class="collapse-btn" id="collapseBtn" aria-label="Thu gọn hoặc mở rộng thanh công cụ" aria-expanded="true">▲</button>
+        </div>
+
+        <div class="topbar-collapsible" id="topbarCollapsible">
+          <div class="action-row">
+            <button type="button" class="tool-btn primary-solid" id="shuffleExamBtn">🔀 Trộn lại đề &amp; đáp án</button>
+            <button type="button" class="tool-btn primary-soft" id="cheatBtn">📖 Tra nhanh SQL</button>
+          </div>
+          <div class="action-row">
+            <button type="button" class="tool-btn" id="timerToggleBtn" aria-label="Bắt đầu hoặc tạm dừng đồng hồ 15 phút">
+              <span id="timerIcon">▶</span><span id="timerText">15:00</span>
+            </button>
+            <button type="button" class="tool-btn" id="timerResetBtn" aria-label="Đặt lại đồng hồ 15 phút">↺ 15p</button>
+            <button type="button" class="tool-btn" id="themeBtn" aria-label="Đổi chế độ Sáng/Tối">🌙</button>
+            <button type="button" class="tool-btn" id="resetBtn" aria-label="Làm lại bài">↺ Làm lại</button>
+          </div>
+          <div class="progress-track" aria-label="Tiến độ làm bài">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <!-- Inline Toast -->
+        <div class="toast-banner" id="toastBanner" role="status"></div>
+
+        <!-- Inline Reset Confirmation (NO window.confirm) -->
+        <div class="confirm-banner" id="confirmBanner" role="alert">
+          <span>Xoá toàn bộ đáp án để làm lại?</span>
+          <div class="confirm-actions">
+            <button type="button" class="btn-sm btn-danger" id="confirmResetYes">Làm lại</button>
+            <button type="button" class="btn-sm btn-ghost" id="confirmResetNo">Huỷ</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- FILTER PILLS -->
+    <section class="filter-section" aria-label="Lọc câu hỏi">
+      <div class="scroll-row" id="filterRow">
+        <button type="button" class="filter-pill active" data-filter="all">Tất cả (46)</button>
+        <button type="button" class="filter-pill" data-filter="unanswered">Chưa làm</button>
+        <button type="button" class="filter-pill" data-filter="wrong">Làm sai</button>
+        <button type="button" class="filter-pill" data-filter="mcq">Phần I (30)</button>
+        <button type="button" class="filter-pill" data-filter="tf">Phần II (8)</button>
+        <button type="button" class="filter-pill" data-filter="short">Phần III (8)</button>
+      </div>
+    </section>
+
+    <!-- QUIZ CONTAINER -->
+    <main class="quiz-container" id="quizContainer"></main>
+
+    <footer class="footer-note">
+      Bám sát 100% SGK Tin học 11 (Kết nối tri thức) – Bài 14 trang 69–72. Chúc bạn kiểm tra 15 phút đạt 10 điểm!
+    </footer>
+  </div>
+
+  <!-- SQL CHEATSHEET MODAL -->
+  <div class="modal-backdrop" id="cheatModal" role="dialog" aria-modal="true" aria-labelledby="cheatModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 class="modal-title" id="cheatModalTitle">📖 Bảng tra nhanh SQL (SGK tr. 69–72)</h2>
+        <button type="button" class="modal-close" id="closeCheatBtn" aria-label="Đóng bảng tra nhanh">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="cheat-block">
+          <h3>1. DDL – Ngôn ngữ định nghĩa dữ liệu</h3>
+          <ul>
+            <li><code>CREATE DATABASE &lt;tên_CSDL&gt;;</code> – Khởi tạo CSDL</li>
+            <li><code>CREATE TABLE &lt;tên_bảng&gt; (...);</code> – Khởi tạo bảng</li>
+            <li><code>ALTER TABLE &lt;tên_bảng&gt; ...;</code> – Thay đổi định nghĩa bảng</li>
+            <li><code>PRIMARY KEY</code> – Khai báo khoá chính</li>
+            <li><code>FOREIGN KEY (...) REFERENCES ...</code> – Khai báo khoá ngoài</li>
+          </ul>
+        </div>
+
+        <div class="cheat-block">
+          <h3>2. Kiểu dữ liệu SQL (Bảng 14.2)</h3>
+          <ul>
+            <li><code>CHAR(n)</code> / <code>CHARACTER(n)</code>: Xâu cố định n kí tự (thiếu tự thêm khoảng trắng bên phải).</li>
+            <li><code>VARCHAR(n)</code>: Xâu độ dài thay đổi, không vượt quá n kí tự.</li>
+            <li><code>INT</code> / <code>INTEGER</code>: Số nguyên.</li>
+            <li><code>REAL</code>: Số thực dấu phẩy động.</li>
+            <li><code>BOOLEAN</code>: Kiểu lôgic Đúng (<code>1</code>) / Sai (<code>0</code>).</li>
+            <li><code>DATE</code>: Ngày tháng dạng <code>'YYYY-MM-DD'</code>.</li>
+            <li><code>TIME</code>: Thời gian dạng <code>'HH:MM:SS'</code>.</li>
+          </ul>
+        </div>
+
+        <div class="cheat-block">
+          <h3>3. DML – Ngôn ngữ thao tác dữ liệu</h3>
+          <ul>
+            <li><strong>Truy xuất:</strong> <code>SELECT &lt;cột / AVG()&gt; FROM &lt;bảng&gt; [INNER JOIN ... ON ...] [WHERE &lt;điều_kiện&gt;] [ORDER BY &lt;cột&gt;];</code></li>
+            <li><strong>Thêm dòng:</strong> <code>INSERT INTO &lt;bảng&gt; VALUES (...);</code></li>
+            <li><strong>Sửa dữ liệu:</strong> <code>UPDATE &lt;bảng&gt; SET &lt;cột&gt; = &lt;giá_trị&gt; WHERE &lt;điều_kiện&gt;;</code></li>
+            <li><strong>Xoá dòng:</strong> <code>DELETE FROM &lt;bảng&gt; WHERE &lt;điều_kiện&gt;;</code></li>
+          </ul>
+        </div>
+
+        <div class="cheat-block">
+          <h3>4. DCL – Ngôn ngữ kiểm soát dữ liệu</h3>
+          <ul>
+            <li><strong>Cấp quyền:</strong> <code>GRANT &lt;quyền&gt; ON &lt;CSDL.bảng&gt; TO &lt;người_dùng&gt;;</code></li>
+            <li><strong>Thu hồi quyền:</strong> <code>REVOKE &lt;quyền&gt; ON &lt;CSDL.bảng&gt; FROM &lt;người_dùng&gt;;</code></li>
+          </ul>
+        </div>
+
+        <div class="cheat-tip">
+          <h3>⚠️ 5 bẫy hay sai khi kiểm tra 15 phút</h3>
+          <ul>
+            <li><code>ALTER TABLE</code> (DDL) sửa <strong>cấu trúc bảng</strong>; <code>UPDATE</code> (DML) sửa <strong>dữ liệu trong bảng</strong>.</li>
+            <li><code>GRANT</code> đi với <code>TO</code>, còn <code>REVOKE</code> đi với <code>FROM</code> (<code>ON</code> luôn đứng trước).</li>
+            <li><code>CHAR(n)</code> cố định độ dài; <code>VARCHAR(n)</code> thay đổi độ dài tối đa n kí tự.</li>
+            <li>Thứ tự bắt buộc: <code>SELECT → FROM → WHERE → ORDER BY</code>.</li>
+            <li>Dấu <code>*</code> trong <code>music.*</code> áp dụng cho <strong>tất cả các bảng</strong> trong CSDL <code>music</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       RAW QUESTION BANK: 46 QUESTIONS (70 SCORED ITEMS)
+       - Part I (30 MCQs): answer indices deliberately varied
+         AND Fisher-Yates shuffled on load & on reshuffle!
+       ========================================================= */
+    const RAW_QUESTIONS = [
+      // ==================== PHẦN I: 30 CÂU TRẮC NGHIỆM ====================
+      {
+        id: "m1", type: "mcq", tag: "Khái niệm SQL",
+        q: "SQL là viết tắt của cụm từ tiếng Anh nào sau đây?",
+        options: [
+          "Simple Query Language",
+          "Structured Query Language",
+          "System Question Language",
+          "Standard Quick Language"
+        ],
+        answer: 1,
+        exp: "SGK Bài 14 (tr. 69): SQL là viết tắt của <strong>Structured Query Language</strong> (Ngôn ngữ truy vấn có cấu trúc)."
+      },
+      {
+        id: "m2", type: "mcq", tag: "Lịch sử SQL",
+        q: "Ngôn ngữ truy vấn SQL được xây dựng từ khoảng thời gian nào?",
+        options: [
+          "Những năm 1950",
+          "Những năm 1990",
+          "Những năm 1970",
+          "Những năm 2000"
+        ],
+        answer: 2,
+        exp: "SGK Bài 14 (tr. 70): SQL được xây dựng từ <strong>những năm 1970</strong> và trở thành ngôn ngữ truy vấn tiêu chuẩn."
+      },
+      {
+        id: "m3", type: "mcq", tag: "Lợi ích SQL",
+        q: "Điểm khác biệt cốt lõi giữa việc dùng ngôn ngữ truy vấn SQL so với lập trình trực tiếp theo thủ tục là gì?",
+        options: [
+          "Người dùng phải biết rõ cấu trúc vật lí của tệp dữ liệu",
+          "SQL chỉ chạy được trên duy nhất một hệ QTCSDL",
+          "SQL không cần hệ QTCSDL hỗ trợ khi thực thi",
+          "Người dùng chỉ cần nêu yêu cầu muốn làm gì, không cần viết thủ tục truy cập dữ liệu hay biết chi tiết cấu trúc tệp"
+        ],
+        answer: 3,
+        exp: "SGK Bài 14 (tr. 69): Với SQL, người dùng chỉ cần viết ra yêu cầu muốn làm gì, mọi việc còn lại do hệ QTCSDL thực hiện."
+      },
+      {
+        id: "m4", type: "mcq", tag: "Thành phần SQL",
+        q: "Ngôn ngữ SQL gồm 3 thành phần chính nào sau đây?",
+        options: [
+          "DDL, DML, DCL",
+          "HTML, CSS, JS",
+          "DDL, XML, DCL",
+          "DML, PHP, SQL"
+        ],
+        answer: 0,
+        exp: "SGK Bài 14 (tr. 70): SQL có 3 thành phần là <strong>DDL, DML và DCL</strong>."
+      },
+      {
+        id: "m5", type: "mcq", tag: "Thành phần DDL",
+        q: "Thành phần <code>DDL</code> trong SQL viết tắt của cụm từ nào và có chức năng gì?",
+        options: [
+          "Data Deletion Language – ngôn ngữ xoá dữ liệu",
+          "Data Definition Language – ngôn ngữ định nghĩa dữ liệu",
+          "Data Display Language – ngôn ngữ hiển thị dữ liệu",
+          "Database Design Logic – lôgic thiết kế CSDL"
+        ],
+        answer: 1,
+        exp: "SGK Bài 14 (tr. 70): <code>DDL</code> = <strong>Data Definition Language</strong> (ngôn ngữ định nghĩa dữ liệu)."
+      },
+      {
+        id: "m6", type: "mcq", tag: "Thành phần DML",
+        q: "Thành phần <code>DML</code> trong SQL dùng để làm gì?",
+        options: [
+          "Chỉ dùng để khởi tạo CSDL và tạo bảng",
+          "Cấp quyền và thu hồi quyền truy cập của người dùng",
+          "Cập nhật và truy xuất dữ liệu",
+          "Sao lưu và phục hồi ổ đĩa cứng"
+        ],
+        answer: 2,
+        exp: "SGK Bài 14 (tr. 71): Thành phần DML cung cấp các câu truy vấn <strong>cập nhật và truy xuất dữ liệu</strong>."
+      },
+      {
+        id: "m7", type: "mcq", tag: "Thành phần DCL",
+        q: "Thành phần <code>DCL</code> trong SQL dùng để làm gì?",
+        options: [
+          "Kiểm soát quyền truy cập dữ liệu của người dùng",
+          "Định nghĩa cấu trúc bảng và khoá chính",
+          "Thêm mới, chỉnh sửa và xoá các dòng dữ liệu",
+          "Tính trung bình cộng dữ liệu trong bảng"
+        ],
+        answer: 0,
+        exp: "SGK Bài 14 (tr. 72): Thành phần DCL cung cấp các câu truy vấn <strong>kiểm soát quyền người dùng</strong> đối với CSDL."
+      },
+      {
+        id: "m8", type: "mcq", tag: "Cú pháp SQL",
+        q: "Kí tự nào được dùng để kết thúc một câu truy vấn SQL chuẩn theo SGK?",
+        options: [
+          "Dấu phẩy (,)",
+          "Dấu hai chấm (:)",
+          "Dấu chấm (.)",
+          "Dấu chấm phẩy (;)"
+        ],
+        answer: 3,
+        exp: "SGK Bài 14 (tr. 70): Các dấu chấm phẩy <code>;</code> được dùng để kết thúc câu truy vấn."
+      },
+      {
+        id: "m9", type: "mcq", tag: "DDL",
+        q: "Câu lệnh nào dùng để khởi tạo một cơ sở dữ liệu mới tên là <code>music</code>?",
+        options: [
+          "<code>NEW DATABASE music;</code>",
+          "<code>CREATE DATABASE music;</code>",
+          "<code>CREATE TABLE music;</code>",
+          "<code>ALTER DATABASE music;</code>"
+        ],
+        answer: 1,
+        exp: "SGK Bài 14 (tr. 70): Khởi tạo CSDL dùng cú pháp <code>CREATE DATABASE &lt;tên_CSDL&gt;;</code>."
+      },
+      {
+        id: "m10", type: "mcq", tag: "DDL",
+        q: "Câu lệnh nào dùng để khởi tạo một bảng mới trong CSDL?",
+        options: [
+          "<code>INSERT TABLE</code>",
+          "<code>ALTER TABLE</code>",
+          "<code>CREATE TABLE</code>",
+          "<code>UPDATE TABLE</code>"
+        ],
+        answer: 2,
+        exp: "SGK Bài 14 (Bảng 14.1): <code>CREATE TABLE</code> dùng để khởi tạo bảng."
+      },
+      {
+        id: "m11", type: "mcq", tag: "DDL",
+        q: "Để thay đổi định nghĩa/cấu trúc bảng (như thêm khoá chính <code>Mid</code> cho bảng <code>bannhac</code>), ta dùng câu lệnh nào?",
+        options: [
+          "<code>ALTER TABLE bannhac ADD PRIMARY KEY (Mid);</code>",
+          "<code>UPDATE TABLE bannhac SET PRIMARY KEY (Mid);</code>",
+          "<code>CREATE PRIMARY KEY (Mid) ON bannhac;</code>",
+          "<code>INSERT PRIMARY KEY (Mid) INTO bannhac;</code>"
+        ],
+        answer: 0,
+        exp: "SGK Bài 14 (tr. 70): <code>ALTER TABLE bannhac ADD PRIMARY KEY (Mid);</code> dùng để thêm khoá chính cho bảng đã tạo."
+      },
+      {
+        id: "m12", type: "mcq", tag: "DDL",
+        q: "Cụm từ khoá nào dùng để khai báo khoá ngoài tham chiếu đến bảng khác trong DDL?",
+        options: [
+          "<code>PRIMARY KEY ... REFERENCES ...</code>",
+          "<code>INNER JOIN ... ON ...</code>",
+          "<code>OUTER KEY ... LINKS ...</code>",
+          "<code>FOREIGN KEY ... REFERENCES ...</code>"
+        ],
+        answer: 3,
+        exp: "SGK Bài 14 (Bảng 14.1): <code>FOREIGN KEY ... REFERENCES ...</code> dùng để khai báo khoá ngoài."
+      },
+      {
+        id: "m13", type: "mcq", tag: "Kiểu dữ liệu",
+        q: "Sự khác biệt giữa kiểu dữ liệu <code>CHAR(n)</code> và <code>VARCHAR(n)</code> trong SQL là gì?",
+        options: [
+          "<code>CHAR(n)</code> lưu số nguyên, còn <code>VARCHAR(n)</code> lưu xâu kí tự",
+          "<code>CHAR(n)</code> có độ dài cố định n kí tự (tự thêm khoảng trắng bên phải nếu thiếu); <code>VARCHAR(n)</code> có độ dài thay đổi không quá n kí tự",
+          "<code>CHAR(n)</code> có độ dài thay đổi, còn <code>VARCHAR(n)</code> có độ dài cố định",
+          "Hai kiểu dữ liệu này hoàn toàn giống nhau"
+        ],
+        answer: 1,
+        exp: "SGK Bài 14 (Bảng 14.2): <code>CHAR(n)</code> cố định độ dài n kí tự; <code>VARCHAR(n)</code> có độ dài thay đổi, tối đa n kí tự."
+      },
+      {
+        id: "m14", type: "mcq", tag: "Kiểu dữ liệu",
+        q: "Kiểu dữ liệu <code>DATE</code> trong SQL theo SGK có định dạng chuẩn nào?",
+        options: [
+          "<code>'DD-MM-YYYY'</code>",
+          "<code>'MM/DD/YYYY'</code>",
+          "<code>'YYYY-MM-DD'</code>",
+          "<code>'HH:MM:SS'</code>"
+        ],
+        answer: 2,
+        exp: "SGK Bài 14 (Bảng 14.2): Kiểu <code>DATE</code> lưu ngày tháng theo dạng <code>'YYYY-MM-DD'</code>."
+      },
+      {
+        id: "m15", type: "mcq", tag: "Kiểu dữ liệu",
+        q: "Kiểu dữ liệu <code>TIME</code> trong SQL có định dạng chuẩn nào?",
+        options: [
+          "<code>'HH:MM:SS'</code>",
+          "<code>'YYYY-MM-DD'</code>",
+          "<code>'SS:MM:HH'</code>",
+          "<code>'DD:HH:MM'</code>"
+        ],
+        answer: 0,
+        exp: "SGK Bài 14 (Bảng 14.2): Kiểu <code>TIME</code> lưu thời gian theo dạng <code>'HH:MM:SS'</code>."
+      },
+      {
+        id: "m16", type: "mcq", tag: "Kiểu dữ liệu",
+        q: "Kiểu dữ liệu nào lưu giá trị lôgic Đúng (1) hoặc Sai (0)?",
+        options: [
+          "<code>INT</code>",
+          "<code>REAL</code>",
+          "<code>CHAR(1)</code>",
+          "<code>BOOLEAN</code>"
+        ],
+        answer: 3,
+        exp: "SGK Bài 14 (Bảng 14.2): <code>BOOLEAN</code> là kiểu lôgic có giá trị Đúng (1) hay Sai (0)."
+      },
+      {
+        id: "m17", type: "mcq", tag: "Kiểu dữ liệu",
+        q: "Kiểu dữ liệu nào lưu số thực dấu phẩy động trong SQL (theo Bảng 14.2 SGK)?",
+        options: [
+          "<code>INTEGER</code>",
+          "<code>REAL</code>",
+          "<code>BOOLEAN</code>",
+          "<code>VARCHAR</code>"
+        ],
+        answer: 1,
+        exp: "SGK Bài 14 (Bảng 14.2): <code>REAL</code> là kiểu số thực dấu phẩy động."
+      },
+      {
+        id: "m18", type: "mcq", tag: "DML - WHERE",
+        q: "Trong câu lệnh <code>SELECT Mid, TenBN FROM bannhac WHERE Aid = 1 ORDER BY TenBN;</code>, mệnh đề <code>WHERE</code> có tác dụng gì?",
+        options: [
+          "Sắp xếp kết quả theo thứ tự bảng chữ cái",
+          "Liên kết bảng bannhac với bảng nhacsi",
+          "Chỉ định chọn các dòng thoả mãn điều kiện xác định",
+          "Đổi tên các cột khi hiển thị"
+        ],
+        answer: 2,
+        exp: "SGK Bài 14 (Bảng 14.3): <code>WHERE &lt;điều kiện chọn&gt;</code> chỉ định chọn chỉ các dòng thoả mãn điều kiện."
+      },
+      {
+        id: "m19", type: "mcq", tag: "DML - ORDER BY",
+        q: "Mệnh đề <code>ORDER BY TenBN</code> trong câu truy vấn <code>SELECT</code> có tác dụng gì?",
+        options: [
+          "Sắp xếp các dòng kết quả theo thứ tự trường <code>TenBN</code>",
+          "Lọc ra các bản nhạc có tên trùng nhau",
+          "Xoá các bản nhạc không có tên",
+          "Tính số lượng bản nhạc trong bảng"
+        ],
+        answer: 0,
+        exp: "SGK Bài 14 (Bảng 14.3): <code>ORDER BY &lt;tên trường&gt;</code> dùng để sắp xếp các dòng kết quả theo thứ tự chỉ định."
+      },
+      {
+        id: "m20", type: "mcq", tag: "DML - SELECT",
+        q: "Để lấy TẤT CẢ các cột và tất cả các dòng của bảng <code>nhacsi</code>, câu truy vấn đúng là gì?",
+        options: [
+          "<code>GET ALL FROM nhacsi;</code>",
+          "<code>SHOW TABLE nhacsi;</code>",
+          "<code>SELECT ALL nhacsi;</code>",
+          "<code>SELECT * FROM nhacsi;</code>"
+        ],
+        answer: 3,
+        exp: "Dấu sao <code>*</code> sau <code>SELECT</code> đại diện cho tất cả các cột trong bảng."
+      },
+      {
+        id: "m21", type: "mcq", tag: "DML - Hàm AVG",
+        q: "Câu truy vấn <code>SELECT AVG(tb) FROM diemtoan_11A;</code> thực hiện công việc gì?",
+        options: [
+          "Tìm điểm cao nhất của cột <code>tb</code>",
+          "Tính và lấy ra điểm trung bình cộng cột <code>tb</code> của tất cả học sinh lớp 11A",
+          "Đếm số học sinh có điểm trên trung bình",
+          "Tính tổng điểm cột <code>tb</code> của cả lớp 11A"
+        ],
+        answer: 1,
+        exp: "SGK Bài 14 (tr. 72): Hàm <code>AVG(tb)</code> tính trung bình cộng tất cả các giá trị ở cột <code>tb</code>."
+      },
+      {
+        id: "m22", type: "mcq", tag: "DML - JOIN",
+        q: "Để liên kết hai bảng <code>bannhac</code> và <code>nhacsi</code> theo trường chung <code>Aid</code>, mệnh đề nào được dùng trong SQL?",
+        options: [
+          "<code>CONNECT bannhac WITH nhacsi BY Aid</code>",
+          "<code>MERGE bannhac, nhacsi WHERE Aid</code>",
+          "<code>INNER JOIN nhacsi ON bannhac.Aid = nhacsi.Aid</code>",
+          "<code>FOREIGN KEY bannhac.Aid = nhacsi.Aid</code>"
+        ],
+        answer: 2,
+        exp: "SGK Bài 14 (tr. 71): Liên kết 2 bảng dùng <code>FROM bannhac INNER JOIN nhacsi ON bannhac.Aid = nhacsi.Aid;</code>."
+      },
+      {
+        id: "m23", type: "mcq", tag: "DML - INSERT",
+        q: "Câu lệnh nào dùng để thêm hai dòng mới vào bảng <code>nhacsi</code>?",
+        options: [
+          "<code>INSERT INTO nhacsi VALUES (5, 'Phú Quang'), (6, 'Phan Huỳnh Điểu');</code>",
+          "<code>ADD INTO nhacsi VALUES (5, 'Phú Quang'), (6, 'Phan Huỳnh Điểu');</code>",
+          "<code>UPDATE nhacsi VALUES (5, 'Phú Quang'), (6, 'Phan Huỳnh Điểu');</code>",
+          "<code>CREATE ROW nhacsi (5, 'Phú Quang'), (6, 'Phan Huỳnh Điểu');</code>"
+        ],
+        answer: 0,
+        exp: "SGK Bài 14 (tr. 71): Cú pháp thêm dữ liệu là <code>INSERT INTO &lt;tên bảng&gt; VALUES &lt;danh sách giá trị&gt;;</code>."
+      },
+      {
+        id: "m24", type: "mcq", tag: "DML - DELETE",
+        q: "Câu lệnh nào dùng để xoá dòng có <code>Mid = '0005'</code> trong bảng <code>bannhac</code>?",
+        options: [
+          "<code>REMOVE FROM bannhac WHERE Mid = '0005';</code>",
+          "<code>DROP FROM bannhac WHERE Mid = '0005';</code>",
+          "<code>CLEAR bannhac WHERE Mid = '0005';</code>",
+          "<code>DELETE FROM bannhac WHERE Mid = '0005';</code>"
+        ],
+        answer: 3,
+        exp: "SGK Bài 14 (tr. 71): <code>DELETE FROM bannhac WHERE Mid = '0005';</code> xoá dòng thoả mãn điều kiện."
+      },
+      {
+        id: "m25", type: "mcq", tag: "DML - UPDATE",
+        q: "Câu lệnh nào dùng để sửa tên nhạc sĩ thành <code>'Hoàng Hiệp'</code> ở dòng có <code>Aid = 6</code> trong bảng <code>nhacsi</code>?",
+        options: [
+          "<code>ALTER TABLE nhacsi SET TenNS = 'Hoàng Hiệp' WHERE Aid = 6;</code>",
+          "<code>UPDATE nhacsi SET TenNS = 'Hoàng Hiệp' WHERE Aid = 6;</code>",
+          "<code>UPDATE nhacsi WHERE Aid = 6 SET TenNS = 'Hoàng Hiệp';</code>",
+          "<code>INSERT INTO nhacsi SET TenNS = 'Hoàng Hiệp' WHERE Aid = 6;</code>"
+        ],
+        answer: 1,
+        exp: "SGK Bài 14 (tr. 71): <code>UPDATE &lt;tên bảng&gt; SET &lt;tên trường&gt; = &lt;giá trị&gt; WHERE &lt;điều kiện&gt;;</code>."
+      },
+      {
+        id: "m26", type: "mcq", tag: "Bẫy DDL vs DML",
+        q: "Câu lệnh nào sau đây thuộc nhóm <code>DDL</code> (ngôn ngữ định nghĩa dữ liệu)?",
+        options: [
+          "<code>UPDATE</code>",
+          "<code>DELETE FROM</code>",
+          "<code>ALTER TABLE</code>",
+          "<code>SELECT</code>"
+        ],
+        answer: 2,
+        exp: "<code>ALTER TABLE</code> dùng để thay đổi định nghĩa/cấu trúc bảng nên thuộc DDL; còn <code>UPDATE</code>, <code>DELETE</code>, <code>SELECT</code> thuộc DML."
+      },
+      {
+        id: "m27", type: "mcq", tag: "DCL - GRANT",
+        q: "Câu truy vấn <code>GRANT SELECT ON music.* TO guest;</code> có ý nghĩa gì?",
+        options: [
+          "Cấp quyền dùng truy vấn SELECT đối với tất cả các bảng trong CSDL <code>music</code> cho người dùng <code>guest</code>",
+          "Thu hồi quyền SELECT đối với CSDL <code>music</code> của <code>guest</code>",
+          "Cấp toàn quyền chỉnh sửa dữ liệu cho <code>guest</code>",
+          "Tạo người dùng mới tên là <code>guest</code>"
+        ],
+        answer: 0,
+        exp: "SGK Bài 14 (tr. 72): <code>GRANT</code> là cấp quyền, <code>music.*</code> chỉ tất cả các bảng trong CSDL <code>music</code>."
+      },
+      {
+        id: "m28", type: "mcq", tag: "DCL - REVOKE",
+        q: "Câu truy vấn nào dùng để thu hồi quyền <code>CREATE</code> và <code>ALTER</code> trên bảng <code>bannhac</code> (CSDL <code>music</code>) đối với người dùng <code>mod</code>?",
+        options: [
+          "<code>GRANT CREATE, ALTER ON music.bannhac FROM mod;</code>",
+          "<code>REVOKE CREATE, ALTER ON music.bannhac TO mod;</code>",
+          "<code>DELETE CREATE, ALTER ON music.bannhac FROM mod;</code>",
+          "<code>REVOKE CREATE, ALTER ON music.bannhac FROM mod;</code>"
+        ],
+        answer: 3,
+        exp: "SGK Bài 14 (tr. 72): Thu hồi quyền dùng cú pháp <code>REVOKE &lt;quyền&gt; ON &lt;CSDL.bảng&gt; FROM &lt;người dùng&gt;;</code>."
+      },
+      {
+        id: "m29", type: "mcq", tag: "DCL - GRANT",
+        q: "Để cấp quyền <code>UPDATE</code> đối với tất cả các bảng trong CSDL <code>music</code> cho người dùng <code>mod</code>, ta viết lệnh nào?",
+        options: [
+          "<code>GRANT UPDATE TO mod ON music.*;</code>",
+          "<code>GRANT UPDATE ON music.* TO mod;</code>",
+          "<code>REVOKE UPDATE ON music.* FROM mod;</code>",
+          "<code>GRANT UPDATE ON music.all TO mod;</code>"
+        ],
+        answer: 1,
+        exp: "SGK Bài 14 (tr. 72): <code>GRANT UPDATE ON music.* TO mod;</code>."
+      },
+      {
+        id: "m30", type: "mcq", tag: "Bẫy cú pháp DCL",
+        q: "Cặp từ khoá nào sau đây đi đúng với nhau trong SQL (nhóm DCL)?",
+        options: [
+          "<code>GRANT ... FROM</code> và <code>REVOKE ... TO</code>",
+          "<code>GRANT ... BY</code> và <code>REVOKE ... BY</code>",
+          "<code>GRANT ... TO</code> và <code>REVOKE ... FROM</code>",
+          "<code>GRANT ... INTO</code> và <code>REVOKE ... WHERE</code>"
+        ],
+        answer: 2,
+        exp: "Ghi nhớ: Cấp quyền <strong>cho</strong> ai dùng <code>GRANT ... TO</code>; thu hồi quyền <strong>từ</strong> ai dùng <code>REVOKE ... FROM</code>."
+      },
+
+      // ==================== PHẦN II: 8 CÂU ĐÚNG / SAI (32 Ý) ====================
+      {
+        id: "tf1", type: "tf", num: 31, tag: "Khái niệm & 3 thành phần SQL",
+        q: "Xét các nhận định sau về ngôn ngữ truy vấn có cấu trúc SQL:",
+        statements: [
+          {
+            label: "a)",
+            text: "SQL là ngôn ngữ truy vấn chuẩn cho phép thao tác trên hầu hết các hệ QTCSDL phổ biến như Oracle, SQL Server, MySQL, PostgreSQL.",
+            answer: true,
+            exp: "Đúng (SGK Bài 14 trang 70)."
+          },
+          {
+            label: "b)",
+            text: "Khi truy xuất dữ liệu bằng SQL, người dùng bắt buộc phải viết thuật toán mở tệp và tách từng dòng dữ liệu.",
+            answer: false,
+            exp: "Sai. Người dùng chỉ cần nêu yêu cầu muốn làm gì, hệ QTCSDL sẽ tự thực hiện."
+          },
+          {
+            label: "c)",
+            text: "SQL gồm 3 thành phần là DDL (định nghĩa dữ liệu), DML (thao tác dữ liệu) và DCL (kiểm soát dữ liệu).",
+            answer: true,
+            exp: "Đúng theo SGK Bài 14 trang 70."
+          },
+          {
+            label: "d)",
+            text: "Các lệnh <code>GRANT</code> và <code>REVOKE</code> thuộc thành phần DML của SQL.",
+            answer: false,
+            exp: "Sai. <code>GRANT</code> và <code>REVOKE</code> thuộc thành phần DCL (kiểm soát dữ liệu)."
+          }
+        ]
+      },
+      {
+        id: "tf2", type: "tf", num: 32, tag: "Kiểu dữ liệu SQL",
+        q: "Xét các kiểu dữ liệu dùng cho thuộc tính của bảng trong SQL (Bảng 14.2 SGK):",
+        statements: [
+          {
+            label: "a)",
+            text: "Nếu khai báo <code>Mid CHAR(4)</code> và lưu giá trị <code>'05'</code> thì 2 kí tự trống sẽ được tự động thêm vào phía bên phải.",
+            answer: true,
+            exp: "Đúng. <code>CHAR(n)</code> là xâu độ dài cố định n kí tự."
+          },
+          {
+            label: "b)",
+            text: "<code>VARCHAR(64)</code> là kiểu xâu kí tự có độ dài thay đổi, không vượt quá 64 kí tự.",
+            answer: true,
+            exp: "Đúng theo Bảng 14.2 SGK trang 70."
+          },
+          {
+            label: "c)",
+            text: "Kiểu dữ liệu <code>INT</code> dùng để lưu số thực dấu phẩy động, còn <code>REAL</code> dùng để lưu số nguyên.",
+            answer: false,
+            exp: "Sai (bị đảo ngược). <code>INT</code> lưu số nguyên, còn <code>REAL</code> lưu số thực dấu phẩy động."
+          },
+          {
+            label: "d)",
+            text: "<code>BOOLEAN</code> lưu giá trị Đúng (1) hay Sai (0), <code>DATE</code> có dạng <code>'YYYY-MM-DD'</code> và <code>TIME</code> có dạng <code>'HH:MM:SS'</code>.",
+            answer: true,
+            exp: "Đúng hoàn toàn theo Bảng 14.2 SGK."
+          }
+        ]
+      },
+      {
+        id: "tf3", type: "tf", num: 33, tag: "Phân tích lệnh DDL",
+        q: "Xét đoạn lệnh DDL khởi tạo CSDL <code>music</code> và các bảng <code>bannhac</code>, <code>nhacsi</code>, <code>casi</code>:",
+        code: "CREATE DATABASE music;\nCREATE TABLE bannhac (Mid CHAR(4), Aid INT, TenBN VARCHAR(128));\nALTER TABLE bannhac ADD PRIMARY KEY (Mid);",
+        statements: [
+          {
+            label: "a)",
+            text: "Dòng 1 dùng để khởi tạo cơ sở dữ liệu có tên là <code>music</code>.",
+            answer: true,
+            exp: "Đúng cú pháp <code>CREATE DATABASE &lt;tên_CSDL&gt;;</code>."
+          },
+          {
+            label: "b)",
+            text: "Dòng 3 dùng để thêm khoá chính <code>Mid</code> cho bảng <code>bannhac</code>.",
+            answer: true,
+            exp: "Đúng cú pháp <code>ALTER TABLE ... ADD PRIMARY KEY (...);</code>."
+          },
+          {
+            label: "c)",
+            text: "Khi tạo bảng <code>casi</code>, có thể bỏ qua kiểu dữ liệu của các cột <code>Sid</code> và <code>TenCS</code>.",
+            answer: false,
+            exp: "Sai. Mọi cột trong <code>CREATE TABLE</code> đều phải khai báo kiểu dữ liệu."
+          },
+          {
+            label: "d)",
+            text: "Dấu chấm phẩy (<code>;</code>) ở cuối mỗi lệnh dùng để kết thúc câu truy vấn SQL.",
+            answer: true,
+            exp: "Đúng theo SGK Bài 14 trang 70."
+          }
+        ]
+      },
+      {
+        id: "tf4", type: "tf", num: 34, tag: "Phân tích SELECT / WHERE / ORDER BY",
+        q: "Cho câu truy vấn sau trên bảng <code>bannhac</code>:",
+        code: "SELECT Mid, TenBN\nFROM bannhac\nWHERE Aid = 1\nORDER BY TenBN;",
+        statements: [
+          {
+            label: "a)",
+            text: "Câu truy vấn chỉ lấy giá trị 2 cột là <code>Mid</code> và <code>TenBN</code>, không lấy cột <code>Aid</code>.",
+            answer: true,
+            exp: "Đúng vì sau <code>SELECT</code> chỉ liệt kê <code>Mid, TenBN</code>."
+          },
+          {
+            label: "b)",
+            text: "Mệnh đề <code>WHERE Aid = 1</code> lọc ra các dòng có mã nhạc sĩ bằng 1.",
+            answer: true,
+            exp: "Đúng chức năng mệnh đề <code>WHERE</code>."
+          },
+          {
+            label: "c)",
+            text: "Có thể đảo <code>ORDER BY TenBN</code> lên trước <code>WHERE Aid = 1</code> mà câu truy vấn vẫn hợp lệ.",
+            answer: false,
+            exp: "Sai. Thứ tự chuẩn trong SQL bắt buộc <code>WHERE</code> đứng trước <code>ORDER BY</code>."
+          },
+          {
+            label: "d)",
+            text: "Kết quả truy vấn được sắp xếp theo thứ tự của trường <code>TenBN</code>.",
+            answer: true,
+            exp: "Đúng theo mệnh đề <code>ORDER BY TenBN</code>."
+          }
+        ]
+      },
+      {
+        id: "tf5", type: "tf", num: 35, tag: "Cập nhật dữ liệu (DML)",
+        q: "Xét các câu truy vấn cập nhật dữ liệu trong CSDL <code>music</code>:",
+        statements: [
+          {
+            label: "a)",
+            text: "<code>INSERT INTO nhacsi VALUES (5, 'Phú Quang'), (6, 'Phan Huỳnh Điểu');</code> thêm đồng thời 2 dòng mới vào bảng <code>nhacsi</code>.",
+            answer: true,
+            exp: "Đúng (SGK Bài 14 trang 71)."
+          },
+          {
+            label: "b)",
+            text: "<code>UPDATE nhacsi SET TenNS = 'Hoàng Hiệp' WHERE Aid = 6;</code> sửa tên nhạc sĩ ở dòng có <code>Aid = 6</code> thành <code>'Hoàng Hiệp'</code>.",
+            answer: true,
+            exp: "Đúng cú pháp <code>UPDATE ... SET ... WHERE ...;</code>."
+          },
+          {
+            label: "c)",
+            text: "<code>DELETE FROM bannhac WHERE Mid = '0005';</code> sẽ xoá cấu trúc bảng <code>bannhac</code> khỏi CSDL.",
+            answer: false,
+            exp: "Sai. Lệnh này chỉ xoá dòng dữ liệu có <code>Mid = '0005'</code>, không xoá bảng."
+          },
+          {
+            label: "d)",
+            text: "Nếu chạy <code>UPDATE nhacsi SET TenNS = 'Văn Cao';</code> mà quên <code>WHERE</code> thì tất cả các dòng trong bảng <code>nhacsi</code> đều bị đổi tên.",
+            answer: true,
+            exp: "Đúng. Thiếu mệnh đề lọc <code>WHERE</code> sẽ tác động lên toàn bộ bản ghi trong bảng."
+          }
+        ]
+      },
+      {
+        id: "tf6", type: "tf", num: 36, tag: "Liên kết 2 bảng (INNER JOIN)",
+        q: "Cho câu truy vấn liên kết hai bảng <code>bannhac</code> và <code>nhacsi</code>:",
+        code: "SELECT bannhac.TenBN, nhacsi.TenNS\nFROM bannhac INNER JOIN nhacsi\nON bannhac.Aid = nhacsi.Aid;",
+        statements: [
+          {
+            label: "a)",
+            text: "Câu truy vấn ghép nối hai bảng <code>bannhac</code> và <code>nhacsi</code> theo khoá chung <code>Aid</code>.",
+            answer: true,
+            exp: "Đúng theo điều kiện <code>ON bannhac.Aid = nhacsi.Aid</code>."
+          },
+          {
+            label: "b)",
+            text: "Ở mỗi dòng kết quả, hệ thống lấy cột <code>TenBN</code> từ bảng <code>bannhac</code> và cột <code>TenNS</code> từ bảng <code>nhacsi</code>.",
+            answer: true,
+            exp: "Đúng theo danh sách trường sau <code>SELECT</code>."
+          },
+          {
+            label: "c)",
+            text: "Câu truy vấn trên thuộc nhóm DDL vì có sử dụng trường khoá <code>Aid</code>.",
+            answer: false,
+            exp: "Sai. Đây là câu truy vấn truy xuất dữ liệu nên thuộc nhóm DML."
+          },
+          {
+            label: "d)",
+            text: "Từ khoá <code>ON</code> dùng để chỉ định điều kiện liên kết giữa hai bảng trong <code>INNER JOIN</code>.",
+            answer: true,
+            exp: "Đúng cú pháp <code>INNER JOIN ... ON ...</code>."
+          }
+        ]
+      },
+      {
+        id: "tf7", type: "tf", num: 37, tag: "Liên kết 3 bảng (Vận dụng tr. 72)",
+        q: "Xét yêu cầu lấy <code>Mid</code>, <code>Sid</code> (bảng <code>banthuam</code>), <code>TenBN</code> (bảng <code>bannhac</code>) và <code>TenCS</code> (bảng <code>casi</code>):",
+        statements: [
+          {
+            label: "a)",
+            text: "Cần sử dụng hai mệnh đề <code>INNER JOIN</code> để liên kết <code>banthuam</code> với <code>bannhac</code> và <code>casi</code>.",
+            answer: true,
+            exp: "Đúng. Liên kết 3 bảng cần 2 phép <code>INNER JOIN</code>."
+          },
+          {
+            label: "b)",
+            text: "Điều kiện liên kết giữa <code>banthuam</code> và <code>bannhac</code> là <code>ON banthuam.Mid = bannhac.Mid</code>.",
+            answer: true,
+            exp: "Đúng vì <code>Mid</code> là trường chung (khoá ngoài ở <code>banthuam</code> tham chiếu khoá chính <code>bannhac</code>)."
+          },
+          {
+            label: "c)",
+            text: "Điều kiện liên kết giữa <code>banthuam</code> và <code>casi</code> là <code>ON banthuam.Mid = casi.Sid</code>.",
+            answer: false,
+            exp: "Sai. Phải nối theo trường chung <code>Sid</code>: <code>ON banthuam.Sid = casi.Sid</code>."
+          },
+          {
+            label: "d)",
+            text: "Cần ghi rõ <code>banthuam.Mid, banthuam.Sid</code> trong <code>SELECT</code> để tránh trùng tên cột giữa các bảng.",
+            answer: true,
+            exp: "Đúng. Khi nhiều bảng có cùng tên cột, ghi <code>tên_bảng.tên_cột</code> giúp xác định rõ ràng."
+          }
+        ]
+      },
+      {
+        id: "tf8", type: "tf", num: 38, tag: "Phân quyền DCL (GRANT / REVOKE)",
+        q: "Xét các câu truy vấn kiểm soát quyền truy cập trên CSDL <code>music</code>:",
+        statements: [
+          {
+            label: "a)",
+            text: "<code>GRANT SELECT ON music.* TO guest;</code> cấp quyền <code>SELECT</code> trên mọi bảng của CSDL <code>music</code> cho <code>guest</code>.",
+            answer: true,
+            exp: "Đúng (SGK Bài 14 trang 72)."
+          },
+          {
+            label: "b)",
+            text: "<code>REVOKE DELETE ON music.nhacsi FROM mod;</code> thu hồi quyền <code>DELETE</code> đối với bảng <code>nhacsi</code> trong CSDL <code>music</code> của người dùng <code>mod</code>.",
+            answer: true,
+            exp: "Đúng (SGK Bài 14 trang 72)."
+          },
+          {
+            label: "c)",
+            text: "Cú pháp <code>GRANT UPDATE TO mod ON music.*;</code> là đúng chuẩn SQL.",
+            answer: false,
+            exp: "Sai thứ tự: phải là <code>ON music.* TO mod</code>."
+          },
+          {
+            label: "d)",
+            text: "Kí hiệu <code>music.*</code> chỉ duy nhất bảng đầu tiên trong CSDL <code>music</code>.",
+            answer: false,
+            exp: "Sai. <code>music.*</code> chỉ <strong>tất cả các bảng</strong> trong CSDL <code>music</code>."
+          }
+        ]
+      },
+
+      // ==================== PHẦN III: 8 CÂU TRẢ LỜI NGẮN ====================
+      {
+        id: "s1", type: "short", num: 39, tag: "Thành phần SQL",
+        q: "Điền tên viết tắt (3 chữ cái) của <strong>ngôn ngữ định nghĩa dữ liệu</strong> trong SQL:",
+        accepted: ["ddl"],
+        displayAnswer: "DDL",
+        exp: "<code>DDL</code> = Data Definition Language (ngôn ngữ định nghĩa dữ liệu)."
+      },
+      {
+        id: "s2", type: "short", num: 40, tag: "DDL",
+        q: "Điền cụm từ khoá dùng để <strong>thay đổi định nghĩa bảng</strong> trong SQL:",
+        accepted: ["alter table"],
+        displayAnswer: "ALTER TABLE",
+        exp: "<code>ALTER TABLE</code> thuộc DDL, dùng để thay đổi cấu trúc/định nghĩa bảng (Bảng 14.1 SGK)."
+      },
+      {
+        id: "s3", type: "short", num: 41, tag: "Kiểu dữ liệu",
+        q: "Điền tên kiểu dữ liệu <strong>xâu kí tự có độ dài thay đổi</strong> tối đa n kí tự trong SQL:",
+        accepted: ["varchar", "varchar(n)"],
+        displayAnswer: "VARCHAR (hoặc VARCHAR(n))",
+        exp: "<code>VARCHAR(n)</code> là kiểu xâu kí tự độ dài thay đổi, không vượt quá n kí tự (Bảng 14.2 SGK)."
+      },
+      {
+        id: "s4", type: "short", num: 42, tag: "DML - Lọc dữ liệu",
+        q: "Điền tên mệnh đề dùng để <strong>lọc các dòng thoả mãn điều kiện</strong> trong câu lệnh <code>SELECT</code>:",
+        accepted: ["where"],
+        displayAnswer: "WHERE",
+        exp: "Mệnh đề <code>WHERE &lt;điều kiện chọn&gt;</code> chỉ định chọn các dòng thoả mãn điều kiện (Bảng 14.3 SGK)."
+      },
+      {
+        id: "s5", type: "short", num: 43, tag: "DML - Cập nhật",
+        q: "Điền từ khoá đi kèm <code>UPDATE &lt;tên bảng&gt;</code> để <strong>gán giá trị mới</strong> cho trường:",
+        accepted: ["set"],
+        displayAnswer: "SET",
+        exp: "Cú pháp cập nhật dữ liệu: <code>UPDATE &lt;tên bảng&gt; SET &lt;tên trường&gt; = &lt;giá trị&gt; WHERE ...;</code>."
+      },
+      {
+        id: "s6", type: "short", num: 44, tag: "DML - Liên kết bảng",
+        q: "Điền cụm từ khoá <strong>liên kết 2 bảng theo điều kiện</strong> được giới thiệu trong SGK Bài 14:",
+        accepted: ["inner join"],
+        displayAnswer: "INNER JOIN",
+        exp: "SGK Bài 14 (Bảng 14.3): <code>INNER JOIN</code> dùng để liên kết các bảng theo điều kiện."
+      },
+      {
+        id: "s7", type: "short", num: 45, tag: "DCL - Cấp quyền",
+        q: "Điền từ khoá DCL dùng để <strong>cấp quyền</strong> cho người dùng:",
+        accepted: ["grant"],
+        displayAnswer: "GRANT",
+        exp: "<code>GRANT</code> dùng để cấp quyền cho người dùng (Bảng 14.5 SGK)."
+      },
+      {
+        id: "s8", type: "short", num: 46, tag: "DCL - Thu hồi quyền",
+        q: "Điền từ khoá DCL dùng để <strong>thu hồi quyền</strong> đối với người dùng:",
+        accepted: ["revoke"],
+        displayAnswer: "REVOKE",
+        exp: "<code>REVOKE</code> dùng để thu hồi quyền đối với người dùng (Bảng 14.5 SGK)."
+      }
+    ];
+
+    /* =========================================================
+       FISHER-YATES SHUFFLE ALGORITHM
+       ========================================================= */
+    function shuffleArray(array) {
+      const arr = array.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+      }
+      return arr;
+    }
+
+    /**
+     * Build active quiz dataset with Fisher-Yates shuffled options
+     * for EVERY MCQ question so A/B/C/D positions are truly random.
+     */
+    function buildShuffledQuestions() {
+      return RAW_QUESTIONS.map((q, idx) => {
+        if (q.type !== "mcq") {
+          return Object.assign({}, q);
+        }
+        // Pair each option with its original correctness flag
+        const taggedOptions = q.options.map((text, optIdx) => ({
+          text,
+          isCorrect: optIdx === q.answer
+        }));
+        const shuffled = shuffleArray(taggedOptions);
+        const newAnswerIndex = shuffled.findIndex(item => item.isCorrect);
+
+        return {
+          id: q.id,
+          num: idx + 1,
+          type: q.type,
+          tag: q.tag,
+          q: q.q,
+          code: q.code || "",
+          options: shuffled.map(item => item.text),
+          answer: newAnswerIndex,
+          exp: q.exp
+        };
+      });
+    }
+
+    /* =========================================================
+       APP STATE & DOM REFERENCES
+       ========================================================= */
+    let activeQuestions = buildShuffledQuestions();
+    let activeFilter = "all";
+    const userAnswers = {};
+
+    const INITIAL_SECONDS = 15 * 60;
+    let remainingSeconds = INITIAL_SECONDS;
+    let timerInterval = null;
+    let toastTimeout = null;
+
+    let isTopbarCollapsed = false;
+    let lastScrollY = window.scrollY;
+
+    const smartTopbar = document.getElementById("smartTopbar");
+    const topbarCollapsible = document.getElementById("topbarCollapsible");
+    const collapseBtn = document.getElementById("collapseBtn");
+    const floatingShowBtn = document.getElementById("floatingShowBtn");
+    const floatingScore = document.getElementById("floatingScore");
+
+    const scoreText = document.getElementById("scoreText");
+    const accPill = document.getElementById("accPill");
+    const progressFill = document.getElementById("progressFill");
+
+    const shuffleExamBtn = document.getElementById("shuffleExamBtn");
+    const cheatBtn = document.getElementById("cheatBtn");
+    const timerToggleBtn = document.getElementById("timerToggleBtn");
+    const timerIcon = document.getElementById("timerIcon");
+    const timerText = document.getElementById("timerText");
+    const timerResetBtn = document.getElementById("timerResetBtn");
+    const themeBtn = document.getElementById("themeBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    const toastBanner = document.getElementById("toastBanner");
+    const confirmBanner = document.getElementById("confirmBanner");
+    const confirmResetYes = document.getElementById("confirmResetYes");
+    const confirmResetNo = document.getElementById("confirmResetNo");
+
+    const cheatModal = document.getElementById("cheatModal");
+    const closeCheatBtn = document.getElementById("closeCheatBtn");
+
+    const filterRow = document.getElementById("filterRow");
+    const quizContainer = document.getElementById("quizContainer");
+
+    /* =========================================================
+       HELPERS
+       ========================================================= */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function normalizeSqlInput(str) {
+      return String(str || "")
+        .trim()
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+    }
+
+    function showToast(msg) {
+      toastBanner.textContent = msg;
+      toastBanner.classList.add("open");
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBanner.classList.remove("open");
+      }, 2600);
+    }
+
+    function isQuestionAnswered(q) {
+      const ans = userAnswers[q.id];
+      if (!ans) return false;
+      if (q.type === "mcq") return ans.selected !== undefined;
+      if (q.type === "short") return Boolean(ans.checked);
+      if (q.type === "tf") {
+        return ans.items && Object.keys(ans.items).length === q.statements.length;
+      }
+      return false;
+    }
+
+    function hasQuestionWrong(q) {
+      const ans = userAnswers[q.id];
+      if (!ans) return false;
+      if (q.type === "mcq") return ans.selected !== undefined && !ans.isCorrect;
+      if (q.type === "short") return Boolean(ans.checked) && !ans.isCorrect;
+      if (q.type === "tf") {
+        if (!ans.items) return false;
+        return Object.values(ans.items).some(item => !item.isCorrect);
+      }
+      return false;
+    }
+
+    function getFilteredQuestions() {
+      return activeQuestions.filter(q => {
+        if (activeFilter === "all") return true;
+        if (activeFilter === "unanswered") return !isQuestionAnswered(q);
+        if (activeFilter === "wrong") return hasQuestionWrong(q);
+        return q.type === activeFilter;
+      });
+    }
+
+    /* =========================================================
+       STATS & PROGRESS
+       ========================================================= */
+    function updateStats() {
+      let totalItems = 0;
+      let answeredItems = 0;
+      let correctItems = 0;
+
+      activeQuestions.forEach(q => {
+        const ans = userAnswers[q.id];
+        if (q.type === "mcq") {
+          totalItems += 1;
+          if (ans && ans.selected !== undefined) {
+            answeredItems += 1;
+            if (ans.isCorrect) correctItems += 1;
+          }
+        } else if (q.type === "short") {
+          totalItems += 1;
+          if (ans && ans.checked) {
+            answeredItems += 1;
+            if (ans.isCorrect) correctItems += 1;
+          }
+        } else if (q.type === "tf") {
+          totalItems += q.statements.length;
+          if (ans && ans.items) {
+            Object.values(ans.items).forEach(st => {
+              answeredItems += 1;
+              if (st.isCorrect) correctItems += 1;
+            });
+          }
+        }
+      });
+
+      scoreText.textContent = `Đúng: ${correctItems} / ${answeredItems} (Tổng ${totalItems} ý)`;
+      floatingScore.textContent = `${correctItems}/${totalItems}`;
+      const acc = answeredItems > 0 ? Math.round((correctItems / answeredItems) * 100) : 0;
+      accPill.textContent = `${acc}%`;
+
+      const pct = totalItems > 0 ? Math.round((answeredItems / totalItems) * 100) : 0;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    /* =========================================================
+       RENDER QUIZ
+       ========================================================= */
+    function renderQuiz() {
+      const list = getFilteredQuestions();
+      quizContainer.innerHTML = "";
+
+      if (list.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "Không có câu hỏi nào trong mục lọc này.";
+        quizContainer.appendChild(empty);
+        updateStats();
+        return;
+      }
+
+      const sectionTitles = {
+        mcq: "Phần I · Trắc nghiệm 4 lựa chọn (Câu 1–30 · Đã trộn A/B/C/D)",
+        tf: "Phần II · Trắc nghiệm Đúng / Sai (Câu 31–38 · 32 ý)",
+        short: "Phần III · Trả lời ngắn / Điền từ khoá SQL (Câu 39–46)"
+      };
+
+      let lastType = null;
+
+      list.forEach(q => {
+        if (q.type !== lastType) {
+          const div = document.createElement("div");
+          div.className = "section-divider";
+          div.textContent = sectionTitles[q.type];
+          quizContainer.appendChild(div);
+          lastType = q.type;
+        }
+
+        const card = document.createElement("article");
+        card.className = "q-card";
+        card.id = `card_${q.id}`;
+
+        const badgeText = q.type === "tf" ? `Câu ${q.num} (4 ý)` : `Câu ${q.num}`;
+
+        card.innerHTML = `
+          <div class="q-meta">
+            <span class="q-badge">${badgeText}</span>
+            <span class="q-tag">${q.tag}</span>
+          </div>
+          <p class="q-text">${q.q}</p>
+          ${q.code ? `<pre><code>${escapeHtml(q.code)}</code></pre>` : ""}
+        `;
+
+        if (q.type === "mcq") {
+          card.appendChild(renderMcqBody(q));
+        } else if (q.type === "tf") {
+          card.appendChild(renderTfBody(q));
+        } else if (q.type === "short") {
+          card.appendChild(renderShortBody(q));
+        }
+
+        quizContainer.appendChild(card);
+      });
+
+      updateStats();
+    }
+
+    function renderMcqBody(q) {
+      const wrap = document.createElement("div");
+      const optList = document.createElement("div");
+      optList.className = "mcq-options";
+      const letters = ["A", "B", "C", "D"];
+      const ans = userAnswers[q.id];
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mcq-btn";
+
+        if (ans && ans.selected !== undefined) {
+          btn.disabled = true;
+          if (idx === q.answer) {
+            btn.classList.add("is-correct");
+          } else if (idx === ans.selected && !ans.isCorrect) {
+            btn.classList.add("is-wrong");
+          }
+        }
+
+        btn.innerHTML = `
+          <span class="opt-letter">${letters[idx]}</span>
+          <span>${optText}</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          if (userAnswers[q.id] && userAnswers[q.id].selected !== undefined) return;
+          userAnswers[q.id] = {
+            selected: idx,
+            isCorrect: idx === q.answer
+          };
+          const card = document.getElementById(`card_${q.id}`);
+          if (card) card.replaceChild(renderMcqBody(q), wrap);
+          updateStats();
+        });
+
+        optList.appendChild(btn);
+      });
+
+      wrap.appendChild(optList);
+
+      if (ans && ans.selected !== undefined) {
+        const correctLetter = letters[q.answer];
+        const exp = document.createElement("div");
+        exp.className = `exp-box ${ans.isCorrect ? "exp-correct" : "exp-wrong"}`;
+        exp.innerHTML = `
+          <div class="exp-title">${ans.isCorrect ? `✓ Chính xác! (Đáp án đúng là ${correctLetter})` : `✗ Chưa đúng · Đáp án đúng là ${correctLetter}`}</div>
+          <div>${q.exp}</div>
+        `;
+        wrap.appendChild(exp);
+      }
+
+      return wrap;
+    }
+
+    function renderTfBody(q) {
+      const listEl = document.createElement("div");
+      listEl.className = "tf-list";
+      const ans = userAnswers[q.id] || { items: {} };
+
+      q.statements.forEach((st, idx) => {
+        const itemEl = document.createElement("div");
+        itemEl.className = "tf-item";
+        const stAns = ans.items ? ans.items[idx] : undefined;
+
+        const p = document.createElement("p");
+        p.className = "tf-stmt";
+        p.innerHTML = `<strong>${st.label}</strong> ${st.text}`;
+        itemEl.appendChild(p);
+
+        const actions = document.createElement("div");
+        actions.className = "tf-actions";
+
+        [true, false].forEach(val => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tf-btn";
+          btn.textContent = val ? "Đúng" : "Sai";
+
+          if (stAns) {
+            btn.disabled = true;
+            if (val === st.answer) {
+              btn.classList.add("is-correct");
+            } else if (val === stAns.selected && !stAns.isCorrect) {
+              btn.classList.add("is-wrong");
+            }
+          }
+
+          btn.addEventListener("click", () => {
+            if (!userAnswers[q.id]) userAnswers[q.id] = { items: {} };
+            if (userAnswers[q.id].items[idx]) return;
+            userAnswers[q.id].items[idx] = {
+              selected: val,
+              isCorrect: val === st.answer
+            };
+            const card = document.getElementById(`card_${q.id}`);
+            if (card) card.replaceChild(renderTfBody(q), listEl);
+            updateStats();
+          });
+
+          actions.appendChild(btn);
+        });
+
+        itemEl.appendChild(actions);
+
+        if (stAns) {
+          const exp = document.createElement("div");
+          exp.className = `exp-box ${stAns.isCorrect ? "exp-correct" : "exp-wrong"}`;
+          exp.innerHTML = `
+            <div class="exp-title">${stAns.isCorrect ? "✓ Chính xác!" : `✗ Chưa đúng · Đáp án: ${st.answer ? "Đúng" : "Sai"}`}</div>
+            <div>${st.exp}</div>
+          `;
+          itemEl.appendChild(exp);
+        }
+
+        listEl.appendChild(itemEl);
+      });
+
+      return listEl;
+    }
+
+    function renderShortBody(q) {
+      const wrap = document.createElement("div");
+      const ans = userAnswers[q.id];
+
+      const form = document.createElement("form");
+      form.className = "short-form";
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "short-input";
+      input.placeholder = "Nhập từ khoá SQL...";
+      input.autocomplete = "off";
+      input.autocapitalize = "off";
+      input.spellcheck = false;
+
+      const btn = document.createElement("button");
+      btn.type = "submit";
+      btn.className = "check-btn";
+      btn.textContent = "Kiểm tra";
+
+      if (ans && ans.checked) {
+        input.value = ans.value;
+        input.disabled = true;
+        input.classList.add(ans.isCorrect ? "is-correct" : "is-wrong");
+        btn.disabled = true;
+      }
+
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        if (userAnswers[q.id] && userAnswers[q.id].checked) return;
+        const raw = input.value;
+        const norm = normalizeSqlInput(raw);
+        if (!norm) {
+          input.focus();
+          return;
+        }
+        const isCorrect = q.accepted.some(acc => normalizeSqlInput(acc) === norm);
+        userAnswers[q.id] = {
+          value: raw.trim(),
+          isCorrect,
+          checked: true
+        };
+        const card = document.getElementById(`card_${q.id}`);
+        if (card) card.replaceChild(renderShortBody(q), wrap);
+        updateStats();
+      });
+
+      form.appendChild(input);
+      form.appendChild(btn);
+      wrap.appendChild(form);
+
+      if (ans && ans.checked) {
+        const exp = document.createElement("div");
+        exp.className = `exp-box ${ans.isCorrect ? "exp-correct" : "exp-wrong"}`;
+        exp.innerHTML = `
+          <div class="exp-title">${ans.isCorrect ? "✓ Chính xác!" : `✗ Chưa đúng · Đáp án chuẩn: ${q.displayAnswer}`}</div>
+          <div>${q.exp}</div>
+        `;
+        wrap.appendChild(exp);
+      }
+
+      return wrap;
+    }
+
+    /* =========================================================
+       SMART TOPBAR: AUTO-HIDE ON SCROLL + MANUAL COLLAPSE
+       ========================================================= */
+    window.addEventListener("scroll", () => {
+      const currentY = window.scrollY;
+      if (currentY > 90 && currentY > lastScrollY + 6) {
+        smartTopbar.classList.add("slide-hidden");
+        floatingShowBtn.classList.add("visible");
+      } else if (currentY < lastScrollY - 6 || currentY <= 40) {
+        smartTopbar.classList.remove("slide-hidden");
+        floatingShowBtn.classList.remove("visible");
+      }
+      lastScrollY = currentY;
+    }, { passive: true });
+
+    floatingShowBtn.addEventListener("click", () => {
+      smartTopbar.classList.remove("slide-hidden");
+      floatingShowBtn.classList.remove("visible");
+    });
+
+    collapseBtn.addEventListener("click", () => {
+      isTopbarCollapsed = !isTopbarCollapsed;
+      topbarCollapsible.classList.toggle("is-collapsed", isTopbarCollapsed);
+      collapseBtn.textContent = isTopbarCollapsed ? "▼" : "▲";
+      collapseBtn.setAttribute("aria-expanded", String(!isTopbarCollapsed));
+    });
+
+    /* =========================================================
+       TIMER (15:00)
+       ========================================================= */
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      timerText.textContent = formatTime(remainingSeconds);
+      timerIcon.textContent = timerInterval ? "⏸" : "▶";
+      timerToggleBtn.classList.toggle("timer-running", timerInterval !== null && remainingSeconds > 120);
+      timerToggleBtn.classList.toggle("timer-warn", timerInterval !== null && remainingSeconds <= 120);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      updateTimerUI();
+    }
+
+    timerToggleBtn.addEventListener("click", () => {
+      if (timerInterval) {
+        stopTimer();
+      } else {
+        if (remainingSeconds <= 0) remainingSeconds = INITIAL_SECONDS;
+        timerInterval = setInterval(() => {
+          remainingSeconds -= 1;
+          if (remainingSeconds <= 0) {
+            remainingSeconds = 0;
+            stopTimer();
+          } else {
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+    });
+
+    timerResetBtn.addEventListener("click", () => {
+      stopTimer();
+      remainingSeconds = INITIAL_SECONDS;
+      updateTimerUI();
+    });
+
+    /* =========================================================
+       SHUFFLE, RESET, FILTERS, THEME, MODAL
+       ========================================================= */
+    function resetAllProgress(alsoShuffle) {
+      Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+      stopTimer();
+      remainingSeconds = INITIAL_SECONDS;
+      updateTimerUI();
+      confirmBanner.classList.remove("open");
+
+      if (alsoShuffle) {
+        activeQuestions = buildShuffledQuestions();
+        showToast("🔀 Đã trộn ngẫu nhiên toàn bộ đáp án A/B/C/D!");
+      } else {
+        showToast("↺ Đã đặt lại toàn bộ bài làm.");
+      }
+
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    shuffleExamBtn.addEventListener("click", () => {
+      resetAllProgress(true);
+    });
+
+    resetBtn.addEventListener("click", () => {
+      confirmBanner.classList.toggle("open");
+    });
+
+    confirmResetNo.addEventListener("click", () => {
+      confirmBanner.classList.remove("open");
+    });
+
+    confirmResetYes.addEventListener("click", () => {
+      resetAllProgress(true);
+    });
+
+    filterRow.addEventListener("click", e => {
+      const btn = e.target.closest(".filter-pill");
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      filterRow.querySelectorAll(".filter-pill").forEach(b => b.classList.toggle("active", b === btn));
+      renderQuiz();
+    });
+
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        themeBtn.textContent = "🌙";
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        themeBtn.textContent = "☀️";
+      }
+    });
+
+    cheatBtn.addEventListener("click", () => {
+      cheatModal.classList.add("open");
+    });
+
+    closeCheatBtn.addEventListener("click", () => {
+      cheatModal.classList.remove("open");
+    });
+
+    cheatModal.addEventListener("click", e => {
+      if (e.target === cheatModal) {
+        cheatModal.classList.remove("open");
+      }
+    });
+
+    // Initial render (already Fisher-Yates shuffled)
+    updateTimerUI();
+    renderQuiz();
+  </script>
+</body>
+</html>

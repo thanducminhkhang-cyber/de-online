@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Tiếng Anh 11 - Cuối Kỳ 1</title>
+  <style>
+    /* =========================================
+       1. DESIGN TOKENS & THEME VARIABLES
+       ========================================= */
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-passage: #eef2ff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border-color: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-subtle: #0f172a;
+      --bg-passage: #1e1b4b;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-light: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: #1e3a8a;
+      --success: #22c55e;
+      --success-bg: #14532d;
+      --success-border: #166534;
+      --danger: #f87171;
+      --danger-bg: #450a0a;
+      --danger-border: #7f1d1d;
+      --warning: #f59e0b;
+      --warning-bg: #451a03;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    /* =========================================
+       2. RESET & BASE STYLES (MOBILE-FIRST)
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    /* =========================================
+       3. TOP BAR (COLLAPSIBLE ON MOBILE)
+       ========================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 16px;
+    }
+
+    .topbar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      display: none;
+    }
+
+    .topbar-quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s;
+      padding: 0 10px;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+
+    /* Collapsible Controls Container */
+    .topbar-controls {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.25s ease, margin 0.25s ease;
+    }
+
+    .topbar.collapsed .topbar-controls {
+      max-height: 0;
+      opacity: 0;
+      margin-top: 0;
+      pointer-events: none;
+    }
+
+    /* Progress & Score Strip */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: var(--bg-subtle);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      font-size: 0.9rem;
+    }
+
+    .stats-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-weight: 600;
+    }
+
+    .stat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stat-badge.correct { color: var(--success); }
+    .stat-badge.score { color: var(--primary); }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #22c55e);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Tabs & Filters */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tab-group, .filter-group, .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .pill-btn.secondary {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .pill-btn.danger-outline:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* =========================================
+       4. MAIN LAYOUT (2-COLUMN ON PC)
+       ========================================= */
+    .main-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .content-area {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Section Header */
+    .section-banner {
+      background: linear-gradient(135deg, var(--primary), #4f46e5);
+      color: #fff;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-banner h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .section-banner p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
+    .group-instruction {
+      background-color: var(--bg-surface);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+      font-weight: 600;
+    }
+
+    /* Reading Passage / Leaflet Card */
+    .passage-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid #6366f1;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .passage-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .passage-subtitle {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 12px 0 6px;
+      color: var(--text-main);
+    }
+
+    .passage-card p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    .passage-card ul {
+      padding-left: 22px;
+      margin-bottom: 10px;
+    }
+
+    .passage-card li {
+      margin-bottom: 6px;
+    }
+
+    .blank-tag {
+      display: inline-block;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 0 6px;
+      border-radius: 4px;
+    }
+
+    /* =========================================
+       5. QUESTION CARDS
+       ========================================= */
+    .question-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 120px;
+      transition: border-color 0.2s;
+    }
+
+    .question-card.status-correct {
+      border-color: var(--success-border);
+    }
+
+    .question-card.status-wrong {
+      border-color: var(--danger-border);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      background-color: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .q-status-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .q-status-pill.correct {
+      background-color: var(--success-bg);
+      color: var(--success);
+    }
+
+    .q-status-pill.wrong {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .q-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .q-arrange-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .q-arrange-box p {
+      margin-bottom: 6px;
+    }
+
+    .q-arrange-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Multiple Choice Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .option-btn {
+      min-height: 48px;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.18s ease;
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+
+    .option-btn.selected-correct,
+    .option-btn.reveal-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success);
+      color: var(--text-main);
+    }
+
+    .option-btn.selected-correct .option-letter,
+    .option-btn.reveal-correct .option-letter {
+      background-color: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.selected-wrong {
+      background-color: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--text-main);
+    }
+
+    .option-btn.selected-wrong .option-letter {
+      background-color: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    /* Writing Question Input */
+    .writing-prompt-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .writing-prefix-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-subtle);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .writing-prefix {
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .writing-input {
+      flex: 1;
+      min-width: 200px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .writing-input:focus {
+      border-color: var(--primary);
+    }
+
+    .writing-input.input-correct {
+      border-color: var(--success);
+      background-color: var(--success-bg);
+    }
+
+    .writing-input.input-wrong {
+      border-color: var(--danger);
+      background-color: var(--danger-bg);
+    }
+
+    .writing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--primary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .explanation-box.exp-correct {
+      border-left-color: var(--success);
+    }
+
+    .explanation-box.exp-wrong {
+      border-left-color: var(--danger);
+    }
+
+    .exp-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .exp-block {
+      margin-top: 6px;
+    }
+
+    .exp-label {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* =========================================
+       6. SIDEBAR NAVIGATOR (PC) & MOBILE DRAWER
+       ========================================= */
+    .sidebar {
+      display: none;
+    }
+
+    .nav-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-section-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      margin: 12px 0 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .nav-item {
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .nav-item:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .nav-item.correct {
+      background-color: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .nav-item.wrong {
+      background-color: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .nav-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    /* Mobile Floating Navigator Button & Modal */
+    .mobile-nav-fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 45;
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      box-shadow: var(--shadow-md);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background-color: var(--bg-surface);
+      width: 100%;
+      max-width: 520px;
+      max-height: 80vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* =========================================
+       7. SUMMARY KNOWLEDGE TAB
+       ========================================= */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .summary-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-card h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 6px;
+    }
+
+    .summary-card ul {
+      padding-left: 20px;
+    }
+
+    .summary-card li {
+      margin-bottom: 8px;
+    }
+
+    .formula-box {
+      background-color: var(--bg-subtle);
+      border-left: 3px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin: 8px 0 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-color);
+      color: var(--text-muted);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 70;
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+    }
+
+    [data-theme="dark"] .toast {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================
+       8. RESPONSIVE BREAKPOINTS (TABLET & PC)
+       ========================================= */
+    @media (min-width: 640px) {
+      .brand-sub { display: block; }
+      .options-grid.two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .main-container {
+        grid-template-columns: 1fr 310px;
+        padding: 24px;
+        gap: 24px;
+      }
+
+      .sidebar {
+        display: block;
+        position: sticky;
+        top: 155px;
+      }
+
+      .mobile-nav-fab {
+        display: none;
+      }
+
+      .toggle-bar-btn {
+        display: none;
+      }
+
+      .topbar.collapsed .topbar-controls {
+        max-height: none;
+        opacity: 1;
+        margin-top: 10px;
+        pointer-events: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAVIGATION & CONTROL BAR -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-header">
+        <div class="brand">
+          <div class="brand-icon">11</div>
+          <div>
+            <div class="brand-title">Ôn Tập Tiếng Anh 11 - Cuối Kỳ 1</div>
+            <div class="brand-sub">Gerunds • Participle Clauses • ASEAN &amp; Global Warming</div>
+          </div>
+        </div>
+        <div class="topbar-quick-actions">
+          <button class="icon-btn" id="themeToggleBtn" title="Chuyển chế độ Sáng/Tối" aria-label="Chuyển chế độ Sáng/Tối">🌙</button>
+          <button class="icon-btn toggle-bar-btn" id="toggleBarBtn" title="Thu gọn / Mở rộng thanh công cụ" aria-label="Thu gọn thanh công cụ">▲ Ẩn</button>
+        </div>
+      </div>
+
+      <div class="topbar-controls" id="topbarControls">
+        <!-- Progress & Score -->
+        <div class="stats-bar">
+          <div class="stats-items">
+            <span class="stat-badge">📝 Đã làm: <span id="statAnswered">0</span>/28</span>
+            <span class="stat-badge correct">✅ Đúng: <span id="statCorrect">0</span>/28</span>
+            <span class="stat-badge score">🎯 Điểm: <span id="statScore">0.0</span>/10</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <!-- Tabs, Filters & Actions -->
+        <div class="controls-row">
+          <div class="tab-group" role="tablist">
+            <button class="pill-btn active" data-tab="all">Tất cả (28)</button>
+            <button class="pill-btn" data-tab="mc">Trắc nghiệm (20)</button>
+            <button class="pill-btn" data-tab="writing">Tự luận (8)</button>
+            <button class="pill-btn" data-tab="summary">📚 Tóm tắt kiến thức</button>
+          </div>
+
+          <div class="filter-group" id="filterGroup">
+            <button class="pill-btn active" data-filter="all">Tất cả</button>
+            <button class="pill-btn" data-filter="unanswered">Chưa làm</button>
+            <button class="pill-btn" data-filter="wrong">Làm sai</button>
+          </div>
+
+          <div class="action-group">
+            <button class="pill-btn secondary" id="shuffleBtn">🔀 Trộn lại đề &amp; đáp án</button>
+            <button class="pill-btn secondary danger-outline" id="resetBtn">🔄 Làm lại</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN 2-COLUMN LAYOUT -->
+  <main class="main-container">
+    <div class="content-area" id="contentArea">
+      <!-- Dynamic Content Rendered Here -->
+    </div>
+
+    <!-- PC STICKY SIDEBAR -->
+    <aside class="sidebar">
+      <div class="nav-card">
+        <h3>
+          <span>🧭 Điều hướng câu hỏi</span>
+          <span id="sidebarProgressText" style="font-size: 0.85rem; color: var(--primary);">0/28</span>
+        </h3>
+        <div class="nav-section-title">Phần I: Trắc nghiệm (1–20)</div>
+        <div class="nav-grid" id="sidebarMcGrid"></div>
+
+        <div class="nav-section-title">Phần II: Tự luận (1–8)</div>
+        <div class="nav-grid" id="sidebarWritingGrid"></div>
+
+        <div class="nav-legend">
+          <span><span class="legend-dot" style="background: var(--border-color);"></span>Chưa làm</span>
+          <span><span class="legend-dot" style="background: var(--success);"></span>Đúng</span>
+          <span><span class="legend-dot" style="background: var(--danger);"></span>Sai</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- MOBILE FLOATING NAVIGATOR BUTTON -->
+  <button class="mobile-nav-fab" id="mobileNavBtn">🧭 Câu hỏi (<span id="mobileFabCount">0/28</span>)</button>
+
+  <!-- MOBILE NAVIGATOR MODAL -->
+  <div class="modal-backdrop" id="mobileNavModal">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-size:1.05rem;">🧭 Nhảy nhanh tới câu hỏi</h3>
+        <button class="icon-btn" id="closeMobileNavBtn">✕</button>
+      </div>
+      <div class="nav-section-title">Phần I: Trắc nghiệm (1–20)</div>
+      <div class="nav-grid" id="mobileMcGrid"></div>
+      <div class="nav-section-title">Phần II: Tự luận (1–8)</div>
+      <div class="nav-grid" id="mobileWritingGrid"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================
+       1. EXAM DATA (20 MC + 8 WRITING)
+       ========================================= */
+    const MC_QUESTIONS_DATA = [
+      // --- STRESS (Q1 - Q2) ---
+      {
+        id: 'mc1',
+        num: 1,
+        group: 'stress',
+        question: 'Choose the word that differs from the other three in the position of primary stress.',
+        options: [
+          { text: 'campaign', isCorrect: true },
+          { text: 'planet', isCorrect: false },
+          { text: 'issue', isCorrect: false },
+          { text: 'balance', isCorrect: false }
+        ],
+        translation: 'Chọn từ có vị trí trọng âm chính khác với ba từ còn lại.',
+        explanation: '<strong>campaign</strong> /kæmˈpeɪn/ (chiến dịch) có trọng âm rơi vào <strong>âm tiết thứ 2</strong>. Các từ còn lại đều có trọng âm rơi vào âm tiết thứ 1: <em>planet</em> /ˈplæn.ɪt/ (hành tinh), <em>issue</em> /ˈɪʃ.uː/ (vấn đề), <em>balance</em> /ˈbæl.əns/ (sự cân bằng).'
+      },
+      {
+        id: 'mc2',
+        num: 2,
+        group: 'stress',
+        question: 'Choose the word that differs from the other three in the position of primary stress.',
+        options: [
+          { text: 'pollutant', isCorrect: false },
+          { text: 'volunteer', isCorrect: true },
+          { text: 'emission', isCorrect: false },
+          { text: 'proposal', isCorrect: false }
+        ],
+        translation: 'Chọn từ có vị trí trọng âm chính khác với ba từ còn lại.',
+        explanation: '<strong>volunteer</strong> /ˌvɒl.ənˈtɪə(r)/ (tình nguyện viên) có trọng âm rơi vào <strong>âm tiết thứ 3</strong> (đuôi -eer nhận trọng âm). Các từ còn lại có trọng âm rơi vào âm tiết thứ 2: <em>pollutant</em> /pəˈluː.tənt/ (chất gây ô nhiễm), <em>emission</em> /iˈmɪʃ.ən/ (khí thải), <em>proposal</em> /prəˈpəʊ.zəl/ (đề xuất).'
+      },
+
+      // --- VOCABULARY & GRAMMAR (Q3 - Q8) ---
+      {
+        id: 'mc3',
+        num: 3,
+        group: 'vocab',
+        question: 'Some farmers _______ the local forest to create new farmland.',
+        options: [
+          { text: 'went on', isCorrect: false },
+          { text: 'looked for', isCorrect: false },
+          { text: 'gave up', isCorrect: false },
+          { text: 'cut down', isCorrect: true }
+        ],
+        translation: 'Một số nông dân đã chặt phá khu rừng địa phương để tạo ra đất nông nghiệp mới.',
+        explanation: 'Cụm động từ <strong>cut down</strong> = chặt phá (cây cối, rừng). Các phương án khác: <em>went on</em> (tiếp tục), <em>looked for</em> (tìm kiếm), <em>gave up</em> (từ bỏ).'
+      },
+      {
+        id: 'mc4',
+        num: 4,
+        group: 'vocab',
+        question: "There's a lot of _______ between computer companies.",
+        options: [
+          { text: 'competition', isCorrect: true },
+          { text: 'compete', isCorrect: false },
+          { text: 'competitive', isCorrect: false },
+          { text: 'competitor', isCorrect: false }
+        ],
+        translation: 'Có rất nhiều sự cạnh tranh giữa các công ty máy tính.',
+        explanation: 'Sau cụm lượng từ <strong>a lot of</strong> và với động từ số ít <strong>There\'s</strong>, ta cần một danh từ không đếm được: <strong>competition</strong> (sự cạnh tranh). Các từ khác: <em>compete</em> (v: cạnh tranh), <em>competitive</em> (adj: mang tính cạnh tranh), <em>competitor</em> (n đếm được số ít: đối thủ cạnh tranh).'
+      },
+      {
+        id: 'mc5',
+        num: 5,
+        group: 'vocab',
+        question: 'The campaign has certainly succeeded in _______ public awareness of the issue.',
+        options: [
+          { text: 'making', isCorrect: false },
+          { text: 'raising', isCorrect: true },
+          { text: 'paying', isCorrect: false },
+          { text: 'taking', isCorrect: false }
+        ],
+        translation: 'Chiến dịch chắc chắn đã thành công trong việc nâng cao nhận thức cộng đồng về vấn đề này.',
+        explanation: 'Cụm từ cố định (collocation): <strong>raise public awareness (of sth)</strong> = nâng cao nhận thức cộng đồng về điều gì. Sau giới từ <em>in</em> (succeed in) dùng V-ing → <strong>raising</strong>.'
+      },
+      {
+        id: 'mc6',
+        num: 6,
+        group: 'vocab',
+        question: 'They also took part _______ a variety of cultural activities such as singing traditional songs and making ASEAN posters.',
+        options: [
+          { text: 'about', isCorrect: false },
+          { text: 'in', isCorrect: true },
+          { text: 'on', isCorrect: false },
+          { text: 'with', isCorrect: false }
+        ],
+        translation: 'Họ cũng đã tham gia vào nhiều hoạt động văn hóa đa dạng như hát các bài hát truyền thống và làm áp phích về ASEAN.',
+        explanation: 'Cụm động từ cố định: <strong>take part in + sth</strong> = tham gia vào hoạt động gì (= participate in).'
+      },
+      {
+        id: 'mc7',
+        num: 7,
+        group: 'vocab',
+        question: "A _______ is the best way for young people to understand other countries' values and ideas.",
+        options: [
+          { text: 'leadership skill', isCorrect: false },
+          { text: 'current issue', isCorrect: false },
+          { text: 'cultural exchange', isCorrect: true },
+          { text: 'contribution', isCorrect: false }
+        ],
+        translation: 'Một chương trình giao lưu văn hóa là cách tốt nhất để người trẻ hiểu các giá trị và ý tưởng của các quốc gia khác.',
+        explanation: '<strong>cultural exchange</strong> = giao lưu văn hóa, phù hợp hoàn toàn với ngữ cảnh hiểu các giá trị của quốc gia khác. Các phương án khác: <em>leadership skill</em> (kỹ năng lãnh đạo), <em>current issue</em> (vấn đề hiện tại), <em>contribution</em> (sự đóng góp).'
+      },
+      {
+        id: 'mc8',
+        num: 8,
+        group: 'vocab',
+        question: "Trapping too much of the sun's heat, greenhouse gases stop it from _______ back into space.",
+        options: [
+          { text: 'escape', isCorrect: false },
+          { text: 'escaping', isCorrect: true },
+          { text: 'escaped', isCorrect: false },
+          { text: 'to escape', isCorrect: false }
+        ],
+        translation: 'Giữ lại quá nhiều nhiệt từ mặt trời, các khí nhà kính ngăn không cho nhiệt thoát ngược ra ngoài không gian.',
+        explanation: 'Cấu trúc: <strong>stop/prevent + O + from + V-ing</strong> = ngăn cản ai/cái gì làm gì. Do đó sau giới từ <em>from</em> phải dùng danh động từ <strong>escaping</strong>.'
+      },
+
+      // --- CLOZE LEAFLET (Q9 - Q12) ---
+      {
+        id: 'mc9',
+        num: 9,
+        group: 'leaflet',
+        question: 'Choose the best option for blank (9): "...the Earth\'s temperature mainly (9) _______ by human activities."',
+        options: [
+          { text: 'offered', isCorrect: false },
+          { text: 'taken', isCorrect: false },
+          { text: 'caused', isCorrect: true },
+          { text: 'supported', isCorrect: false }
+        ],
+        translation: 'Sự nóng lên toàn cầu đề cập đến sự gia tăng dài hạn nhiệt độ của Trái Đất chủ yếu do các hoạt động của con người gây ra.',
+        explanation: 'Rút gọn mệnh đề quan hệ bị động: <em>which is mainly caused by human activities</em> → <strong>caused</strong> (được gây ra bởi). Các từ khác: <em>offered</em> (đề nghị), <em>taken</em> (lấy), <em>supported</em> (hỗ trợ).'
+      },
+      {
+        id: 'mc10',
+        num: 10,
+        group: 'leaflet',
+        question: 'Choose the best option for blank (10): "...we are seeing (10) _______ extreme weather events such as heatwaves, floods, and severe storms."',
+        options: [
+          { text: 'each', isCorrect: false },
+          { text: 'much', isCorrect: false },
+          { text: 'many', isCorrect: true },
+          { text: 'every', isCorrect: false }
+        ],
+        translation: 'Khi nhiệt độ tiếp tục tăng, chúng ta đang chứng kiến nhiều hiện tượng thời tiết cực đoan như sóng nhiệt, lũ lụt và bão lớn.',
+        explanation: 'Danh từ phía sau là <strong>extreme weather events</strong> (danh từ đếm được số nhiều) nên dùng <strong>many</strong> (nhiều). <em>each/every</em> đi với danh từ số ít; <em>much</em> đi với danh từ không đếm được.'
+      },
+      {
+        id: 'mc11',
+        num: 11,
+        group: 'leaflet',
+        question: 'Choose the best option for blank (11): "Choose (11) _______ whenever possible."',
+        options: [
+          { text: 'renewable energy sources', isCorrect: true },
+          { text: 'energy sources renewable', isCorrect: false },
+          { text: 'energy renewable sources', isCorrect: false },
+          { text: 'sources renewable energy', isCorrect: false }
+        ],
+        translation: 'Hãy chọn các nguồn năng lượng tái tạo bất cứ khi nào có thể.',
+        explanation: 'Trật tự cụm danh từ chuẩn: <strong>Tính từ (renewable) + Danh từ bổ nghĩa (energy) + Danh từ chính (sources)</strong> → <strong>renewable energy sources</strong> (các nguồn năng lượng tái tạo).'
+      },
+      {
+        id: 'mc12',
+        num: 12,
+        group: 'leaflet',
+        question: 'Choose the best option for blank (12): "Small actions made by millions of people can (12) _______ a powerful impact."',
+        options: [
+          { text: 'creative', isCorrect: false },
+          { text: 'creatively', isCorrect: false },
+          { text: 'creation', isCorrect: false },
+          { text: 'create', isCorrect: true }
+        ],
+        translation: 'Những hành động nhỏ của hàng triệu người có thể tạo ra một tác động mạnh mẽ.',
+        explanation: 'Sau động từ khuyết thiếu <strong>can</strong> cần một động từ nguyên mẫu (V-bare) → <strong>create</strong> (tạo ra). Các từ khác: <em>creative</em> (adj), <em>creatively</em> (adv), <em>creation</em> (n).'
+      },
+
+      // --- READING COMPREHENSION (Q13 - Q16) ---
+      {
+        id: 'mc13',
+        num: 13,
+        group: 'reading',
+        question: 'What does the word "them" in paragraph 1 refer to?',
+        options: [
+          { text: 'workshops', isCorrect: false },
+          { text: 'problems', isCorrect: true },
+          { text: 'young people', isCorrect: false },
+          { text: 'meetings', isCorrect: false }
+        ],
+        translation: 'Từ "them" trong đoạn 1 đề cập đến điều gì?',
+        explanation: 'Dẫn chứng đoạn 1: <em>"...to discuss <strong>the problems</strong> facing young people in ASEAN and how to address <strong>them</strong>."</em> (thảo luận về những vấn đề mà giới trẻ ASEAN đang đối mặt và cách giải quyết chúng). Vậy "them" thay thế cho <strong>problems</strong> (các vấn đề).'
+      },
+      {
+        id: 'mc14',
+        num: 14,
+        group: 'reading',
+        question: 'Which of the following is NOT True about AYF?',
+        options: [
+          { text: "It has held conferences to improve young people's leadership skills and strengthen regional unity.", isCorrect: false },
+          { text: 'It has connected thousands of young leaders from all over Asia.', isCorrect: true },
+          { text: 'It is a programme for the youth in ASEAN.', isCorrect: false },
+          { text: 'Its members meet to discuss and suggest strategies for making ASEAN a better community.', isCorrect: false }
+        ],
+        translation: 'Điều nào sau đây KHÔNG đúng về AYF?',
+        explanation: 'Dẫn chứng đoạn 2: <em>"It has connected thousands of young leaders from <strong>Southeast Asia</strong>"</em> (kết nối hàng nghìn lãnh đạo trẻ từ <strong>Đông Nam Á</strong>), KHÔNG phải từ khắp châu Á (<em>all over Asia</em>). Ba phương án còn lại đều được nêu rõ và đúng với bài đọc.'
+      },
+      {
+        id: 'mc15',
+        num: 15,
+        group: 'reading',
+        question: 'In what kind of community do young people in ASEAN want to live?',
+        options: [
+          { text: 'A secure community', isCorrect: false },
+          { text: 'An online community', isCorrect: false },
+          { text: 'An international community', isCorrect: false },
+          { text: 'A sustainable and caring regional community', isCorrect: true }
+        ],
+        translation: 'Giới trẻ ở ASEAN muốn sống trong một cộng đồng như thế nào?',
+        explanation: 'Dẫn chứng ngay câu đầu đoạn 1: <em>"...fight for their right to live in <strong>a sustainable and caring regional community</strong>."</em> (một cộng đồng khu vực bền vững và giàu lòng nhân ái).'
+      },
+      {
+        id: 'mc16',
+        num: 16,
+        group: 'reading',
+        question: 'What is the best title of the passage?',
+        options: [
+          { text: 'Youth: Open Space', isCorrect: false },
+          { text: 'Youth activities in ASEAN', isCorrect: false },
+          { text: 'ASEAN and its forum', isCorrect: false },
+          { text: 'A forum for ASEAN Youth', isCorrect: true }
+        ],
+        translation: 'Tiêu đề phù hợp nhất cho đoạn văn là gì?',
+        explanation: 'Toàn bộ bài đọc giới thiệu về <strong>ASEAN Youth Forum (AYF)</strong> – một diễn đàn dành cho thanh niên ASEAN, mục đích, hoạt động và thành tựu của diễn đàn này. Do đó <strong>A forum for ASEAN Youth</strong> (Một diễn đàn cho thanh niên ASEAN) là tiêu đề bao quát và chính xác nhất.'
+      },
+
+      // --- ARRANGEMENT (Q17 - Q20) ---
+      {
+        id: 'mc17',
+        num: 17,
+        group: 'arrange',
+        question: 'Mark the letter A, B, C, or D to indicate the correct arrangement of the sentences to make a meaningful conversation.',
+        arrangeLines: [
+          'a. Nam: Really? What causes it?',
+          'b. Lan: Global warming is getting worse every year.',
+          'c. Lan: Mainly carbon emissions from cars and factories.'
+        ],
+        options: [
+          { text: 'b - c - a', isCorrect: false },
+          { text: 'a - b - c', isCorrect: false },
+          { text: 'c - b - a', isCorrect: false },
+          { text: 'b - a - c', isCorrect: true }
+        ],
+        translation: 'b. Lan: Sự nóng lên toàn cầu ngày càng tệ hơn mỗi năm. → a. Nam: Thật sao? Nguyên nhân là gì vậy? → c. Lan: Chủ yếu là khí thải carbon từ ô tô và nhà máy.',
+        explanation: 'Mạch hội thoại logic: <strong>b</strong> mở đầu nêu hiện tượng nóng lên toàn cầu → <strong>a</strong> Nam bày tỏ ngạc nhiên và hỏi nguyên nhân ("it" = global warming) → <strong>c</strong> Lan trả lời nguyên nhân.'
+      },
+      {
+        id: 'mc18',
+        num: 18,
+        group: 'arrange',
+        question: 'Mark the letter A, B, C, or D to indicate the correct arrangement of the sentences to make a meaningful paragraph.',
+        arrangeLines: [
+          'a. Global warming refers to the rise in average surface temperatures on Earth.',
+          'b. These fuels include coal, oil and natural gas. Burning fossil fuels causes what is known as the "greenhouse effect".',
+          'c. It is almost due to human activities and the widespread use of fossil fuels for energy.',
+          'd. The greenhouse effect happens when the sun\'s rays enter the atmosphere, and the Earth\'s surface reflects that heat.',
+          'e. As a result, gasses emitted by the burning of fossil fuels trap heat and prevent it from leaving the atmosphere.'
+        ],
+        options: [
+          { text: 'a - c - d - b - e', isCorrect: false },
+          { text: 'a - b - c - e - d', isCorrect: false },
+          { text: 'a - c - b - d - e', isCorrect: true },
+          { text: 'a - c - b - e - d', isCorrect: false }
+        ],
+        translation: 'a. Định nghĩa nóng lên toàn cầu → c. Nguyên nhân do con người dùng nhiên liệu hóa thạch (fossil fuels) → b. "These fuels" liệt kê các nhiên liệu đó và nhắc đến "greenhouse effect" → d. Giải thích "The greenhouse effect" xảy ra thế nào → e. "As a result" kết luận khí thải giữ nhiệt trong khí quyển.',
+        explanation: 'Liên kết từ vựng chặt chẽ: <strong>a</strong> (giới thiệu Global warming) → <strong>c</strong> ("It" thay cho Global warming, giới thiệu <em>fossil fuels</em>) → <strong>b</strong> ("These fuels" nối tiếp <em>fossil fuels</em>, giới thiệu <em>greenhouse effect</em>) → <strong>d</strong> (giải thích <em>The greenhouse effect</em>) → <strong>e</strong> (<em>As a result</em> nêu kết quả).'
+      },
+      {
+        id: 'mc19',
+        num: 19,
+        group: 'arrange',
+        question: 'Mark the letter A, B, C, or D to indicate the correct arrangement of the sentences to make a meaningful letter.',
+        arrangeLines: [
+          '<em>Dear Principal,</em>',
+          'a. The main goal is to strengthen cultural bonds and mutual understanding between our students and the visitors.',
+          'b. Thank you for considering this proposal.',
+          'c. We look forward to your approval, so that we may begin making the necessary arrangements.',
+          'd. We propose to hold an official welcome party for exchange students arriving next month from our ASEAN partner schools.',
+          'e. The party is scheduled for the evening of January 2nd in the school hall and will feature traditional Vietnamese and other ASEAN performances.',
+          '<em>Best regards,<br/>Youth Union</em>'
+        ],
+        options: [
+          { text: 'd - e - a - b - c', isCorrect: false },
+          { text: 'd - a - e - b - c', isCorrect: true },
+          { text: 'e - d - a - c - b', isCorrect: false },
+          { text: 'a - e - d - b - c', isCorrect: false }
+        ],
+        translation: 'd. Đề xuất tổ chức tiệc chào mừng học sinh trao đổi ASEAN → a. Nêu mục tiêu chính của bữa tiệc → e. Nêu lịch trình, địa điểm và tiết mục → b. Cảm ơn đã xem xét đề xuất → c. Mong nhận được sự phê duyệt để chuẩn bị.',
+        explanation: 'Bố cục thư đề xuất chuẩn: <strong>d</strong> (mở đầu nêu đề xuất tổ chức tiệc) → <strong>a</strong> (mục tiêu chính) → <strong>e</strong> (thời gian, địa điểm, nội dung) → <strong>b</strong> (lời cảm ơn) → <strong>c</strong> (mong chờ phản hồi phê duyệt).'
+      },
+      {
+        id: 'mc20',
+        num: 20,
+        group: 'arrange',
+        question: 'Mark the letter A, B, C, or D to indicate the correct arrangement of the sentences to make a meaningful conversation.',
+        arrangeLines: [
+          'a. Mai: Yes, the Earth is getting hotter every year.',
+          'b. Mai: We should use public transport instead of private cars.',
+          'c. Quan: Do you think global warming is serious?',
+          'd. Quan: That\'s a great idea to reduce emissions.',
+          'e. Quan: It causes melting ice and rising sea levels.'
+        ],
+        options: [
+          { text: 'c - b - a - e - d', isCorrect: false },
+          { text: 'c - a - e - b - d', isCorrect: true },
+          { text: 'd - b - a - e - c', isCorrect: false },
+          { text: 'c - e - d - b - a', isCorrect: false }
+        ],
+        translation: 'c. Quân: Bạn có nghĩ nóng lên toàn cầu nghiêm trọng không? → a. Mai: Có, Trái Đất nóng hơn mỗi năm. → e. Quân: Nó gây tan băng và nước biển dâng. → b. Mai: Chúng ta nên dùng phương tiện công cộng thay vì xe cá nhân. → d. Quân: Ý tưởng hay để giảm khí thải đấy.',
+        explanation: 'Mạch hội thoại tự nhiên: <strong>c</strong> (câu hỏi Yes/No) → <strong>a</strong> (trả lời "Yes, ...") → <strong>e</strong> (Quân bổ sung hậu quả) → <strong>b</strong> (Mai đề xuất giải pháp) → <strong>d</strong> (Quân khen ngợi ý tưởng đó).'
+      }
+    ];
+
+    const WRITING_QUESTIONS_DATA = [
+      {
+        id: 'w1',
+        num: 1,
+        group: 'gerund',
+        original: 'The boy likes to play football with his friends.',
+        prefix: 'He enjoys',
+        acceptedAnswers: ['playing football with his friends'],
+        displayAnswer: 'playing football with his friends.',
+        translation: 'Cậu bé thích chơi bóng đá với bạn bè. → Cậu ấy thích chơi bóng đá với bạn bè.',
+        explanation: 'Cấu trúc: <strong>enjoy + V-ing</strong> (thích làm gì). Đổi <em>to play</em> thành <strong>playing</strong>.'
+      },
+      {
+        id: 'w2',
+        num: 2,
+        group: 'gerund',
+        original: 'It takes her half an hour a day to go home.',
+        prefix: 'She spends',
+        acceptedAnswers: ['half an hour a day going home'],
+        displayAnswer: 'half an hour a day going home.',
+        translation: 'Cô ấy mất nửa tiếng mỗi ngày để về nhà. → Cô ấy dành nửa tiếng mỗi ngày để về nhà.',
+        explanation: 'Cấu trúc chuyển đổi: <strong>It takes + O + time + to V</strong> ⇔ <strong>S + spend + time + V-ing</strong>. Do đó: <em>She spends half an hour a day going home.</em>'
+      },
+      {
+        id: 'w3',
+        num: 3,
+        group: 'gerund',
+        original: 'Could you open the windows, please?',
+        prefix: 'Would you mind',
+        acceptedAnswers: ['opening the windows'],
+        displayAnswer: 'opening the windows?',
+        translation: 'Bạn có thể mở cửa sổ giúp tôi được không? → Bạn có phiền mở cửa sổ không?',
+        explanation: 'Cấu trúc yêu cầu lịch sự: <strong>Would you mind + V-ing?</strong> (Bạn có phiền làm gì không?). Đổi <em>open</em> thành <strong>opening</strong>.'
+      },
+      {
+        id: 'w4',
+        num: 4,
+        group: 'gerund',
+        original: "It's not good idea to go out during rush hour.",
+        prefix: "It's best to avoid",
+        acceptedAnswers: ['going out during rush hour'],
+        displayAnswer: 'going out during rush hour.',
+        translation: 'Ra ngoài vào giờ cao điểm không phải là ý hay. → Tốt nhất là nên tránh ra ngoài vào giờ cao điểm.',
+        explanation: 'Cấu trúc: <strong>avoid + V-ing</strong> (tránh làm gì). Đổi <em>to go out</em> thành <strong>going out</strong>.'
+      },
+      {
+        id: 'w5',
+        num: 5,
+        group: 'participle',
+        original: 'Many wild animals were frightened by the forest fires, so they ran away or hid under the rocks.',
+        prefix: '',
+        acceptedAnswers: ['frightened by the forest fires, many wild animals ran away or hid under the rocks'],
+        displayAnswer: 'Frightened by the forest fires, many wild animals ran away or hid under the rocks.',
+        translation: 'Nhiều động vật hoang dã bị hoảng sợ bởi cháy rừng, vì vậy chúng bỏ chạy hoặc trốn dưới những tảng đá.',
+        explanation: 'Mệnh đề phân từ quá khứ (<strong>Past Participle Clause - V3/ed</strong>) diễn tả nguyên nhân mang nghĩa <strong>bị động</strong>: Bỏ chủ ngữ <em>Many wild animals</em> và <em>were</em>, giữ lại <strong>Frightened by the forest fires,</strong> và đưa chủ ngữ <em>many wild animals</em> sang mệnh đề chính.'
+      },
+      {
+        id: 'w6',
+        num: 6,
+        group: 'participle',
+        original: 'While John was doing research on climate change, he became interested in environmental studies.',
+        prefix: '',
+        acceptedAnswers: ['doing research on climate change, john became interested in environmental studies'],
+        displayAnswer: 'Doing research on climate change, John became interested in environmental studies.',
+        translation: 'Trong khi John đang nghiên cứu về biến đổi khí hậu, anh ấy trở nên hứng thú với ngành môi trường học.',
+        explanation: 'Mệnh đề phân từ hiện tại (<strong>Present Participle Clause - V-ing</strong>) diễn tả hai hành động xảy ra đồng thời mang nghĩa <strong>chủ động</strong>: Lược bỏ <em>While John was</em>, bắt đầu bằng <strong>Doing research on climate change,</strong> và dùng tên riêng <em>John</em> ở mệnh đề chính.'
+      },
+      {
+        id: 'w7',
+        num: 7,
+        group: 'participle',
+        original: 'Hung studied hard and eventually passed the exam.',
+        prefix: '',
+        acceptedAnswers: [
+          'studying hard, hung eventually passed the exam',
+          'having studied hard, hung eventually passed the exam'
+        ],
+        displayAnswer: 'Studying hard, Hung eventually passed the exam. (hoặc: Having studied hard, Hung eventually passed the exam.)',
+        translation: 'Hùng đã học hành chăm chỉ và cuối cùng đã vượt qua kỳ thi.',
+        explanation: 'Cả hai cách viết đều đúng ngữ pháp: dùng <strong>Studying hard, ...</strong> (Present Participle) hoặc <strong>Having studied hard, ...</strong> (Perfect Participle - nhấn mạnh hành động học chăm chỉ hoàn thành trước khi đỗ kỳ thi).'
+      },
+      {
+        id: 'w8',
+        num: 8,
+        group: 'participle',
+        original: 'We were given enough information about the causes of global warming, so we started our report.',
+        prefix: '',
+        acceptedAnswers: ['given enough information about the causes of global warming, we started our report'],
+        displayAnswer: 'Given enough information about the causes of global warming, we started our report.',
+        translation: 'Chúng tôi được cung cấp đủ thông tin về nguyên nhân của sự nóng lên toàn cầu, vì vậy chúng tôi bắt đầu bài báo cáo.',
+        explanation: 'Mệnh đề phân từ quá khứ (<strong>Past Participle Clause - V3/ed</strong>) mang nghĩa <strong>bị động</strong> (were given): Lược bỏ <em>We were</em> và liên từ <em>so</em> → <strong>Given enough information about the causes of global warming, we started our report.</strong>'
+      }
+    ];
+
+    /* =========================================
+       2. APPLICATION STATE
+       ========================================= */
+    const state = {
+      activeTab: 'all',        // 'all' | 'mc' | 'writing' | 'summary'
+      activeFilter: 'all',     // 'all' | 'unanswered' | 'wrong'
+      shuffledMc: [],          // MC questions with shuffled options
+      mcAnswers: {},           // { mc1: { selectedIdx, isCorrect } }
+      writingAnswers: {},      // { w1: { value, checked, isCorrect, revealed } }
+      theme: localStorage.getItem('eng11_theme') || 'light'
+    };
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    /* =========================================
+       3. UTILITY FUNCTIONS
+       ========================================= */
+    // Fisher-Yates Shuffle
+    function shuffleArray(arr) {
+      const copy = arr.map(item => ({ ...item }));
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initShuffledQuestions() {
+      state.shuffledMc = MC_QUESTIONS_DATA.map(q => ({
+        ...q,
+        options: shuffleArray(q.options)
+      }));
+    }
+
+    function normalizeText(str) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .replace(/[.?!]+$/, '')
+        .trim();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    /* =========================================
+       4. STATS & NAVIGATOR UPDATES
+       ========================================= */
+    function getStats() {
+      let answered = 0;
+      let correct = 0;
+
+      state.shuffledMc.forEach(q => {
+        const ans = state.mcAnswers[q.id];
+        if (ans) {
+          answered++;
+          if (ans.isCorrect) correct++;
+        }
+      });
+
+      WRITING_QUESTIONS_DATA.forEach(q => {
+        const ans = state.writingAnswers[q.id];
+        if (ans && ans.checked) {
+          answered++;
+          if (ans.isCorrect) correct++;
+        }
+      });
+
+      const total = 28;
+      const score = ((correct / total) * 10).toFixed(1);
+      const pct = Math.round((answered / total) * 100);
+      return { answered, correct, total, score, pct };
+    }
+
+    function updateStatsUI() {
+      const { answered, correct, total, score, pct } = getStats();
+      document.getElementById('statAnswered').textContent = answered;
+      document.getElementById('statCorrect').textContent = correct;
+      document.getElementById('statScore').textContent = score;
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('sidebarProgressText').textContent = `${answered}/${total}`;
+      document.getElementById('mobileFabCount').textContent = `${answered}/${total}`;
+      renderNavigatorGrids();
+    }
+
+    function renderNavigatorGrids() {
+      const mcHtml = state.shuffledMc.map(q => {
+        const ans = state.mcAnswers[q.id];
+        let cls = 'nav-item';
+        if (ans) cls += ans.isCorrect ? ' correct' : ' wrong';
+        return `<button class="${cls}" onclick="jumpToQuestion('${q.id}', 'mc')" title="Trắc nghiệm câu ${q.num}">${q.num}</button>`;
+      }).join('');
+
+      const wHtml = WRITING_QUESTIONS_DATA.map(q => {
+        const ans = state.writingAnswers[q.id];
+        let cls = 'nav-item';
+        if (ans && ans.checked) cls += ans.isCorrect ? ' correct' : ' wrong';
+        return `<button class="${cls}" onclick="jumpToQuestion('${q.id}', 'writing')" title="Tự luận câu ${q.num}">T${q.num}</button>`;
+      }).join('');
+
+      document.getElementById('sidebarMcGrid').innerHTML = mcHtml;
+      document.getElementById('sidebarWritingGrid').innerHTML = wHtml;
+      document.getElementById('mobileMcGrid').innerHTML = mcHtml;
+      document.getElementById('mobileWritingGrid').innerHTML = wHtml;
+    }
+
+    window.jumpToQuestion = function(id, type) {
+      document.getElementById('mobileNavModal').classList.remove('open');
+      if (state.activeTab === 'summary' || (state.activeTab === 'mc' && type === 'writing') || (state.activeTab === 'writing' && type === 'mc')) {
+        setActiveTab('all');
+      }
+      if (state.activeFilter !== 'all') {
+        setActiveFilter('all');
+      }
+      setTimeout(() => {
+        const el = document.getElementById('card-' + id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    };
+
+    /* =========================================
+       5. RENDER FUNCTIONS
+       ========================================= */
+    function passesFilter(id, isWriting) {
+      if (state.activeFilter === 'all') return true;
+      if (!isWriting) {
+        const ans = state.mcAnswers[id];
+        if (state.activeFilter === 'unanswered') return !ans;
+        if (state.activeFilter === 'wrong') return ans && !ans.isCorrect;
+      } else {
+        const ans = state.writingAnswers[id];
+        if (state.activeFilter === 'unanswered') return !ans || !ans.checked;
+        if (state.activeFilter === 'wrong') return ans && ans.checked && !ans.isCorrect;
+      }
+      return true;
+    }
+
+    function renderLeafletPassage() {
+      return `
+        <div class="passage-card">
+          <div class="passage-title">GLOBAL WARMING: TAKE ACTION BEFORE IT'S TOO LATE!</div>
+          <div class="passage-subtitle">What Is Global Warming?</div>
+          <p>
+            Global warming refers to the long-term rise in the Earth's temperature mainly <span class="blank-tag">(9) _______</span> by human activities.
+            Burning fossil fuels, cutting down forests, and releasing large amounts of greenhouse gases are warming our atmosphere at an alarming rate.
+            As temperatures continue to rise, we are seeing <span class="blank-tag">(10) _______</span> extreme weather events such as heatwaves, floods, and severe storms.
+          </p>
+          <div class="passage-subtitle">What Can You Do to Help?</div>
+          <ul>
+            <li>Reduce electricity use by turning off lights and using energy-saving appliances.</li>
+            <li>Choose <span class="blank-tag">(11) _______</span> whenever possible.</li>
+            <li>Walk, bike, or use public transport instead of driving.</li>
+            <li>Limit plastic use and recycle properly.</li>
+            <li>Plant trees and protect green spaces.</li>
+            <li>Support products and companies that care about the environment.</li>
+          </ul>
+          <div class="passage-subtitle">Join the Movement!</div>
+          <p>
+            Small actions made by millions of people can <span class="blank-tag">(12) _______</span> a powerful impact.
+            Let's work together to fight global warming and build a greener, healthier world for future generations.
+          </p>
+        </div>
+      `;
+    }
+
+    function renderReadingPassage() {
+      return `
+        <div class="passage-card">
+          <div class="passage-title">ASEAN YOUTH FORUM (AYF)</div>
+          <p>
+            ASEAN Youth Forum (AYF) is a programme for young people in ASEAN, which allows them to express their opinions and fight for their right to live in a sustainable and caring regional community.
+            Its members regularly hold meetings and workshops to discuss the problems facing young people in ASEAN and how to address <strong>them</strong>.
+            AYF also organizes Youth: Open Space – an online space for young Southeast Asians to meet, connect, share, and talk about current issues such as climate change, health, education, technology, and online security.
+          </p>
+          <p>
+            Over the past decade, AYF has had meetings in all ASEAN countries. It has connected thousands of young leaders from Southeast Asia, who meet to discuss and suggest strategies for making ASEAN a better community.
+            These conferences aim to improve young people's leadership skills and strengthen regional unity.
+          </p>
+        </div>
+      `;
+    }
+
+    function renderMcCard(q) {
+      const ans = state.mcAnswers[q.id];
+      const correctIdx = q.options.findIndex(o => o.isCorrect);
+      const correctLetter = LETTERS[correctIdx];
+      const isShortOptions = q.options.every(o => o.text.length <= 28);
+
+      let statusClass = '';
+      let statusBadge = '';
+      if (ans) {
+        statusClass = ans.isCorrect ? 'status-correct' : 'status-wrong';
+        statusBadge = ans.isCorrect
+          ? '<span class="q-status-pill correct">✓ Chính xác</span>'
+          : '<span class="q-status-pill wrong">✕ Chưa đúng</span>';
+      }
+
+      const arrangeHtml = q.arrangeLines
+        ? `<div class="q-arrange-box">${q.arrangeLines.map(line => `<p>${line}</p>`).join('')}</div>`
+        : '';
+
+      const optionsHtml = q.options.map((opt, idx) => {
+        let optClass = 'option-btn';
+        if (ans) {
+          if (idx === ans.selectedIdx) {
+            optClass += ans.isCorrect ? ' selected-correct' : ' selected-wrong';
+          } else if (opt.isCorrect) {
+            optClass += ' reveal-correct';
+          }
+        }
+        return `
+          <button class="${optClass}" onclick="selectMcOption('${q.id}', ${idx})">
+            <span class="option-letter">${LETTERS[idx]}</span>
+            <span>${opt.text}</span>
+          </button>
+        `;
+      }).join('');
+
+      let expHtml = '';
+      if (ans) {
+        expHtml = `
+          <div class="explanation-box ${ans.isCorrect ? 'exp-correct' : 'exp-wrong'}">
+            <div class="exp-title">
+              ${ans.isCorrect ? '🎉 Chính xác!' : `💡 Đáp án đúng là ${correctLetter}. ${q.options[correctIdx].text}`}
+            </div>
+            <div class="exp-block"><span class="exp-label">🇻🇳 Dịch nghĩa:</span> ${q.translation}</div>
+            <div class="exp-block"><span class="exp-label">📌 Giải thích:</span> ${q.explanation}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="question-card ${statusClass}" id="card-${q.id}">
+          <div class="q-header">
+            <span class="q-badge">Câu ${q.num}</span>
+            ${statusBadge}
+          </div>
+          <div class="q-text">${q.question}</div>
+          ${arrangeHtml}
+          <div class="options-grid ${isShortOptions ? 'two-col' : ''}">
+            ${optionsHtml}
+          </div>
+          ${expHtml}
+        </article>
+      `;
+    }
+
+    function renderWritingCard(q) {
+      const ans = state.writingAnswers[q.id] || { value: '', checked: false, isCorrect: false, revealed: false };
+      let statusClass = '';
+      let statusBadge = '';
+      let inputClass = 'writing-input';
+
+      if (ans.checked) {
+        statusClass = ans.isCorrect ? 'status-correct' : 'status-wrong';
+        inputClass += ans.isCorrect ? ' input-correct' : ' input-wrong';
+        statusBadge = ans.isCorrect
+          ? '<span class="q-status-pill correct">✓ Chính xác</span>'
+          : '<span class="q-status-pill wrong">✕ Chưa đúng</span>';
+      }
+
+      const showExp = ans.checked || ans.revealed;
+      let expHtml = '';
+      if (showExp) {
+        const expType = ans.checked ? (ans.isCorrect ? 'exp-correct' : 'exp-wrong') : '';
+        const fullAns = q.prefix ? `${q.prefix} <strong>${q.displayAnswer}</strong>` : `<strong>${q.displayAnswer}</strong>`;
+        expHtml = `
+          <div class="explanation-box ${expType}">
+            <div class="exp-title">
+              ${ans.checked && ans.isCorrect ? '🎉 Xuất sắc! Bạn viết hoàn toàn chính xác.' : '💡 Đáp án chuẩn:'}
+            </div>
+            <div class="exp-block" style="font-size: 1rem;">→ ${fullAns}</div>
+            <div class="exp-block"><span class="exp-label">🇻🇳 Dịch nghĩa:</span> ${q.translation}</div>
+            <div class="exp-block"><span class="exp-label">📌 Giải thích:</span> ${q.explanation}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="question-card ${statusClass}" id="card-${q.id}">
+          <div class="q-header">
+            <span class="q-badge">Tự luận ${q.num}</span>
+            ${statusBadge}
+          </div>
+          <div class="q-text">${q.original}</div>
+          <div class="writing-prompt-box">
+            <div class="writing-prefix-row">
+              ${q.prefix ? `<span class="writing-prefix">→ ${q.prefix}</span>` : '<span class="writing-prefix">→</span>'}
+              <input
+                type="text"
+                class="${inputClass}"
+                id="input-${q.id}"
+                value="${escapeHtml(ans.value)}"
+                placeholder="${q.prefix ? 'Nhập phần còn lại của câu...' : 'Nhập câu viết lại hoàn chỉnh...'}"
+                oninput="updateWritingInput('${q.id}', this.value)"
+                onkeydown="if(event.key==='Enter') checkWriting('${q.id}')"
+              />
+            </div>
+            <div class="writing-actions">
+              <button class="pill-btn active" onclick="checkWriting('${q.id}')">✓ Kiểm tra</button>
+              <button class="pill-btn secondary" onclick="revealWriting('${q.id}')">👁️ Xem đáp án</button>
+            </div>
+          </div>
+          ${expHtml}
+        </article>
+      `;
+    }
+
+    function escapeHtml(text) {
+      return (text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderSummaryTab() {
+      return `
+        <div class="section-banner">
+          <h2>📚 Tóm Tắt Kiến Thức Trọng Tâm - Tiếng Anh 11 (CK1)</h2>
+          <p>Hệ thống công thức Danh động từ, Mệnh đề phân từ và Từ vựng cốt lõi bám sát đề ôn tập.</p>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-card">
+            <h3>1. Danh động từ (Gerunds: V-ing)</h3>
+            <p>Danh động từ có hình thức <strong>V-ing</strong>, đóng vai trò như danh từ và đứng sau một số động từ/giới từ nhất định:</p>
+            <div class="formula-box">
+              • enjoy / avoid / mind / suggest / finish / keep + V-ing<br/>
+              • Would you mind + V-ing? (Yêu cầu lịch sự)<br/>
+              • S + spend + thời gian + V-ing  ⇔  It takes + O + thời gian + to V<br/>
+              • Giới từ (in, on, of, from, about...) + V-ing
+            </div>
+            <ul>
+              <li><strong>succeed in + V-ing:</strong> thành công trong việc gì</li>
+              <li><strong>stop / prevent + O + from + V-ing:</strong> ngăn cản ai/cái gì làm gì</li>
+            </ul>
+          </div>
+
+          <div class="summary-card">
+            <h3>2. Mệnh đề phân từ (Participle Clauses)</h3>
+            <p>Dùng để rút gọn hai mệnh đề có <strong>cùng chủ ngữ</strong>:</p>
+            <div class="formula-box">
+              • Chủ động (Present Participle): V-ing ..., S + V ...<br/>
+              • Hoàn thành trước (Perfect Participle): Having + V3/ed ..., S + V ...<br/>
+              • Bị động (Past Participle): V3/ed ..., S + V ...
+            </div>
+            <ul>
+              <li><strong>Hiện tại phân từ (V-ing):</strong> Diễn tả hành động xảy ra đồng thời hoặc là nguyên nhân (nghĩa chủ động). <em>VD: Doing research on climate change, John became interested...</em></li>
+              <li><strong>Quá khứ phân từ (V3/ed):</strong> Diễn tả nguyên nhân hoặc điều kiện mang nghĩa <strong>bị động</strong>. <em>VD: Frightened by the forest fires, many wild animals ran away.</em></li>
+            </ul>
+          </div>
+
+          <div class="summary-card">
+            <h3>3. Từ vựng &amp; Cụm từ trọng tâm (ASEAN &amp; Global Warming)</h3>
+            <ul>
+              <li><strong>cut down (phr.v):</strong> chặt phá (cây cối, rừng)</li>
+              <li><strong>raise public awareness (of sth):</strong> nâng cao nhận thức cộng đồng</li>
+              <li><strong>take part in (= participate in):</strong> tham gia vào</li>
+              <li><strong>cultural exchange (n):</strong> giao lưu văn hóa</li>
+              <li><strong>renewable energy sources:</strong> các nguồn năng lượng tái tạo</li>
+              <li><strong>greenhouse gases / greenhouse effect:</strong> khí nhà kính / hiệu ứng nhà kính</li>
+              <li><strong>fossil fuels:</strong> nhiên liệu hóa thạch (coal, oil, natural gas)</li>
+              <li><strong>extreme weather events:</strong> các hiện tượng thời tiết cực đoan (heatwaves, floods, severe storms)</li>
+              <li><strong>sustainable and caring regional community:</strong> cộng đồng khu vực bền vững và nhân ái</li>
+            </ul>
+          </div>
+
+          <div class="summary-card">
+            <h3>4. Mẹo Trọng âm (Stress) trong đề</h3>
+            <ul>
+              <li><strong>campaign</strong> /kæmˈpeɪn/ (âm 2) ≠ <em>planet, issue, balance</em> (âm 1).</li>
+              <li><strong>volunteer</strong> /ˌvɒl.ənˈtɪə(r)/ (âm 3 - đuôi <em>-eer</em> nhận trọng âm) ≠ <em>pollutant, emission, proposal</em> (âm 2).</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderContent() {
+      const container = document.getElementById('contentArea');
+      const filterGroup = document.getElementById('filterGroup');
+
+      if (state.activeTab === 'summary') {
+        filterGroup.style.display = 'none';
+        container.innerHTML = renderSummaryTab();
+        return;
+      }
+
+      filterGroup.style.display = 'flex';
+      let html = '';
+      let visibleCount = 0;
+
+      // PART I: MULTIPLE CHOICE
+      if (state.activeTab === 'all' || state.activeTab === 'mc') {
+        const mcList = state.shuffledMc.filter(q => passesFilter(q.id, false));
+        if (mcList.length > 0) {
+          html += `
+            <div class="section-banner">
+              <h2>PHẦN I: TRẮC NGHIỆM (20 Câu)</h2>
+              <p>Chọn đáp án đúng nhất. Các phương án A, B, C, D đã được trộn ngẫu nhiên.</p>
+            </div>
+          `;
+
+          const groups = [
+            { key: 'stress', title: '📌 Câu 1–2: Chọn từ có vị trí trọng âm khác với các từ còn lại.' },
+            { key: 'vocab', title: '📌 Câu 3–8: Chọn đáp án đúng nhất về Từ vựng & Ngữ pháp.' },
+            { key: 'leaflet', title: '📌 Câu 9–12: Đọc tờ rơi sau và chọn đáp án đúng điền vào chỗ trống.', passage: renderLeafletPassage },
+            { key: 'reading', title: '📌 Câu 13–16: Đọc đoạn văn về ASEAN Youth Forum và trả lời câu hỏi.', passage: renderReadingPassage },
+            { key: 'arrange', title: '📌 Câu 17–20: Sắp xếp các câu thành đoạn hội thoại / đoạn văn / bức thư có nghĩa.' }
+          ];
+
+          groups.forEach(g => {
+            const items = mcList.filter(q => q.group === g.key);
+            if (items.length > 0) {
+              html += `<div class="group-instruction">${g.title}</div>`;
+              if (g.passage) html += g.passage();
+              items.forEach(q => {
+                html += renderMcCard(q);
+                visibleCount++;
+              });
+            }
+          });
+        }
+      }
+
+      // PART II: WRITING
+      if (state.activeTab === 'all' || state.activeTab === 'writing') {
+        const wList = WRITING_QUESTIONS_DATA.filter(q => passesFilter(q.id, true));
+        if (wList.length > 0) {
+          html += `
+            <div class="section-banner" style="background: linear-gradient(135deg, #0f766e, #0284c7);">
+              <h2>PHẦN II: TỰ LUẬN VIẾT LẠI CÂU (8 Câu)</h2>
+              <p>Gõ câu trả lời của bạn vào ô trống (không phân biệt chữ hoa/thường hay dấu chấm cuối câu) rồi bấm Kiểm tra.</p>
+            </div>
+          `;
+
+          const gerundItems = wList.filter(q => q.group === 'gerund');
+          if (gerundItems.length > 0) {
+            html += `<div class="group-instruction">✍️ Câu 1–4: Rewrite the following sentences using <u>gerunds</u> (Viết lại câu sử dụng Danh động từ).</div>`;
+            gerundItems.forEach(q => {
+              html += renderWritingCard(q);
+              visibleCount++;
+            });
+          }
+
+          const partItems = wList.filter(q => q.group === 'participle');
+          if (partItems.length > 0) {
+            html += `<div class="group-instruction">✍️ Câu 5–8: Rewrite the sentences using <u>present participle</u> or <u>past participle clauses</u> (Viết lại câu sử dụng Mệnh đề phân từ).</div>`;
+            partItems.forEach(q => {
+              html += renderWritingCard(q);
+              visibleCount++;
+            });
+          }
+        }
+      }
+
+      if (visibleCount === 0) {
+        html = `
+          <div class="empty-state">
+            <div style="font-size: 2rem; margin-bottom: 8px;">🎯</div>
+            <h3>Không có câu hỏi nào phù hợp với bộ lọc hiện tại!</h3>
+            <p style="margin-top: 6px;">Hãy chuyển bộ lọc về <strong>Tất cả</strong> để xem đầy đủ đề ôn tập.</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    /* =========================================
+       6. INTERACTION HANDLERS
+       ========================================= */
+    window.selectMcOption = function(qId, optIdx) {
+      const q = state.shuffledMc.find(item => item.id === qId);
+      if (!q) return;
+      const isCorrect = q.options[optIdx].isCorrect;
+      state.mcAnswers[qId] = { selectedIdx: optIdx, isCorrect };
+
+      // Re-render only this card for smooth UX
+      const cardEl = document.getElementById('card-' + qId);
+      if (cardEl) {
+        cardEl.outerHTML = renderMcCard(q);
+      }
+      updateStatsUI();
+    };
+
+    window.updateWritingInput = function(qId, val) {
+      if (!state.writingAnswers[qId]) {
+        state.writingAnswers[qId] = { value: val, checked: false, isCorrect: false, revealed: false };
+      } else {
+        state.writingAnswers[qId].value = val;
+      }
+    };
+
+    window.checkWriting = function(qId) {
+      const q = WRITING_QUESTIONS_DATA.find(item => item.id === qId);
+      if (!q) return;
+      const inputEl = document.getElementById('input-' + qId);
+      const rawVal = inputEl ? inputEl.value : (state.writingAnswers[qId]?.value || '');
+      const norm = normalizeText(rawVal);
+
+      if (!norm) {
+        showToast('⚠️ Hãy nhập câu trả lời trước khi kiểm tra!');
+        if (inputEl) inputEl.focus();
+        return;
+      }
+
+      const isCorrect = q.acceptedAnswers.some(ans => normalizeText(ans) === norm);
+      state.writingAnswers[qId] = {
+        value: rawVal,
+        checked: true,
+        isCorrect,
+        revealed: true
+      };
+
+      const cardEl = document.getElementById('card-' + qId);
+      if (cardEl) {
+        cardEl.outerHTML = renderWritingCard(q);
+      }
+      updateStatsUI();
+    };
+
+    window.revealWriting = function(qId) {
+      const q = WRITING_QUESTIONS_DATA.find(item => item.id === qId);
+      if (!q) return;
+      const prev = state.writingAnswers[qId] || { value: '', checked: false, isCorrect: false, revealed: false };
+      state.writingAnswers[qId] = { ...prev, revealed: true };
+
+      const cardEl = document.getElementById('card-' + qId);
+      if (cardEl) {
+        cardEl.outerHTML = renderWritingCard(q);
+      }
+    };
+
+    function setActiveTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      renderContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setActiveFilter(filter) {
+      state.activeFilter = filter;
+      document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+      });
+      renderContent();
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('eng11_theme', theme);
+      document.getElementById('themeToggleBtn').textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+
+    /* =========================================
+       7. INITIALIZATION & EVENT LISTENERS
+       ========================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTheme(state.theme);
+      initShuffledQuestions();
+      renderContent();
+      updateStatsUI();
+
+      // Tab buttons
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+      });
+
+      // Filter buttons
+      document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => setActiveFilter(btn.dataset.filter));
+      });
+
+      // Theme toggle
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      // Mobile Topbar collapse toggle
+      const topbar = document.getElementById('topbar');
+      const toggleBarBtn = document.getElementById('toggleBarBtn');
+      toggleBarBtn.addEventListener('click', () => {
+        const isCollapsed = topbar.classList.toggle('collapsed');
+        toggleBarBtn.textContent = isCollapsed ? '▼ Mở' : '▲ Ẩn';
+      });
+
+      // Shuffle button
+      document.getElementById('shuffleBtn').addEventListener('click', () => {
+        state.mcAnswers = {};
+        initShuffledQuestions();
+        renderContent();
+        updateStatsUI();
+        showToast('🔀 Đã trộn ngẫu nhiên đáp án A, B, C, D!');
+      });
+
+      // Reset button
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        state.mcAnswers = {};
+        state.writingAnswers = {};
+        renderContent();
+        updateStatsUI();
+        showToast('🔄 Đã làm mới toàn bộ bài làm!');
+      });
+
+      // Mobile Navigator Modal
+      const mobileModal = document.getElementById('mobileNavModal');
+      document.getElementById('mobileNavBtn').addEventListener('click', () => {
+        mobileModal.classList.add('open');
+      });
+      document.getElementById('closeMobileNavBtn').addEventListener('click', () => {
+        mobileModal.classList.remove('open');
+      });
+      mobileModal.addEventListener('click', (e) => {
+        if (e.target === mobileModal) mobileModal.classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>

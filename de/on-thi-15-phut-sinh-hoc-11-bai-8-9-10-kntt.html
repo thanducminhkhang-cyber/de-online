@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Ôn Thi 15 Phút Sinh Học 11 – Bài 8, 9, 10 (KNTT)</title>
+  <style>
+    /* =========================================
+       DESIGN TOKENS & LIGHT/DARK THEME VARIABLES
+       ========================================= */
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --radius-sm: 10px;
+      /* SVG Chart Colors */
+      --svg-bg: #f8fafc;
+      --svg-grid: #cbd5e1;
+      --svg-text: #1e293b;
+      --svg-muted: #64748b;
+      --svg-co: #f97316;
+      --svg-dan: #fde047;
+      --svg-dan-stroke: #ca8a04;
+      --svg-bp: #ef4444;
+      --svg-area: #8b5cf6;
+      --svg-vel: #0ea5e9;
+      --svg-zone-art: rgba(239, 68, 68, 0.08);
+      --svg-zone-cap: rgba(139, 92, 246, 0.14);
+      --svg-zone-vein: rgba(14, 165, 233, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-2: #0f172a;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-border: rgba(59, 130, 246, 0.45);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --success-border: rgba(34, 197, 94, 0.5);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.5);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      /* SVG Chart Colors (Dark) */
+      --svg-bg: #0f172a;
+      --svg-grid: #334155;
+      --svg-text: #f1f5f9;
+      --svg-muted: #94a3b8;
+      --svg-co: #fb923c;
+      --svg-dan: #eab308;
+      --svg-dan-stroke: #facc15;
+      --svg-bp: #f87171;
+      --svg-area: #a78bfa;
+      --svg-vel: #38bdf8;
+      --svg-zone-art: rgba(248, 113, 113, 0.1);
+      --svg-zone-cap: rgba(167, 139, 250, 0.18);
+      --svg-zone-vein: rgba(56, 189, 248, 0.1);
+    }
+
+    /* =========================================
+       BASE & MOBILE-FIRST RESET
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    /* =========================================
+       SMART STICKY TOP BAR
+       ========================================= */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sticky-header.hidden-up {
+      transform: translateY(-100%);
+    }
+
+    .header-inner {
+      padding: 10px 14px;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .collapse-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .header-collapsible {
+      overflow: hidden;
+      transition: max-height 0.25s ease, opacity 0.2s ease, margin-top 0.2s ease;
+      max-height: 220px;
+      opacity: 1;
+      margin-top: 8px;
+    }
+
+    .sticky-header.collapsed .header-collapsible {
+      max-height: 0;
+      opacity: 0;
+      margin-top: 0;
+      pointer-events: none;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .stat-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .stat-val {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-val.accent {
+      color: var(--primary);
+    }
+
+    .stat-val.good {
+      color: var(--success);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #06b6d4);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: 6px;
+    }
+
+    .action-btn {
+      min-height: 44px;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .action-btn.primary {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    /* Floating reopen button when header is auto-hidden */
+    .floating-bar-btn {
+      position: fixed;
+      right: 14px;
+      bottom: 18px;
+      z-index: 95;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .floating-bar-btn.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* =========================================
+       FILTERS SECTION
+       ========================================= */
+    .filters-wrap {
+      padding: 12px 14px 4px;
+    }
+
+    .lesson-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .lesson-tab {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .lesson-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .chip-scroll {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .filter-chip {
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-summary {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 4px 2px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* =========================================
+       SECTION DIVIDERS & QUESTION CARDS
+       ========================================= */
+    .quiz-container {
+      padding: 0 14px;
+    }
+
+    .part-banner {
+      margin: 18px 0 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+    }
+
+    .part-banner h2 {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .part-banner p {
+      margin: 3px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .badge-num {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .badge-lesson {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .badge-visual {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+    }
+
+    .badge-score {
+      margin-left: auto;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .q-stem {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    /* =========================================
+       PART I: MCQ OPTIONS
+       ========================================= */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .opt-btn.is-correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--text);
+    }
+
+    .opt-btn.is-correct .opt-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .opt-btn.is-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--text);
+    }
+
+    .opt-btn.is-wrong .opt-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .explain-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .explain-box.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .explain-box.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .explain-title {
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .explain-box.correct .explain-title {
+      color: var(--success);
+    }
+
+    .explain-box.wrong .explain-title {
+      color: var(--danger);
+    }
+
+    /* =========================================
+       PART II: TRUE / FALSE STATEMENTS
+       ========================================= */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tf-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      background: var(--surface-2);
+    }
+
+    .tf-text {
+      font-size: 0.94rem;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+
+    .tf-text strong {
+      color: var(--primary);
+    }
+
+    .tf-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tf-btn {
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tf-btn:disabled {
+      cursor: default;
+      opacity: 0.78;
+    }
+
+    .tf-btn.chosen-correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+      opacity: 1;
+    }
+
+    .tf-btn.chosen-wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+      opacity: 1;
+    }
+
+    .tf-btn.reveal-correct {
+      border-color: var(--success);
+      color: var(--success);
+      background: var(--success-bg);
+      opacity: 1;
+    }
+
+    .tf-feedback {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    .tf-feedback.ok {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+    }
+
+    .tf-feedback.no {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+    }
+
+    /* =========================================
+       PART III: SHORT ANSWER
+       ========================================= */
+    .sa-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .sa-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 46px;
+      padding: 10px 12px;
+      font-size: 16px; /* Prevents iOS auto-zoom */
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      outline: none;
+    }
+
+    .sa-input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .sa-btn {
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sa-btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    /* =========================================
+       INLINE SVG VISUAL CONTAINERS
+       ========================================= */
+    .visual-box {
+      margin: 10px 0 14px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--svg-bg);
+      overflow: hidden;
+    }
+
+    .visual-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .visual-caption {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      font-style: italic;
+    }
+
+    /* =========================================
+       EMPTY STATE & TOAST
+       ========================================= */
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    [data-theme="dark"] .toast {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SMART STICKY TOP BAR -->
+    <header id="stickyHeader" class="sticky-header">
+      <div class="header-inner">
+        <div class="header-top-row">
+          <div class="brand">
+            <span class="brand-title">🧬 Sinh Học 11 – Bài 8, 9, 10</span>
+            <span class="brand-sub">Ôn kiểm tra 15 phút • Kết nối tri thức</span>
+          </div>
+          <button id="btnCollapse" class="collapse-btn" type="button" aria-label="Thu gọn thanh trên">
+            <span id="collapseIcon">▲</span>
+            <span id="collapseText">Thu gọn</span>
+          </button>
+        </div>
+
+        <div class="header-collapsible">
+          <div class="stats-row">
+            <div class="stat-pill">
+              <span class="stat-label">Tiến độ</span>
+              <span id="statProgress" class="stat-val">0 / 63</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Ý đúng</span>
+              <span id="statItems" class="stat-val good">0 / 90</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Điểm (hệ 10)</span>
+              <span id="statScore" class="stat-val accent">0.00</span>
+            </div>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+
+          <div class="action-row">
+            <button id="btnShuffle" class="action-btn primary" type="button">🔀 Trộn lại đề</button>
+            <button id="btnReset" class="action-btn" type="button">🔄 Làm lại</button>
+            <button id="btnTheme" class="action-btn" type="button">🌗 Sáng/Tối</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- FILTERS -->
+    <section class="filters-wrap" aria-label="Bộ lọc câu hỏi">
+      <div class="lesson-tabs" id="lessonTabs">
+        <button class="lesson-tab active" data-lesson="all" type="button">Tất cả (63)</button>
+        <button class="lesson-tab" data-lesson="8" type="button">Bài 8: Tiêu hoá (21)</button>
+        <button class="lesson-tab" data-lesson="9" type="button">Bài 9: Hô hấp (21)</button>
+        <button class="lesson-tab" data-lesson="10" type="button">Bài 10: Tuần hoàn (21)</button>
+      </div>
+
+      <div class="chip-scroll" id="filterChips">
+        <button class="filter-chip active" data-filter="all" type="button">Tất cả</button>
+        <button class="filter-chip" data-filter="mcq" type="button">Phần I (TN)</button>
+        <button class="filter-chip" data-filter="tf" type="button">Phần II (Đúng/Sai)</button>
+        <button class="filter-chip" data-filter="sa" type="button">Phần III (TLN)</button>
+        <button class="filter-chip" data-filter="unanswered" type="button">Chưa làm</button>
+        <button class="filter-chip" data-filter="wrong" type="button">Làm sai</button>
+        <button class="filter-chip" data-filter="visual" type="button">Có hình/Đồ thị</button>
+      </div>
+
+      <div class="filter-summary">
+        <span id="visibleCount">Đang hiển thị 63 câu hỏi</span>
+        <span>Chấm điểm tức thì</span>
+      </div>
+    </section>
+
+    <!-- QUIZ CONTENT -->
+    <main id="quizContainer" class="quiz-container"></main>
+  </div>
+
+  <!-- FLOATING BUTTON WHEN TOP BAR AUTO-HIDES -->
+  <button id="floatingShowBar" class="floating-bar-btn" type="button">▲ Hiện thanh điểm</button>
+
+  <!-- TOAST FEEDBACK -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         1. INLINE SVG GRAPHICS (ADAPTIVE TO LIGHT/DARK MODE)
+         ========================================================= */
+      function getHeartCycleSVG() {
+        return `
+          <div class="visual-box">
+            <svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ chu kì hoạt động của tim 0,8 giây">
+              <!-- Title -->
+              <text x="210" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Chu kì hoạt động của tim ở người trưởng thành (0,8 s)</text>
+
+              <!-- Time axis labels (0 to 0.8s, 8 cells of 38px starting at x=82) -->
+              <g font-size="10" fill="var(--svg-muted)" text-anchor="middle">
+                <text x="82" y="38">0</text>
+                <text x="120" y="38">0,1</text>
+                <text x="158" y="38">0,2</text>
+                <text x="196" y="38">0,3</text>
+                <text x="234" y="38">0,4</text>
+                <text x="272" y="38">0,5</text>
+                <text x="310" y="38">0,6</text>
+                <text x="348" y="38">0,7</text>
+                <text x="386" y="38">0,8 s</text>
+              </g>
+
+              <!-- Row labels -->
+              <text x="74" y="64" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--svg-text)">Tâm nhĩ</text>
+              <text x="74" y="102" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--svg-text)">Tâm thất</text>
+
+              <!-- Track 1: Tâm nhĩ (0-0.1 co, 0.1-0.8 dãn) -->
+              <rect x="82" y="46" width="38" height="28" fill="var(--svg-co)" stroke="var(--svg-grid)" stroke-width="1"/>
+              <rect x="120" y="46" width="266" height="28" fill="var(--svg-dan)" fill-opacity="0.65" stroke="var(--svg-grid)" stroke-width="1"/>
+
+              <!-- Track 2: Tâm thất (0-0.1 dãn, 0.1-0.4 co, 0.4-0.8 dãn) -->
+              <rect x="82" y="84" width="38" height="28" fill="var(--svg-dan)" fill-opacity="0.65" stroke="var(--svg-grid)" stroke-width="1"/>
+              <rect x="120" y="84" width="114" height="28" fill="var(--svg-co)" stroke="var(--svg-grid)" stroke-width="1"/>
+              <rect x="234" y="84" width="152" height="28" fill="var(--svg-dan)" fill-opacity="0.65" stroke="var(--svg-grid)" stroke-width="1"/>
+
+              <!-- Vertical 0.1s grid lines -->
+              <g stroke="var(--svg-grid)" stroke-width="1">
+                <line x1="120" y1="44" x2="120" y2="116"/>
+                <line x1="158" y1="46" x2="158" y2="112"/>
+                <line x1="196" y1="46" x2="196" y2="112"/>
+                <line x1="234" y1="44" x2="234" y2="116"/>
+                <line x1="272" y1="46" x2="272" y2="112"/>
+                <line x1="310" y1="46" x2="310" y2="112"/>
+                <line x1="348" y1="46" x2="348" y2="112"/>
+              </g>
+
+              <!-- Phase brackets below -->
+              <g stroke="var(--svg-text)" stroke-width="1.2">
+                <!-- 0.1s nhĩ co -->
+                <line x1="82" y1="126" x2="120" y2="126"/>
+                <line x1="82" y1="122" x2="82" y2="130"/>
+                <line x1="120" y1="122" x2="120" y2="130"/>
+                <!-- 0.3s thất co -->
+                <line x1="120" y1="126" x2="234" y2="126"/>
+                <line x1="234" y1="122" x2="234" y2="130"/>
+                <!-- 0.4s dãn chung -->
+                <line x1="234" y1="126" x2="386" y2="126"/>
+                <line x1="386" y1="122" x2="386" y2="130"/>
+              </g>
+
+              <g font-size="10.5" font-weight="700" fill="var(--svg-text)" text-anchor="middle">
+                <text x="101" y="142">0,1 s</text>
+                <text x="177" y="142">0,3 s</text>
+                <text x="310" y="142">0,4 s</text>
+              </g>
+              <g font-size="9.5" fill="var(--svg-muted)" text-anchor="middle">
+                <text x="101" y="155">Nhĩ co</text>
+                <text x="177" y="155">Thất co</text>
+                <text x="310" y="155">Dãn chung</text>
+              </g>
+
+              <!-- Legend -->
+              <rect x="105" y="168" width="14" height="12" rx="2" fill="var(--svg-co)"/>
+              <text x="124" y="178" font-size="10.5" fill="var(--svg-text)">Pha co (Tâm thu)</text>
+              <rect x="235" y="168" width="14" height="12" rx="2" fill="var(--svg-dan)" fill-opacity="0.7" stroke="var(--svg-dan-stroke)" stroke-width="0.8"/>
+              <text x="254" y="178" font-size="10.5" fill="var(--svg-text)">Pha dãn (Tâm trương)</text>
+            </svg>
+            <div class="visual-caption">Hình 10.5 (mô phỏng): Biểu đồ chu kì hoạt động của tim người (75 nhịp/phút).</div>
+          </div>
+        `;
+      }
+
+      function getVascularDualSVG() {
+        return `
+          <div class="visual-box">
+            <svg viewBox="0 0 420 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ biến động huyết áp, tổng tiết diện và vận tốc máu trong hệ mạch">
+              <!-- Shared background zones: Artery (55-195), Capillary (195-265), Vein (265-395) -->
+              <!-- TOP CHART: BLOOD PRESSURE -->
+              <text x="225" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">1. Biến động huyết áp trong hệ mạch (mmHg)</text>
+
+              <rect x="55" y="24" width="140" height="86" fill="var(--svg-zone-art)"/>
+              <rect x="195" y="24" width="70" height="86" fill="var(--svg-zone-cap)"/>
+              <rect x="265" y="24" width="130" height="86" fill="var(--svg-zone-vein)"/>
+
+              <!-- Axes Top -->
+              <line x1="55" y1="24" x2="55" y2="110" stroke="var(--svg-text)" stroke-width="1.2"/>
+              <line x1="55" y1="110" x2="395" y2="110" stroke="var(--svg-text)" stroke-width="1.2"/>
+
+              <!-- Y labels Top -->
+              <g font-size="9.5" fill="var(--svg-muted)" text-anchor="end">
+                <text x="50" y="34">120</text>
+                <text x="50" y="60">80</text>
+                <text x="50" y="86">40</text>
+                <text x="50" y="112">0</text>
+              </g>
+
+              <!-- BP Curve: oscillating ~120/80 in large arteries, damping down through capillaries to ~0 in vena cava -->
+              <path d="M 55 32 L 67 56 L 79 34 L 91 58 L 103 38 L 115 62 L 127 44 L 139 66 L 151 52 L 163 72 L 175 62 L 187 78 L 195 76 C 218 82, 240 93, 265 98 C 305 104, 350 107, 395 108"
+                    fill="none" stroke="var(--svg-bp)" stroke-width="2.2" stroke-linejoin="round"/>
+              <text x="72" y="29" font-size="9" font-weight="700" fill="var(--svg-bp)">Huyết áp tâm thu</text>
+              <text x="72" y="70" font-size="9" fill="var(--svg-bp)">Huyết áp tâm trương</text>
+
+              <!-- BOTTOM CHART: CROSS-SECTIONAL AREA & VELOCITY -->
+              <text x="225" y="135" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">2. Liên quan tổng tiết diện (cm²) và vận tốc máu (cm/s)</text>
+
+              <rect x="55" y="143" width="140" height="90" fill="var(--svg-zone-art)"/>
+              <rect x="195" y="143" width="70" height="90" fill="var(--svg-zone-cap)"/>
+              <rect x="265" y="143" width="130" height="90" fill="var(--svg-zone-vein)"/>
+
+              <!-- Axes Bottom -->
+              <line x1="55" y1="143" x2="55" y2="233" stroke="var(--svg-text)" stroke-width="1.2"/>
+              <line x1="55" y1="233" x2="395" y2="233" stroke="var(--svg-text)" stroke-width="1.2"/>
+
+              <!-- Total cross-sectional area curve (peaks sharply at capillaries) -->
+              <path d="M 55 229 L 155 228 C 182 225, 198 152, 230 150 C 262 152, 276 223, 305 227 L 395 228"
+                    fill="none" stroke="var(--svg-area)" stroke-width="2.4"/>
+
+              <!-- Blood velocity curve (high in aorta, drops to minimum in capillaries, rises in veins) -->
+              <path d="M 55 156 L 135 160 C 175 164, 195 224, 230 225 C 265 224, 285 192, 335 186 L 395 182"
+                    fill="none" stroke="var(--svg-vel)" stroke-width="2.4" stroke-dasharray="5,3"/>
+
+              <!-- Zone X labels -->
+              <g font-size="9.5" font-weight="700" fill="var(--svg-text)" text-anchor="middle">
+                <text x="125" y="248">Động mạch (lớn → nhỏ)</text>
+                <text x="230" y="248">Mao mạch</text>
+                <text x="330" y="248">Tĩnh mạch (nhỏ → lớn)</text>
+              </g>
+
+              <!-- Legend Bottom -->
+              <line x1="65" y1="264" x2="88" y2="264" stroke="var(--svg-area)" stroke-width="2.5"/>
+              <text x="94" y="268" font-size="10" fill="var(--svg-text)">Tổng tiết diện mạch</text>
+              <line x1="235" y1="264" x2="258" y2="264" stroke="var(--svg-vel)" stroke-width="2.5" stroke-dasharray="5,3"/>
+              <text x="264" y="268" font-size="10" fill="var(--svg-text)">Vận tốc máu (tỉ lệ nghịch)</text>
+            </svg>
+            <div class="visual-caption">Hình 10.7 & 10.8 (mô phỏng): Huyết áp, tổng tiết diện và vận tốc máu trong hệ mạch.</div>
+          </div>
+        `;
+      }
+
+      /* =========================================================
+         2. COMPLETE 63-QUESTION BANK (SGK SINH HỌC 11 KNTT)
+            Part I: 42 MCQ | Part II: 9 T/F (36 items) | Part III: 12 SA
+         ========================================================= */
+      const RAW_MCQ = [
+        // --- BÀI 8 (14 câu) ---
+        {
+          id: "mcq-1", lesson: 8, hasVisual: false,
+          stem: "Quá trình dinh dưỡng ở động vật gồm bốn giai đoạn theo trình tự nào?",
+          correct: "Lấy thức ăn → tiêu hoá thức ăn → hấp thụ chất dinh dưỡng → đồng hoá các chất.",
+          distractors: [
+            "Lấy thức ăn → hấp thụ chất dinh dưỡng → tiêu hoá thức ăn → đồng hoá các chất.",
+            "Tiêu hoá thức ăn → lấy thức ăn → đồng hoá các chất → hấp thụ chất dinh dưỡng.",
+            "Hấp thụ chất dinh dưỡng → lấy thức ăn → tiêu hoá thức ăn → đồng hoá các chất."
+          ],
+          explain: "Theo SGK Sinh học 11 KNTT (Bài 8), quá trình dinh dưỡng gồm 4 giai đoạn: lấy thức ăn, tiêu hoá thức ăn, hấp thụ chất dinh dưỡng và đồng hoá các chất."
+        },
+        {
+          id: "mcq-2", lesson: 8, hasVisual: false,
+          stem: "Động vật lấy thức ăn từ môi trường sống theo 3 kiểu chính nào sau đây?",
+          correct: "Ăn lọc, ăn hút và ăn thức ăn rắn kích cỡ khác nhau.",
+          distractors: [
+            "Ăn lọc, ăn tạp và ăn thịt.",
+            "Ăn hút, ăn thực vật và ăn động vật.",
+            "Ăn nội bào, ăn ngoại bào và ăn hỗn hợp."
+          ],
+          explain: "3 kiểu lấy thức ăn chính ở động vật là: ăn lọc (trai, hàu...), ăn hút (muỗi, rệp, nhện...) và ăn thức ăn rắn kích cỡ khác nhau (hổ, voi...)."
+        },
+        {
+          id: "mcq-3", lesson: 8, hasVisual: false,
+          stem: "Loài động vật nào sau đây lấy thức ăn theo kiểu ăn lọc?",
+          correct: "Trai sông.",
+          distractors: ["Muỗi cái.", "Hổ.", "Nhện."],
+          explain: "Trai có các tấm mang lọc những sinh vật rất nhỏ trong nước để làm thức ăn (kiểu ăn lọc). Muỗi cái và nhện ăn hút; hổ ăn thức ăn rắn."
+        },
+        {
+          id: "mcq-4", lesson: 8, hasVisual: false,
+          stem: "Động vật thuộc ngành Thân lỗ (như bọt biển) chưa có cơ quan tiêu hoá, thức ăn được tiêu hoá theo hình thức nào?",
+          correct: "Tiêu hoá nội bào.",
+          distractors: [
+            "Tiêu hoá ngoại bào.",
+            "Vừa tiêu hoá nội bào vừa tiêu hoá ngoại bào.",
+            "Tiêu hoá cơ học trong ống tiêu hoá."
+          ],
+          explain: "Ở động vật chưa có cơ quan tiêu hoá (Thân lỗ), thức ăn là vụn hữu cơ nhỏ được tế bào cổ áo có roi hoặc tế bào amip thực bào và tiêu hoá nội bào nhờ enzyme của lysosome."
+        },
+        {
+          id: "mcq-5", lesson: 8, hasVisual: false,
+          stem: "Ở thuỷ tức (ngành Ruột khoang), quá trình tiêu hoá thức ăn diễn ra như thế nào?",
+          correct: "Tiêu hoá ngoại bào trong túi tiêu hoá trước, sau đó tiêu hoá nội bào trong tế bào thành túi.",
+          distractors: [
+            "Chỉ diễn ra tiêu hoá nội bào trong tế bào thành túi.",
+            "Chỉ diễn ra tiêu hoá ngoại bào trong ống tiêu hoá.",
+            "Tiêu hoá nội bào trước rồi mới tiết enzyme tiêu hoá ngoại bào."
+          ],
+          explain: "Trong túi tiêu hoá ở thuỷ tức, tế bào trên thành túi tiết enzyme phân giải thức ăn thành mảnh nhỏ (ngoại bào), rồi mảnh nhỏ tiếp tục được tế bào thành túi thực bào và tiêu hoá nội bào."
+        },
+        {
+          id: "mcq-6", lesson: 8, hasVisual: false,
+          stem: "Trong tiêu hoá nội bào, bào quan nào chứa các enzyme phân giải mảnh thức ăn nhỏ thành chất dinh dưỡng đơn giản?",
+          correct: "Lysosome.",
+          distractors: ["Ribosome.", "Ti thể.", "Bộ máy Golgi."],
+          explain: "Các mảnh thức ăn nhỏ sau khi được tế bào thực bào sẽ được các enzyme của lysosome phân giải thành chất dinh dưỡng đơn giản."
+        },
+        {
+          id: "mcq-7", lesson: 8, hasVisual: false,
+          stem: "Ở ống tiêu hoá của người, thức ăn đi qua các bộ phận theo trình tự nào?",
+          correct: "Miệng → thực quản → dạ dày → ruột non → ruột già → hậu môn.",
+          distractors: [
+            "Miệng → dạ dày → thực quản → ruột non → ruột già → hậu môn.",
+            "Miệng → thực quản → ruột non → dạ dày → ruột già → hậu môn.",
+            "Miệng → thực quản → dạ dày → ruột già → ruột non → hậu môn."
+          ],
+          explain: "Trình tự chuẩn của ống tiêu hoá ở người: Miệng → thực quản → dạ dày → ruột non → ruột già → hậu môn."
+        },
+        {
+          id: "mcq-8", lesson: 8, hasVisual: false,
+          stem: "Tại khoang miệng của người, enzyme amylase trong nước bọt thuỷ phân tinh bột trong thức ăn thành chất nào?",
+          correct: "Đường maltose.",
+          distractors: ["Đường glucose.", "Amino acid.", "Acid béo và glycerol."],
+          explain: "Enzyme amylase trong nước bọt thuỷ phân tinh bột thành đường đôi maltose. (Đến ruột non mới thuỷ phân hoàn toàn thành đường đơn)."
+        },
+        {
+          id: "mcq-9", lesson: 8, hasVisual: false,
+          stem: "Trong dịch vị dạ dày người, sự kết hợp của enzyme pepsin và HCl có tác dụng phân giải chất nào?",
+          correct: "Phân giải protein thành các peptide.",
+          distractors: [
+            "Phân giải tinh bột thành đường đơn.",
+            "Phân giải lipid thành acid béo và glycerol.",
+            "Phân giải peptide thành amino acid tự do."
+          ],
+          explain: "Tại dạ dày, enzyme pepsin và HCl trong dịch vị phân giải protein trong thức ăn thành các chuỗi peptide ngắn hơn."
+        },
+        {
+          id: "mcq-10", lesson: 8, hasVisual: false,
+          stem: "Vai trò chính của dịch mật (do gan sản xuất) trong quá trình tiêu hoá ở ruột non là gì?",
+          correct: "Làm giảm sức căng bề mặt các giọt lipid lớn thành các giọt lipid nhỏ, tăng diện tích tác động của lipase.",
+          distractors: [
+            "Chứa enzyme lipase trực tiếp thuỷ phân lipid thành acid béo.",
+            "Chứa enzyme pepsin phân giải protein thành amino acid.",
+            "Thuỷ phân trực tiếp tinh bột thành đường đơn."
+          ],
+          explain: "Dịch mật không chứa enzyme tiêu hoá lipid mà có muối mật giúp nhũ tương hoá lipid (giảm sức căng bề mặt, tạo giọt lipid nhỏ) để lipase trong dịch tuỵ và dịch ruột tác động hiệu quả hơn."
+        },
+        {
+          id: "mcq-11", lesson: 8, hasVisual: false,
+          stem: "Nhóm enzyme nào sau đây ở ruột non tham gia thuỷ phân protein và peptide thành amino acid?",
+          correct: "Trypsin, chymotrypsin, peptidase, dipeptidase.",
+          distractors: [
+            "Amylase, maltase, lactase, sucrase.",
+            "Lipase và muối mật.",
+            "Chỉ có enzyme pepsin."
+          ],
+          explain: "Các enzyme protease ở ruột non (trypsin, chymotrypsin, peptidase, dipeptidase) thuỷ phân protein và peptide thành amino acid."
+        },
+        {
+          id: "mcq-12", lesson: 8, hasVisual: false,
+          stem: "Sự hấp thụ chất dinh dưỡng ở người diễn ra chủ yếu tại đâu và nhờ cấu trúc đặc trưng nào?",
+          correct: "Ở ruột non, nhờ có nhiều nếp gấp, lông ruột và vi nhung mao tạo diện tích 250 – 300 m².",
+          distractors: [
+            "Ở dạ dày, nhờ các nếp gấp niêm mạc dày và nhiều tuyến vị.",
+            "Ở ruột già, nhờ hệ vi sinh vật phát triển mạnh.",
+            "Ở khoang miệng và thực quản, nhờ lớp cơ trơn dày."
+          ],
+          explain: "Ruột non có nhiều nếp gấp, lông ruột và vi nhung mao làm tăng diện tích bề mặt hấp thụ lên 250 – 300 m²."
+        },
+        {
+          id: "mcq-13", lesson: 8, hasVisual: false,
+          stem: "Các chất dinh dưỡng đơn giản được hấp thụ qua thành ruột non vào máu và hệ bạch huyết theo những phương thức nào?",
+          correct: "Vận chuyển chủ động và vận chuyển thụ động.",
+          distractors: [
+            "Chỉ có vận chuyển thụ động qua khuếch tán.",
+            "Chỉ có vận chuyển chủ động tiêu tốn ATP.",
+            "Chỉ có hiện tượng thực bào."
+          ],
+          explain: "Ruột non hấp thụ chất dinh dưỡng đơn giản theo hai phương thức: vận chuyển chủ động và vận chuyển thụ động."
+        },
+        {
+          id: "mcq-14", lesson: 8, hasVisual: false,
+          stem: "Cơ vòng ngăn cách giữa dạ dày và tá tràng (phần đầu ruột non) được gọi là gì?",
+          correct: "Môn vị.",
+          distractors: ["Tâm vị.", "Manh tràng.", "Hầu."],
+          explain: "Dạ dày co bóp theo kiểu sóng nhu động đẩy thức ăn từ dạ dày qua môn vị (cơ vòng ngăn cách dạ dày với tá tràng) vào ruột non."
+        },
+
+        // --- BÀI 9 (14 câu) ---
+        {
+          id: "mcq-15", lesson: 9, hasVisual: false,
+          stem: "Quá trình hô hấp ở người và Thú gồm mấy giai đoạn liên quan mật thiết với nhau?",
+          correct: "5 giai đoạn: thông khí, trao đổi khí ở phổi, vận chuyển khí, trao đổi khí ở mô, hô hấp tế bào.",
+          distractors: [
+            "4 giai đoạn: thông khí, vận chuyển khí, trao đổi khí ở mô, bài tiết khí.",
+            "3 giai đoạn: hít vào, trao đổi khí ở phổi, thở ra.",
+            "2 giai đoạn: hô hấp ngoài và hô hấp trong."
+          ],
+          explain: "Theo Hình 9.1 SGK Sinh 11 KNTT, hô hấp ở người và Thú gồm 5 giai đoạn: thông khí → trao đổi khí ở phổi → vận chuyển O₂ và CO₂ → trao đổi khí ở mô → hô hấp tế bào."
+        },
+        {
+          id: "mcq-16", lesson: 9, hasVisual: false,
+          stem: "Sự trao đổi khí O₂ và CO₂ qua bề mặt trao đổi khí ở động vật dựa trên hai nguyên lí nào?",
+          correct: "Khuếch tán từ nơi có phân áp cao sang nơi có phân áp thấp và khuếch tán qua bề mặt mỏng, ẩm ướt.",
+          distractors: [
+            "Vận chuyển chủ động ngược chiều phân áp và cần bề mặt dày, khô.",
+            "Khuếch tán từ nơi phân áp thấp sang nơi phân áp cao qua bề mặt có lớp sừng.",
+            "Thẩm thấu nhờ chênh lệch áp suất thẩm thấu của nước."
+          ],
+          explain: "Khí O₂ và CO₂ trao đổi qua bề mặt trao đổi khí nhờ khuếch tán từ nơi phân áp cao sang nơi phân áp thấp qua bề mặt mỏng, ẩm ướt."
+        },
+        {
+          id: "mcq-17", lesson: 9, hasVisual: false,
+          stem: "Nhóm động vật nào sau đây trao đổi khí chủ yếu qua bề mặt cơ thể?",
+          correct: "Thuỷ tức, giun dẹp, giun đất.",
+          distractors: [
+            "Châu chấu, bọ ngựa, ong.",
+            "Cá xương, cá sụn, tôm.",
+            "Bò sát, chim, thú."
+          ],
+          explain: "Ruột khoang (thuỷ tức), giun dẹp, giun đất trao đổi khí qua bề mặt cơ thể. (Ếch cũng trao đổi khí chủ yếu qua da)."
+        },
+        {
+          id: "mcq-18", lesson: 9, hasVisual: false,
+          stem: "Ở côn trùng, bộ phận nào trực tiếp thực hiện trao đổi khí O₂ và CO₂ với tế bào cơ thể?",
+          correct: "Ống khí tận.",
+          distractors: ["Lỗ thở.", "Hệ tuần hoàn máu.", "Phế nang."],
+          explain: "Hệ thống ống khí phân nhánh nhỏ dần thành ống khí tận. Ống khí tận tiếp xúc và trao đổi khí O₂, CO₂ trực tiếp với từng tế bào (không qua máu)."
+        },
+        {
+          id: "mcq-19", lesson: 9, hasVisual: false,
+          stem: "Thông khí ở côn trùng được thực hiện nhờ cơ chế nào?",
+          correct: "Hoạt động của các cơ hô hấp làm thay đổi thể tích khoang thân, phối hợp với đóng, mở các van lỗ thở.",
+          distractors: [
+            "Sự co dãn của cơ hoành và cơ liên sườn.",
+            "Sự nâng hạ của nền khoang miệng và đóng mở nắp mang.",
+            "Hoạt động co bóp của hệ thống túi khí trước và sau."
+          ],
+          explain: "Ở côn trùng, cơ hô hấp làm thay đổi thể tích khoang thân phối hợp đóng mở van lỗ thở giúp thông khí."
+        },
+        {
+          id: "mcq-20", lesson: 9, hasVisual: false,
+          stem: "Ở cá xương, đặc điểm cấu tạo mang nào giúp tối ưu hoá sự trao đổi khí giữa máu mao mạch với nước?",
+          correct: "Dòng máu trong mao mạch chảy song song và ngược chiều với dòng nước đi qua phiến mang.",
+          distractors: [
+            "Dòng máu chảy cùng chiều với dòng nước qua phiến mang.",
+            "Mang có hệ thống túi khí giúp dự trữ không khí.",
+            "Mỗi mang chỉ có 1 cung mang rất dày để tránh mất nhiệt."
+          ],
+          explain: "Hiện tượng dòng chảy song song và ngược chiều giữa máu mao mạch và dòng nước qua phiến mang duy trì chênh lệch phân áp O₂ suốt chiều dài mao mạch, tối ưu hoá trao đổi khí."
+        },
+        {
+          id: "mcq-21", lesson: 9, hasVisual: false,
+          stem: "Khi cá xương thực hiện động tác hít vào, trạng thái của miệng, nắp mang và nền khoang miệng là gì?",
+          correct: "Miệng mở ra, nắp mang đóng, nền khoang miệng hạ xuống làm khoang miệng và khoang mang rộng ra.",
+          distractors: [
+            "Miệng ngậm lại, nắp mang mở ra, nền khoang miệng nâng lên.",
+            "Miệng mở ra, nắp mang mở ra, nền khoang miệng nâng lên.",
+            "Miệng ngậm lại, nắp mang đóng, nền khoang miệng hạ xuống."
+          ],
+          explain: "Khi cá hít vào: miệng mở → nắp mang đóng → nền khoang miệng hạ xuống → thể tích tăng, áp suất giảm → nước giàu O₂ tràn vào khoang miệng."
+        },
+        {
+          id: "mcq-22", lesson: 9, hasVisual: false,
+          stem: "Phổi người có diện tích bề mặt trao đổi khí rất lớn (100 – 120 m², gấp hơn 50 lần diện tích da) là nhờ đâu?",
+          correct: "Phổi được tạo thành từ hàng triệu phế nang có hệ thống mao mạch bao quanh dày đặc.",
+          distractors: [
+            "Phổi thông với hệ thống 9 túi khí lớn.",
+            "Phổi có nhiều ống khí tận phân nhánh tới từng tế bào.",
+            "Đường dẫn khí ở người rất dài và có nhiều lông rung."
+          ],
+          explain: "Phổi người có hàng triệu phế nang giúp tăng diện tích bề mặt trao đổi khí lên 100 – 120 m²."
+        },
+        {
+          id: "mcq-23", lesson: 9, hasVisual: false,
+          stem: "Kiểu thông khí nhờ áp suất âm (khi hít vào, lồng ngực và phổi dãn rộng kéo không khí từ ngoài vào) có ở những lớp động vật nào?",
+          correct: "Bò sát, Chim và Thú.",
+          distractors: [
+            "Chỉ có ở Thú và người.",
+            "Cá xương, Lưỡng cư và Bò sát.",
+            "Lưỡng cư, Chim và Côn trùng."
+          ],
+          explain: "Theo SGK Sinh 11 KNTT trang 58, Bò sát, Chim và Thú đều thông khí nhờ áp suất âm. (Lưỡng cư như ếch thông khí bằng áp suất dương/nuốt khí)."
+        },
+        {
+          id: "mcq-24", lesson: 9, hasVisual: false,
+          stem: "Điểm đặc biệt trong cấu tạo phổi chim so với phổi người và Thú là gì?",
+          correct: "Phổi chim thông với hệ thống túi khí, không có phế nang mà có các mao mạch khí.",
+          distractors: [
+            "Phổi chim có số lượng phế nang gấp 10 lần phổi thú.",
+            "Phổi chim có cơ hoành rất dày giúp thông khí mạnh.",
+            "Phổi chim luôn có lượng khí cặn lớn để giúp chim nhẹ khi bay."
+          ],
+          explain: "Phổi chim không có phế nang, phế quản phân nhánh thành mao mạch khí và thông với hệ thống túi khí trước và sau."
+        },
+        {
+          id: "mcq-25", lesson: 9, hasVisual: false,
+          stem: "Tại sao phổi chim là cơ quan trao đổi khí hiệu quả nhất trong các loài động vật sống trên cạn?",
+          correct: "Cả khi hít vào và khi thở ra đều có không khí giàu O₂ đi qua phổi theo một chiều liên tục, không có khí cặn và có dòng chảy song song ngược chiều.",
+          distractors: [
+            "Chim chỉ trao đổi khí khi hít vào nhưng hít rất sâu.",
+            "Máu chim có kích thước hồng cầu lớn nhất giới động vật.",
+            "Chim vừa hô hấp qua phổi vừa hô hấp qua da."
+          ],
+          explain: "Nhờ hệ thống túi khí, cả hai pha hít vào và thở ra đều đưa dòng khí giàu O₂ đi 1 chiều liên tục qua mao mạch khí (không có khí cặn), kết hợp dòng chảy song song ngược chiều với mao mạch máu."
+        },
+        {
+          id: "mcq-26", lesson: 9, hasVisual: false,
+          stem: "Trong khói thuốc lá, chất hoá học nào kết hợp với hemoglobin làm giảm khả năng vận chuyển O₂ của máu?",
+          correct: "Carbon monoxide (CO).",
+          distractors: ["Nicotin.", "Tar (nhựa thuốc lá).", "Acrolein."],
+          explain: "Theo Bảng 9.1 SGK trang 59, Carbon monoxide (CO) kết hợp với hemoglobin, làm giảm khả năng vận chuyển O₂ của máu."
+        },
+        {
+          id: "mcq-27", lesson: 9, hasVisual: false,
+          stem: "Theo Bảng 9.1 SGK, chất Tar trong khói thuốc lá gây tác động nào lên cơ thể?",
+          correct: "Gây nguy cơ ung thư phổi, họng, miệng; làm tê liệt lông rung trong đường dẫn khí.",
+          distractors: [
+            "Gây nghiện, tăng nhịp tim, tăng huyết áp, tăng nguy cơ cục máu đông.",
+            "Kết hợp với hemoglobin làm giảm vận chuyển O₂.",
+            "Chỉ gây tăng huyết áp tạm thời."
+          ],
+          explain: "Tar gây nguy cơ ung thư phổi, họng, miệng và làm tê liệt lông rung trong đường dẫn khí. (Nicotin gây nghiện, tăng nhịp tim, huyết áp, cục máu đông)."
+        },
+        {
+          id: "mcq-28", lesson: 9, hasVisual: false,
+          stem: "Luyện tập thể dục, thể thao thường xuyên tác động như thế nào đến hệ hô hấp?",
+          correct: "Cơ hô hấp phát triển hơn, tăng thể tích khí lưu thông, tăng thông khí phổi/phút và giảm nhịp thở.",
+          distractors: [
+            "Tăng nhịp thở lúc nghỉ ngơi và giảm thể tích khí lưu thông.",
+            "Làm phổi nhỏ lại để tiết kiệm năng lượng.",
+            "Giảm thông khí phổi/phút để giữ lại nhiều CO₂."
+          ],
+          explain: "Rèn luyện thể thao giúp cơ hô hấp khoẻ hơn → tăng thể tích khí lưu thông, tăng thông khí phổi/phút và giảm nhịp thở."
+        },
+
+        // --- BÀI 10 (14 câu) ---
+        {
+          id: "mcq-29", lesson: 10, hasVisual: false,
+          stem: "Hệ tuần hoàn của động vật được cấu tạo từ những bộ phận chủ yếu nào?",
+          correct: "Dịch tuần hoàn, tim và hệ thống mạch máu.",
+          distractors: [
+            "Tim, phổi và hệ thống mạch máu.",
+            "Dịch tuần hoàn, mang và mao mạch.",
+            "Hồng cầu, bạch cầu và tiểu cầu."
+          ],
+          explain: "Hệ tuần hoàn gồm 3 bộ phận: dịch tuần hoàn (máu hoặc hỗn hợp máu – dịch mô), tim và hệ thống mạch máu (động mạch, mao mạch, tĩnh mạch)."
+        },
+        {
+          id: "mcq-30", lesson: 10, hasVisual: false,
+          stem: "Hệ tuần hoàn hở có ở nhóm động vật nào sau đây?",
+          correct: "Đa số động vật thuộc ngành Chân khớp và một số loài Thân mềm.",
+          distractors: [
+            "Giun đốt và động vật có xương sống.",
+            "Cá xương, Lưỡng cư và Bò sát.",
+            "Chim, Thú và Giun đốt."
+          ],
+          explain: "Hệ tuần hoàn hở có ở đa số Chân khớp (côn trùng, tôm...) và một số Thân mềm (ốc, trai...). Giun đốt và ĐVCXS có hệ tuần hoàn kín."
+        },
+        {
+          id: "mcq-31", lesson: 10, hasVisual: false,
+          stem: "Đặc điểm nào sau đây KHÔNG phải của hệ tuần hoàn hở?",
+          correct: "Máu chảy liên tục trong mạch kín từ động mạch qua mao mạch, tĩnh mạch về tim.",
+          distractors: [
+            "Máu chảy vào xoang cơ thể trộn lẫn với dịch mô.",
+            "Máu trao đổi chất trực tiếp với tế bào cơ thể.",
+            "Máu chảy trong động mạch dưới áp lực thấp, tốc độ chậm."
+          ],
+          explain: "Hệ tuần hoàn hở không có mao mạch; máu chảy vào xoang cơ thể trộn lẫn dịch mô. Chảy liên tục trong mạch kín qua mao mạch là đặc điểm của hệ tuần hoàn kín."
+        },
+        {
+          id: "mcq-32", lesson: 10, hasVisual: false,
+          stem: "Nhóm động vật nào sau đây có hệ tuần hoàn đơn?",
+          correct: "Cá xương và Cá sụn.",
+          distractors: [
+            "Lưỡng cư và Bò sát.",
+            "Chim và Thú.",
+            "Giun đốt và Chân khớp."
+          ],
+          explain: "Cá xương và cá sụn có hệ tuần hoàn kín dạng đơn (1 vòng tuần hoàn). Động vật có phổi (Lưỡng cư, Bò sát, Chim, Thú) có hệ tuần hoàn kép."
+        },
+        {
+          id: "mcq-33", lesson: 10, hasVisual: false,
+          stem: "Trong cấu tạo tim người, van nằm giữa tâm nhĩ trái và tâm thất trái là van gì?",
+          correct: "Van hai lá.",
+          distractors: ["Van ba lá.", "Van động mạch phổi.", "Van động mạch chủ."],
+          explain: "Van 2 lá nằm giữa tâm nhĩ trái và tâm thất trái; van 3 lá nằm giữa tâm nhĩ phải và tâm thất phải."
+        },
+        {
+          id: "mcq-34", lesson: 10, hasVisual: false,
+          stem: "Tính tự động của tim là do hoạt động của hệ dẫn truyền tim. Xung điện lan truyền theo trật tự đúng nào?",
+          correct: "Nút xoang nhĩ → cơ tâm nhĩ và nút nhĩ thất → bó His → mạng lưới Purkinje → cơ tâm thất.",
+          distractors: [
+            "Nút nhĩ thất → nút xoang nhĩ → bó His → mạng lưới Purkinje.",
+            "Nút xoang nhĩ → bó His → nút nhĩ thất → mạng lưới Purkinje.",
+            "Mạng lưới Purkinje → bó His → nút nhĩ thất → nút xoang nhĩ."
+          ],
+          explain: "Nút xoang nhĩ tự động phát xung điện → lan khắp cơ tâm nhĩ (2 tâm nhĩ co) → nút nhĩ thất → bó His → mạng lưới Purkinje → lan khắp cơ tâm thất (2 tâm thất co)."
+        },
+        {
+          id: "mcq-35", lesson: 10, hasVisual: false,
+          stem: "Ở người trưởng thành khoẻ mạnh, mỗi chu kì tim kéo dài khoảng 0,8 s gồm những pha nào?",
+          correct: "Tâm nhĩ co 0,1 s; tâm thất co 0,3 s; dãn chung 0,4 s.",
+          distractors: [
+            "Tâm nhĩ co 0,3 s; tâm thất co 0,1 s; dãn chung 0,4 s.",
+            "Tâm nhĩ co 0,2 s; tâm thất co 0,4 s; dãn chung 0,2 s.",
+            "Tâm nhĩ co 0,1 s; tâm thất co 0,4 s; dãn chung 0,3 s."
+          ],
+          explain: "Chu kì tim 0,8 s gồm: tâm nhĩ co 0,1 s → tâm thất co 0,3 s → dãn chung 0,4 s (tương ứng 75 chu kì/phút)."
+        },
+        {
+          id: "mcq-36", lesson: 10, hasVisual: false,
+          stem: "Tại sao sự trao đổi chất giữa máu và tế bào cơ thể chỉ diễn ra ở mao mạch?",
+          correct: "Thành mao mạch chỉ cấu tạo từ một lớp tế bào biểu mô dẹt có các lỗ nhỏ, số lượng mao mạch lớn (diện tích 500–700 m²) và máu chảy rất chậm.",
+          distractors: [
+            "Mao mạch có 3 lớp dày và huyết áp cao nhất hệ mạch.",
+            "Mao mạch có van một chiều giúp đẩy chất dinh dưỡng ra ngoài.",
+            "Vận tốc máu ở mao mạch là lớn nhất giúp khuếch tán nhanh."
+          ],
+          explain: "Mao mạch có thành mỏng nhất (1 lớp tế bào biểu mô dẹt có lỗ nhỏ), diện tích trao đổi chất rất lớn (500–700 m²) và vận tốc máu nhỏ nhất nên có đủ thời gian trao đổi chất qua dịch mô."
+        },
+        {
+          id: "mcq-37", lesson: 10, hasVisual: false,
+          stem: "Ở người trưởng thành bình thường, trị số huyết áp tâm thu và huyết áp tâm trương lần lượt là bao nhiêu?",
+          correct: "110 – 120 mmHg và 70 – 80 mmHg.",
+          distractors: [
+            "70 – 80 mmHg và 110 – 120 mmHg.",
+            "140 – 160 mmHg và 90 – 100 mmHg.",
+            "90 – 100 mmHg và 50 – 60 mmHg."
+          ],
+          explain: "Theo SGK trang 65, huyết áp tâm thu bình thường là 110 – 120 mmHg (ứng với tâm thất co), huyết áp tâm trương là 70 – 80 mmHg (ứng với tâm thất dãn)."
+        },
+        {
+          id: "mcq-38", lesson: 10, hasVisual: false,
+          stem: "Trong suốt chiều dài hệ mạch từ động mạch chủ → mao mạch → tĩnh mạch chủ, huyết áp biến động như thế nào?",
+          correct: "Giảm dần từ động mạch đến mao mạch và thấp nhất ở tĩnh mạch chủ.",
+          distractors: [
+            "Tăng dần từ động mạch đến tĩnh mạch.",
+            "Cao nhất ở động mạch, thấp nhất ở mao mạch rồi tăng cao lại ở tĩnh mạch.",
+            "Không đổi trong toàn bộ hệ mạch."
+          ],
+          explain: "Do ma sát của máu với thành mạch và giữa các phần tử máu với nhau, huyết áp giảm dần liên tục từ động mạch → mao mạch → tĩnh mạch."
+        },
+        {
+          id: "mcq-39", lesson: 10, hasVisual: false,
+          stem: "Trong hệ mạch máu, vận tốc máu liên quan như thế nào đến tổng tiết diện mạch máu?",
+          correct: "Vận tốc máu tỉ lệ nghịch với tổng tiết diện mạch máu.",
+          distractors: [
+            "Vận tốc máu tỉ lệ thuận với tổng tiết diện mạch máu.",
+            "Vận tốc máu không phụ thuộc vào tổng tiết diện mạch máu.",
+            "Vận tốc máu tỉ lệ thuận với bình phương tổng tiết diện."
+          ],
+          explain: "Vận tốc máu tỉ lệ nghịch với tổng tiết diện: ở mao mạch tổng tiết diện lớn nhất nên vận tốc máu nhỏ nhất; ở động mạch chủ tổng tiết diện nhỏ nhất nên vận tốc máu lớn nhất."
+        },
+        {
+          id: "mcq-40", lesson: 10, hasVisual: false,
+          stem: "Khi huyết áp của cơ thể bị giảm, trung khu điều hoà tim mạch ở hành não sẽ phản ứng như thế nào?",
+          correct: "Tăng xung thần kinh trên dây giao cảm làm tim đập nhanh, mạnh, co mạch máu nhỏ và kích thích tuỷ tuyến trên thận tiết adrenalin, noradrenalin.",
+          distractors: [
+            "Tăng xung thần kinh trên dây đối giao cảm làm tim đập chậm và dãn mạch ngoại vi.",
+            "Giảm tiết adrenalin để giữ máu ở tĩnh mạch.",
+            "Ngừng phát xung ở nút xoang nhĩ để tim nghỉ ngơi."
+          ],
+          explain: "Huyết áp giảm → thụ thể áp lực báo về hành não → tăng xung dây giao cảm (tim đập nhanh, mạnh, co mạch nhỏ) + kích thích phần tuỷ tuyến trên thận tiết adrenalin & noradrenalin → huyết áp tăng trở lại."
+        },
+        {
+          id: "mcq-41", lesson: 10, hasVisual: false,
+          stem: "So với máu ở tĩnh mạch chủ, máu ở tĩnh mạch phổi ở người có đặc điểm gì?",
+          correct: "Có nồng độ O₂ cao hơn (máu giàu O₂ từ phổi về tim).",
+          distractors: [
+            "Có nồng độ CO₂ cao hơn và ít O₂ hơn.",
+            "Chảy từ tâm thất phải lên phổi.",
+            "Có nồng độ O₂ hoàn toàn bằng nhau."
+          ],
+          explain: "Tĩnh mạch phổi dẫn máu vừa mới trao đổi khí ở phổi (giàu O₂) đổ về tâm nhĩ trái; còn tĩnh mạch chủ dẫn máu từ các cơ quan (nghèo O₂, giàu CO₂) về tâm nhĩ phải."
+        },
+        {
+          id: "mcq-42", lesson: 10, hasVisual: false,
+          stem: "Người luyện tập thể dục, thể thao đều đặn lâu dài có nhịp tim lúc nghỉ ngơi giảm (ví dụ từ 75 xuống 50 nhịp/phút) nhưng lưu lượng tim vẫn giữ nguyên là vì sao?",
+          correct: "Cơ tim phát triển dày, buồng tim dãn rộng và co mạnh hơn làm tăng thể tích tâm thu.",
+          distractors: [
+            "Do mạch máu bị thu hẹp nên máu chảy nhanh hơn.",
+            "Do nhu cầu O₂ của cơ thể người tập thể thao giảm đi một nửa.",
+            "Do hệ dẫn truyền tim bị suy yếu dần."
+          ],
+          explain: "Lưu lượng tim = Thể tích tâm thu × Nhịp tim. Nhờ cơ tim khoẻ, thể tích tâm thu tăng nên tim chỉ cần đập ít nhịp hơn lúc nghỉ vẫn đảm bảo đủ lưu lượng máu."
+        }
+      ];
+
+      const RAW_TF = [
+        {
+          id: "tf-1", lesson: 8, hasVisual: false,
+          stem: "Khi nói về các hình thức tiêu hoá ở động vật, mỗi nhận định sau đây là Đúng hay Sai?",
+          items: [
+            { key: "a", text: "Ở động vật chưa có cơ quan tiêu hoá như bọt biển (Thân lỗ), thức ăn chỉ được tiêu hoá nội bào.", answer: true, explain: "Chưa có cơ quan tiêu hoá nên tế bào thực bào và tiêu hoá nội bào nhờ lysosome." },
+            { key: "b", text: "Ở động vật có túi tiêu hoá như thuỷ tức, thức ăn đi vào qua miệng và chất thải đi ra qua hậu môn.", answer: false, explain: "Túi tiêu hoá chỉ có 1 lỗ thông duy nhất là miệng, nên cả thức ăn vào và chất thải ra đều qua miệng." },
+            { key: "c", text: "Trong ống tiêu hoá ở động vật có xương sống, thức ăn được tiêu hoá ngoại bào nhờ hoạt động cơ học và hoá học.", answer: true, explain: "Ống tiêu hoá thực hiện tiêu hoá ngoại bào hoàn toàn." },
+            { key: "d", text: "Tiêu hoá ngoại bào chỉ có thể tiêu hoá được các mảnh thức ăn có kích thước rất nhỏ hơn kích thước tế bào.", answer: false, explain: "Tiêu hoá nội bào mới chỉ tiêu hoá được thức ăn nhỏ; tiêu hoá ngoại bào tiêu hoá được thức ăn có kích thước lớn, đa dạng." }
+          ]
+        },
+        {
+          id: "tf-2", lesson: 8, hasVisual: false,
+          stem: "Khi nói về quá trình tiêu hoá và hấp thụ thức ăn ở người, mỗi nhận định sau đây là Đúng hay Sai?",
+          items: [
+            { key: "a", text: "Tại khoang miệng, tinh bột được enzyme amylase thuỷ phân hoàn toàn thành glucose.", answer: false, explain: "Amylase trong nước bọt chỉ thuỷ phân tinh bột thành đường đôi maltose, chưa thành glucose." },
+            { key: "b", text: "Ở dạ dày, enzyme pepsin kết hợp với HCl phân giải protein thành các peptide.", answer: true, explain: "Đúng với cơ chế tiêu hoá hoá học ở dạ dày trong SGK trang 48." },
+            { key: "c", text: "Dịch mật do gan tiết ra chứa enzyme lipase giúp thuỷ phân trực tiếp lipid thành acid béo và glycerol.", answer: false, explain: "Dịch mật không chứa lipase; dịch mật giúp giảm sức căng bề mặt tạo giọt lipid nhỏ để lipase của dịch tuỵ và dịch ruột thuỷ phân." },
+            { key: "d", text: "Ruột non có diện tích hấp thụ rất lớn (250 – 300 m²) nhờ cấu trúc nhiều nếp gấp, lông ruột và vi nhung mao.", answer: true, explain: "Cấu tạo thích nghi tối ưu cho hấp thụ chất dinh dưỡng ở ruột non." }
+          ]
+        },
+        {
+          id: "tf-3", lesson: 8, hasVisual: false,
+          stem: "Dựa vào kiến thức về dinh dưỡng, thực phẩm sạch và Bảng 8.1 (SGK trang 51), mỗi nhận định sau đây là Đúng hay Sai?",
+          items: [
+            { key: "a", text: "Ở độ tuổi 15 – 19, nhu cầu năng lượng và nhu cầu protein mỗi ngày của nam đều cao hơn của nữ.", answer: true, explain: "Theo Bảng 8.1, tuổi 15–19: Nam 2820 Kcal & 74 g protein; Nữ 2110 Kcal & 63 g protein." },
+            { key: "b", text: "Phụ nữ mang thai (3 tháng giữa, 3 tháng cuối) và phụ nữ cho con bú cần tăng thêm cả năng lượng lẫn protein so với bình thường.", answer: true, explain: "3 tháng giữa +250 Kcal, +10 g protein; 3 tháng cuối +450 Kcal, +31 g protein; cho con bú +500 Kcal, +13–19 g protein." },
+            { key: "c", text: "Mỗi ngày cơ thể người trưởng thành chỉ mất khoảng 0,5 L nước nên chỉ cần uống bù một lượng nhỏ.", answer: false, explain: "Mỗi ngày người trưởng thành mất khoảng 1,5 – 2 L nước qua nước tiểu, phân, mồ hôi và hơi thở." },
+            { key: "d", text: "Để phòng tránh bệnh về tiêu hoá, nên ăn uống điều độ, hạn chế đồ mặn, đồ chiên xào và tránh vận động mạnh ngay sau khi ăn.", answer: true, explain: "Đúng theo mục 3 trang 52 SGK." }
+          ]
+        },
+        {
+          id: "tf-4", lesson: 9, hasVisual: false,
+          stem: "Khi nói về trao đổi khí qua bề mặt cơ thể và qua hệ thống ống khí, mỗi nhận định sau đây là Đúng hay Sai?",
+          items: [
+            { key: "a", text: "Khi nuôi ếch và giun đất, cần giữ môi trường luôn ẩm ướt vì chúng trao đổi khí qua da ẩm; nếu da khô khí không khuếch tán được sẽ gây chết.", answer: true, explain: "Khí O₂ và CO₂ chỉ khuếch tán qua bề mặt mỏng, ẩm ướt." },
+            { key: "b", text: "Ở côn trùng, khí O₂ từ ống khí tận khuếch tán vào máu rồi máu mới vận chuyển đến các tế bào cơ thể.", answer: false, explain: "Ống khí tận trực tiếp trao đổi khí O₂ và CO₂ với tế bào, không qua máu." },
+            { key: "c", text: "Hệ thống ống khí phân nhánh rất nhiều thành các ống khí nhỏ dần giúp tạo ra bề mặt trao đổi khí rất lớn với tế bào.", answer: true, explain: "Giúp đảm bảo đủ O₂ cho các hoạt động tích cực, tốn nhiều năng lượng như bay." },
+            { key: "d", text: "Lỗ thở ở côn trùng luôn mở cố định, không có van điều tiết.", answer: false, explain: "Lỗ thở có van đóng, mở điều tiết không khí ra, vào ống khí." }
+          ]
+        },
+        {
+          id: "tf-5", lesson: 9, hasVisual: false,
+          stem: "Khi nói về trao đổi khí ở Cá xương và Chim, mỗi nhận định sau đây là Đúng hay Sai?",
+          items: [
+            { key: "a", text: "Cá xương có một đôi mang, mỗi mang có 4 cung mang, mỗi cung mang có hàng trăm sợi mang và nhiều phiến mang.", answer: true, explain: "Đúng theo Hình 9.4 và nội dung SGK trang 56." },
+            { key: "b", text: "Khi cá xương thở ra, miệng mở ra, nắp mang đóng lại và nền khoang miệng hạ xuống.", answer: false, explain: "Đó là động tác hít vào; khi thở ra, miệng ngậm lại, nắp mang mở ra, nền khoang miệng nâng lên." },
+            { key: "c", text: "Cả Cá xương và Chim đều có hiện tượng dòng chảy song song và ngược chiều giúp tối ưu hoá sự trao đổi khí.", answer: true, explain: "Ở cá xương là máu mao mạch ngược chiều nước qua phiến mang; ở chim là máu mao mạch ngược chiều dòng khí trong mao mạch khí." },
+            { key: "d", text: "Ở chim, khi thở ra không khí giàu O₂ từ nhóm túi khí sau tiếp tục đi qua phổi nên phổi chim không có khí cặn.", answer: true, explain: "Đúng theo Hình 9.9 SGK trang 58." }
+          ]
+        },
+        {
+          id: "tf-6", lesson: 9, hasVisual: false,
+          stem: "Khi nói về hô hấp ở người và tác hại của khói thuốc lá, mỗi nhận định sau đây là Đúng hay Sai?",
+          items: [
+            { key: "a", text: "Khi người hít vào, cơ liên sườn co và cơ hoành co làm lồng ngực và phổi dãn rộng kéo không khí vào phổi.", answer: true, explain: "Thông khí nhờ áp suất âm theo Hình 9.7 SGK trang 57." },
+            { key: "b", text: "Người không hút thuốc nhưng thường xuyên hít phải khói thuốc lá thụ động không chịu ảnh hưởng gì đến sức khoẻ.", answer: false, explain: "Khói thuốc lá gây hậu quả tương tự đối với người hít phải khói thuốc thụ động." },
+            { key: "c", text: "Nicotin trong khói thuốc lá gây nghiện, tăng nhịp tim, tăng huyết áp và tăng nguy cơ hình thành cục máu đông.", answer: true, explain: "Đúng theo Bảng 9.1 SGK trang 59." },
+            { key: "d", text: "Các chất kích thích (hydrogen cyanide, acrolein...) gây tiết nhiều dịch nhày, tê liệt lông rung dẫn đến viêm, hẹp đường dẫn khí, khó thở và ho.", answer: true, explain: "Đúng theo Bảng 9.1 SGK trang 59." }
+          ]
+        },
+        {
+          id: "tf-7", lesson: 10, hasVisual: false,
+          stem: "Khi nói về các dạng hệ tuần hoàn ở động vật, mỗi nhận định sau đây là Đúng hay Sai?",
+          items: [
+            { key: "a", text: "Trong hệ tuần hoàn hở, máu chảy dưới áp lực thấp nên tốc độ chảy chậm và tim thu hồi máu chậm.", answer: true, explain: "Đúng theo mục II.1 SGK trang 62." },
+            { key: "b", text: "Ở hệ tuần hoàn kín, máu trao đổi chất trực tiếp với tế bào cơ thể mà không qua dịch mô.", answer: false, explain: "Ở hệ tuần hoàn kín, máu chảy trong mạch kín và trao đổi chất với tế bào THÔNG QUA DỊCH MÔ." },
+            { key: "c", text: "Cá xương có hệ tuần hoàn kín, tuần hoàn đơn; còn Lưỡng cư, Bò sát, Chim và Thú có hệ tuần hoàn kín, tuần hoàn kép.", answer: true, explain: "Đúng theo Hình 10.2 và SGK trang 62." },
+            { key: "d", text: "Dựa vào bảng nhịp tim (Voi 25–40; Mèo 110–130; Chuột 720–780 nhịp/phút), động vật có kích thước cơ thể càng nhỏ thì nhịp tim càng nhanh.", answer: true, explain: "Động vật càng nhỏ có tỉ lệ S/V lớn, mất nhiệt nhanh nên cần chuyển hoá mạnh, tim đập nhanh để cung cấp đủ O₂." }
+          ]
+        },
+        {
+          id: "tf-8", lesson: 10, hasVisual: true, visualType: "heartCycle",
+          stem: "Quan sát biểu đồ chu kì hoạt động của tim ở người trưởng thành (tổng thời gian 0,8 s), mỗi nhận định sau đây là Đúng hay Sai?",
+          items: [
+            { key: "a", text: "Trong mỗi chu kì tim, pha tâm nhĩ co kéo dài 0,1 s và thời gian tâm nhĩ dãn là 0,7 s.", answer: true, explain: "Tâm nhĩ co 0,1 s, còn lại 0,8 − 0,1 = 0,7 s là tâm nhĩ dãn." },
+            { key: "b", text: "Thời gian tâm thất co là 0,3 s, dài gấp 3 lần thời gian tâm nhĩ co vì tâm thất phải bơm máu đi xa (đến phổi và toàn cơ thể).", answer: true, explain: "Tâm thất co 0,3 s; tâm nhĩ co 0,1 s." },
+            { key: "c", text: "Thời gian dãn chung của cả tâm nhĩ và tâm thất là 0,4 s, chiếm một nửa chu kì tim giúp tim có thời gian nghỉ ngơi.", answer: true, explain: "0,4 s / 0,8 s = 50% chu kì tim." },
+            { key: "d", text: "Khi tâm thất co, van hai lá và van ba lá mở ra để máu chảy từ tâm thất vào động mạch phổi và động mạch chủ.", answer: false, explain: "Khi tâm thất co, van 2 lá và van 3 lá ĐÓNG lại để máu không trào ngược lên tâm nhĩ; van động mạch phổi và van động mạch chủ MỞ ra." }
+          ]
+        },
+        {
+          id: "tf-9", lesson: 10, hasVisual: true, visualType: "vascularDual",
+          stem: "Quan sát đồ thị biến động huyết áp, tổng tiết diện và vận tốc máu trong hệ mạch, mỗi nhận định sau đây là Đúng hay Sai?",
+          items: [
+            { key: "a", text: "Huyết áp lớn nhất ở động mạch chủ và giảm dần qua các động mạch nhỏ, mao mạch đến thấp nhất ở tĩnh mạch chủ.", answer: true, explain: "Huyết áp giảm liên tục dọc chiều dài hệ mạch do ma sát." },
+            { key: "b", text: "Tổng tiết diện mạch máu đạt giá trị lớn nhất ở hệ thống mao mạch.", answer: true, explain: "Do số lượng mao mạch cực kì lớn nên tổng tiết diện ở mao mạch lớn nhất." },
+            { key: "c", text: "Vận tốc máu đạt giá trị nhỏ nhất ở tĩnh mạch chủ vì huyết áp tại đó thấp nhất.", answer: false, explain: "Vận tốc máu nhỏ nhất ở MAO MẠCH vì tổng tiết diện ở mao mạch lớn nhất; sang tĩnh mạch tổng tiết diện giảm nên vận tốc máu tăng dần trở lại." },
+            { key: "d", text: "Vận tốc máu giảm chậm lại ở mao mạch tạo điều kiện thuận lợi cho quá trình trao đổi chất giữa máu và tế bào qua dịch mô.", answer: true, explain: "Máu chảy chậm ở mao mạch giúp đủ thời gian khuếch tán chất dinh dưỡng, O₂, CO₂ và chất thải." }
+          ]
+        }
+      ];
+
+      const RAW_SA = [
+        { id: "sa-1", lesson: 8, hasVisual: false, stem: "Quá trình dinh dưỡng ở động vật gồm bao nhiêu giai đoạn?", answers: ["4"], displayAnswer: "4", explain: "Gồm 4 giai đoạn: lấy thức ăn, tiêu hoá thức ăn, hấp thụ chất dinh dưỡng và đồng hoá các chất." },
+        { id: "sa-2", lesson: 8, hasVisual: false, stem: "Động vật lấy thức ăn từ môi trường sống theo bao nhiêu kiểu chính?", answers: ["3"], displayAnswer: "3", explain: "3 kiểu chính: ăn lọc, ăn hút và ăn thức ăn rắn kích cỡ khác nhau." },
+        { id: "sa-3", lesson: 8, hasVisual: false, stem: "Theo Bảng 8.1 SGK, một bạn nam học sinh lớp 11 (độ tuổi 15–19) có nhu cầu protein trung bình là bao nhiêu g/ngày?", answers: ["74"], displayAnswer: "74", explain: "Tra Bảng 8.1 trang 51 SGK, độ tuổi 15–19: Nam cần 74 g protein/ngày (và 2820 Kcal/ngày)." },
+        { id: "sa-4", lesson: 8, hasVisual: false, stem: "Theo Bảng 8.1 SGK, phụ nữ đang trong thời kì cho con bú cần bổ sung thêm bao nhiêu Kcal/ngày so với mức bình thường?", answers: ["500", "+500"], displayAnswer: "500", explain: "Theo Bảng 8.1 trang 51 SGK, phụ nữ cho con bú cần tăng thêm +500 Kcal/ngày." },
+        { id: "sa-5", lesson: 9, hasVisual: false, stem: "Quá trình hô hấp ở người và Thú gồm bao nhiêu giai đoạn liên quan mật thiết với nhau?", answers: ["5"], displayAnswer: "5", explain: "5 giai đoạn: thông khí, trao đổi khí ở phổi, vận chuyển khí O₂ và CO₂, trao đổi khí ở mô, hô hấp tế bào." },
+        { id: "sa-6", lesson: 9, hasVisual: false, stem: "Ở cá xương, mỗi mang được cấu tạo từ bao nhiêu cung mang?", answers: ["4"], displayAnswer: "4", explain: "Theo Hình 9.4 SGK trang 56, cá xương có một đôi mang, mỗi mang có 4 cung mang." },
+        { id: "sa-7", lesson: 9, hasVisual: false, stem: "Theo luật phòng chống tác hại thuốc lá nêu trong SGK trang 60, trẻ em dưới bao nhiêu tuổi bị cấm hút thuốc lá?", answers: ["16"], displayAnswer: "16", explain: "Theo mục Dừng lại và suy ngẫm trang 60 SGK: cấm trẻ em dưới 16 tuổi hút thuốc lá." },
+        { id: "sa-8", lesson: 9, hasVisual: false, stem: "Diện tích bề mặt trao đổi khí của phổi người (100 – 120 m²) gấp hơn bao nhiêu lần diện tích da? (Nhập số nguyên)", answers: ["50"], displayAnswer: "50", explain: "Theo SGK trang 57, diện tích bề mặt trao đổi khí ở phổi người từ 100 – 120 m², gấp hơn 50 lần diện tích da." },
+        { id: "sa-9", lesson: 10, hasVisual: false, stem: "Ở người trưởng thành khoẻ mạnh, mỗi chu kì tim kéo dài khoảng bao nhiêu giây? (Nhập số thập phân)", answers: ["0.8", "0,8"], displayAnswer: "0,8", explain: "Chu kì tim kéo dài 0,8 s (nhĩ co 0,1 s + thất co 0,3 s + dãn chung 0,4 s)." },
+        { id: "sa-10", lesson: 10, hasVisual: false, stem: "Với mỗi chu kì tim kéo dài 0,8 s, nhịp tim trung bình của người trưởng thành lúc nghỉ ngơi là bao nhiêu nhịp/phút?", answers: ["75"], displayAnswer: "75", explain: "Số chu kì tim trong 1 phút = 60 / 0,8 = 75 nhịp/phút." },
+        { id: "sa-11", lesson: 10, hasVisual: false, stem: "Trong 1 phút lúc nghỉ ngơi (nhịp tim 75 nhịp/phút), tổng thời gian tâm thất ở trạng thái dãn là bao nhiêu giây? (Nhập số thập phân)", answers: ["37.5", "37,5"], displayAnswer: "37,5", explain: "Trong mỗi chu kì 0,8 s, tâm thất co 0,3 s nên thời gian tâm thất dãn là 0,5 s. Trong 75 chu kì (1 phút), tổng thời gian tâm thất dãn = 75 × 0,5 = 37,5 giây." },
+        { id: "sa-12", lesson: 10, hasVisual: false, stem: "Theo mục \"Em có biết\" trang 68 SGK, huyết áp ở động mạch chủ của hươu cao cổ rất cao, vào khoảng bao nhiêu mmHg để đảm bảo đưa đủ máu lên não?", answers: ["250"], displayAnswer: "250", explain: "Hươu cao cổ có huyết áp ở động mạch chủ khoảng 250 mmHg." }
+      ];
+
+      /* =========================================================
+         3. FISHER-YATES SHUFFLE & STATE MANAGEMENT
+         ========================================================= */
+      function fisherYates(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      const LETTERS = ["A", "B", "C", "D"];
+
+      let state = {
+        mcqList: [],
+        tfList: [],
+        saList: [],
+        answersMCQ: {}, // { [id]: chosenIndex }
+        answersTF: {},  // { [id]: { a: true/false, ... } }
+        answersSA: {},  // { [id]: { raw: string, isCorrect: boolean } }
+        lessonFilter: "all",
+        chipFilter: "all"
+      };
+
+      function prepareQuestions(shuffleOrder) {
+        const baseMCQ = shuffleOrder ? fisherYates(RAW_MCQ) : RAW_MCQ.slice();
+        state.mcqList = baseMCQ.map((q) => {
+          const pool = [
+            { text: q.correct, isCorrect: true },
+            ...q.distractors.map((d) => ({ text: d, isCorrect: false }))
+          ];
+          const shuffledOpts = fisherYates(pool);
+          const correctIndex = shuffledOpts.findIndex((o) => o.isCorrect);
+          return {
+            ...q,
+            options: shuffledOpts,
+            correctIndex: correctIndex
+          };
+        });
+
+        state.tfList = shuffleOrder ? fisherYates(RAW_TF) : RAW_TF.slice();
+        state.saList = shuffleOrder ? fisherYates(RAW_SA) : RAW_SA.slice();
+      }
+
+      function resetAll(shuffleOrder) {
+        state.answersMCQ = {};
+        state.answersTF = {};
+        state.answersSA = {};
+        prepareQuestions(shuffleOrder);
+        renderAll();
+        updateStats();
+      }
+
+      /* =========================================================
+         4. SCORING (GDPT 2018 STANDARD) & PROGRESS
+         ========================================================= */
+      function getTFQuestionScore(qId, qObj) {
+        const userAns = state.answersTF[qId];
+        if (!userAns) return 0;
+        let correctCount = 0;
+        qObj.items.forEach((it) => {
+          if (userAns[it.key] === it.answer) correctCount++;
+        });
+        if (correctCount === 1) return 0.1;
+        if (correctCount === 2) return 0.25;
+        if (correctCount === 3) return 0.5;
+        if (correctCount === 4) return 1.0;
+        return 0;
+      }
+
+      function updateStats() {
+        let answeredQuestions = 0;
+        let correctItems = 0;
+        let rawPoints = 0;
+
+        // Max raw points: 42 * 0.25 (10.5) + 9 * 1.0 (9.0) + 12 * 0.5 (6.0) = 25.5
+        const MAX_RAW = 42 * 0.25 + 9 * 1.0 + 12 * 0.5;
+
+        state.mcqList.forEach((q) => {
+          if (state.answersMCQ[q.id] !== undefined) {
+            answeredQuestions++;
+            if (state.answersMCQ[q.id] === q.correctIndex) {
+              correctItems++;
+              rawPoints += 0.25;
+            }
+          }
+        });
+
+        state.tfList.forEach((q) => {
+          const ans = state.answersTF[q.id] || {};
+          const keysDone = Object.keys(ans).length;
+          if (keysDone === 4) answeredQuestions++;
+          q.items.forEach((it) => {
+            if (ans[it.key] === it.answer) correctItems++;
+          });
+          rawPoints += getTFQuestionScore(q.id, q);
+        });
+
+        state.saList.forEach((q) => {
+          const ans = state.answersSA[q.id];
+          if (ans) {
+            answeredQuestions++;
+            if (ans.isCorrect) {
+              correctItems++;
+              rawPoints += 0.5;
+            }
+          }
+        });
+
+        const score10 = (rawPoints / MAX_RAW) * 10;
+        const pct = Math.round((answeredQuestions / 63) * 100);
+
+        document.getElementById("statProgress").textContent = `${answeredQuestions} / 63`;
+        document.getElementById("statItems").textContent = `${correctItems} / 90`;
+        document.getElementById("statScore").textContent = score10.toFixed(2);
+        document.getElementById("progressFill").style.width = `${pct}%`;
+      }
+
+      /* =========================================================
+         5. FILTERING LOGIC
+         ========================================================= */
+      function matchesLesson(q) {
+        if (state.lessonFilter === "all") return true;
+        return String(q.lesson) === state.lessonFilter;
+      }
+
+      function isQuestionUnanswered(type, q) {
+        if (type === "mcq") return state.answersMCQ[q.id] === undefined;
+        if (type === "tf") {
+          const ans = state.answersTF[q.id];
+          return !ans || Object.keys(ans).length < 4;
+        }
+        if (type === "sa") return !state.answersSA[q.id];
+        return true;
+      }
+
+      function isQuestionWrong(type, q) {
+        if (type === "mcq") {
+          const ans = state.answersMCQ[q.id];
+          return ans !== undefined && ans !== q.correctIndex;
+        }
+        if (type === "tf") {
+          const ans = state.answersTF[q.id];
+          if (!ans) return false;
+          return q.items.some((it) => ans[it.key] !== undefined && ans[it.key] !== it.answer);
+        }
+        if (type === "sa") {
+          const ans = state.answersSA[q.id];
+          return ans && !ans.isCorrect;
+        }
+        return false;
+      }
+
+      function matchesChip(type, q) {
+        const f = state.chipFilter;
+        if (f === "all") return true;
+        if (f === "mcq") return type === "mcq";
+        if (f === "tf") return type === "tf";
+        if (f === "sa") return type === "sa";
+        if (f === "unanswered") return isQuestionUnanswered(type, q);
+        if (f === "wrong") return isQuestionWrong(type, q);
+        if (f === "visual") return Boolean(q.hasVisual);
+        return true;
+      }
+
+      /* =========================================================
+         6. RENDERING
+         ========================================================= */
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderMCQCard(q, idx) {
+        const chosen = state.answersMCQ[q.id];
+        const isAnswered = chosen !== undefined;
+        const isCorrect = isAnswered && chosen === q.correctIndex;
+        const correctLetter = LETTERS[q.correctIndex];
+
+        const optsHTML = q.options
+          .map((opt, oIdx) => {
+            let cls = "opt-btn";
+            if (isAnswered) {
+              if (oIdx === q.correctIndex) cls += " is-correct";
+              else if (oIdx === chosen) cls += " is-wrong";
+            }
+            return `
+              <button type="button" class="${cls}" data-action="mcq" data-qid="${q.id}" data-oidx="${oIdx}" ${isAnswered ? "disabled" : ""}>
+                <span class="opt-letter">${LETTERS[oIdx]}</span>
+                <span>${escapeHTML(opt.text)}</span>
+              </button>
+            `;
+          })
+          .join("");
+
+        const explainHTML = isAnswered
+          ? `
+            <div class="explain-box ${isCorrect ? "correct" : "wrong"}">
+              <span class="explain-title">${isCorrect ? "✅ Chính xác!" : "❌ Chưa đúng!"} Đáp án đúng: ${correctLetter}</span>
+              <div>${escapeHTML(q.explain)}</div>
+            </div>
+          `
+          : "";
+
+        return `
+          <article class="q-card" id="card-${q.id}">
+            <div class="q-meta">
+              <span class="badge badge-num">Câu ${idx}</span>
+              <span class="badge badge-lesson">Bài ${q.lesson}</span>
+            </div>
+            <p class="q-stem">${escapeHTML(q.stem)}</p>
+            <div class="options-list">${optsHTML}</div>
+            ${explainHTML}
+          </article>
+        `;
+      }
+
+      function renderTFCard(q, idx) {
+        const userAns = state.answersTF[q.id] || {};
+        const answeredCount = Object.keys(userAns).length;
+        const qScore = getTFQuestionScore(q.id, q);
+
+        let visualHTML = "";
+        if (q.visualType === "heartCycle") visualHTML = getHeartCycleSVG();
+        if (q.visualType === "vascularDual") visualHTML = getVascularDualSVG();
+
+        const itemsHTML = q.items
+          .map((it) => {
+            const val = userAns[it.key];
+            const done = val !== undefined;
+            const isOk = done && val === it.answer;
+
+            let trueCls = "tf-btn";
+            let falseCls = "tf-btn";
+            if (done) {
+              if (val === true) trueCls += isOk ? " chosen-correct" : " chosen-wrong";
+              else if (it.answer === true) trueCls += " reveal-correct";
+
+              if (val === false) falseCls += isOk ? " chosen-correct" : " chosen-wrong";
+              else if (it.answer === false) falseCls += " reveal-correct";
+            }
+
+            const fbHTML = done
+              ? `
+                <div class="tf-feedback ${isOk ? "ok" : "no"}">
+                  <strong>${isOk ? "✅ Đúng!" : "❌ Sai!"} (Đáp án: ${it.answer ? "Đúng" : "Sai"})</strong><br/>
+                  ${escapeHTML(it.explain)}
+                </div>
+              `
+              : "";
+
+            return `
+              <div class="tf-item">
+                <p class="tf-text"><strong>${it.key})</strong> ${escapeHTML(it.text)}</p>
+                <div class="tf-actions">
+                  <button type="button" class="${trueCls}" data-action="tf" data-qid="${q.id}" data-key="${it.key}" data-val="true" ${done ? "disabled" : ""}>Đúng</button>
+                  <button type="button" class="${falseCls}" data-action="tf" data-qid="${q.id}" data-key="${it.key}" data-val="false" ${done ? "disabled" : ""}>Sai</button>
+                </div>
+                ${fbHTML}
+              </div>
+            `;
+          })
+          .join("");
+
+        return `
+          <article class="q-card" id="card-${q.id}">
+            <div class="q-meta">
+              <span class="badge badge-num">Câu ${idx}</span>
+              <span class="badge badge-lesson">Bài ${q.lesson}</span>
+              ${q.hasVisual ? `<span class="badge badge-visual">📊 Có đồ thị</span>` : ""}
+              ${answeredCount > 0 ? `<span class="badge badge-score">${qScore.toFixed(2)} / 1.0đ</span>` : ""}
+            </div>
+            <p class="q-stem">${escapeHTML(q.stem)}</p>
+            ${visualHTML}
+            <div class="tf-list">${itemsHTML}</div>
+          </article>
+        `;
+      }
+
+      function renderSACard(q, idx) {
+        const ans = state.answersSA[q.id];
+        const done = Boolean(ans);
+
+        const explainHTML = done
+          ? `
+            <div class="explain-box ${ans.isCorrect ? "correct" : "wrong"}">
+              <span class="explain-title">${ans.isCorrect ? "✅ Chính xác!" : "❌ Chưa chính xác!"} Đáp án chuẩn: ${escapeHTML(q.displayAnswer)}</span>
+              <div>${escapeHTML(q.explain)}</div>
+            </div>
+          `
+          : "";
+
+        return `
+          <article class="q-card" id="card-${q.id}">
+            <div class="q-meta">
+              <span class="badge badge-num">Câu ${idx}</span>
+              <span class="badge badge-lesson">Bài ${q.lesson}</span>
+            </div>
+            <p class="q-stem">${escapeHTML(q.stem)}</p>
+            <div class="sa-row">
+              <input
+                type="text"
+                inputmode="decimal"
+                class="sa-input"
+                id="input-${q.id}"
+                placeholder="Nhập đáp án số..."
+                value="${done ? escapeHTML(ans.raw) : ""}"
+                ${done ? "disabled" : ""}
+              />
+              <button type="button" class="sa-btn" data-action="sa" data-qid="${q.id}" ${done ? "disabled" : ""}>Kiểm tra</button>
+            </div>
+            ${explainHTML}
+          </article>
+        `;
+      }
+
+      function renderAll() {
+        const container = document.getElementById("quizContainer");
+        const mcqFiltered = state.mcqList.filter((q) => matchesLesson(q) && matchesChip("mcq", q));
+        const tfFiltered = state.tfList.filter((q) => matchesLesson(q) && matchesChip("tf", q));
+        const saFiltered = state.saList.filter((q) => matchesLesson(q) && matchesChip("sa", q));
+
+        const totalVisible = mcqFiltered.length + tfFiltered.length + saFiltered.length;
+        document.getElementById("visibleCount").textContent = `Đang hiển thị ${totalVisible} câu hỏi`;
+
+        if (totalVisible === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <p style="margin:0 0 6px;font-weight:700;color:var(--text);">Không có câu hỏi nào khớp bộ lọc</p>
+              <p style="margin:0;font-size:0.86rem;">Hãy thử chọn lại tab bài học hoặc chip trạng thái khác nhé.</p>
+            </div>
+          `;
+          return;
+        }
+
+        let html = "";
+
+        if (mcqFiltered.length > 0) {
+          html += `
+            <div class="part-banner">
+              <h2>PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN (${mcqFiltered.length} câu)</h2>
+              <p>Chọn 1 đáp án đúng nhất • Đáp án A/B/C/D tự động trộn ngẫu nhiên</p>
+            </div>
+          `;
+          mcqFiltered.forEach((q, i) => {
+            html += renderMCQCard(q, i + 1);
+          });
+        }
+
+        if (tfFiltered.length > 0) {
+          html += `
+            <div class="part-banner">
+              <h2>PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI (${tfFiltered.length} câu)</h2>
+              <p>Mỗi câu gồm 4 ý a, b, c, d • Tính điểm chuẩn GDPT 2018 (0.1 – 0.25 – 0.5 – 1.0đ)</p>
+            </div>
+          `;
+          tfFiltered.forEach((q, i) => {
+            html += renderTFCard(q, i + 1);
+          });
+        }
+
+        if (saFiltered.length > 0) {
+          html += `
+            <div class="part-banner">
+              <h2>PHẦN III. TRẢ LỜI NGẮN (${saFiltered.length} câu)</h2>
+              <p>Nhập giá trị số (hỗ trợ cả dấu phẩy "," và dấu chấm ".") rồi bấm Kiểm tra</p>
+            </div>
+          `;
+          saFiltered.forEach((q, i) => {
+            html += renderSACard(q, i + 1);
+          });
+        }
+
+        container.innerHTML = html;
+      }
+
+      /* =========================================================
+         7. INTERACTION HANDLERS
+         ========================================================= */
+      function normalizeSA(str) {
+        return String(str).trim().replace(/\s+/g, "").replace(",", ".");
+      }
+
+      function checkShortAnswer(qId) {
+        const q = state.saList.find((item) => item.id === qId);
+        const inputEl = document.getElementById(`input-${qId}`);
+        if (!q || !inputEl) return;
+
+        const raw = inputEl.value.trim();
+        if (!raw) {
+          showToast("Bạn hãy nhập đáp án trước khi kiểm tra nhé!");
+          inputEl.focus();
+          return;
+        }
+
+        const norm = normalizeSA(raw);
+        const isCorrect = q.answers.some((ans) => normalizeSA(ans) === norm);
+
+        state.answersSA[qId] = { raw, isCorrect };
+        updateStats();
+
+        // Re-render only this card for smooth UX (or full re-render if filtered by status)
+        if (state.chipFilter === "unanswered" || state.chipFilter === "wrong") {
+          renderAll();
+        } else {
+          const card = document.getElementById(`card-${qId}`);
+          if (card) {
+            const idxText = card.querySelector(".badge-num")?.textContent.replace("Câu ", "") || "1";
+            card.outerHTML = renderSACard(q, idxText);
+          }
+        }
+      }
+
+      document.getElementById("quizContainer").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+
+        const action = btn.dataset.action;
+        const qId = btn.dataset.qid;
+
+        if (action === "mcq") {
+          if (state.answersMCQ[qId] !== undefined) return;
+          const oIdx = Number(btn.dataset.oidx);
+          state.answersMCQ[qId] = oIdx;
+          updateStats();
+
+          const q = state.mcqList.find((item) => item.id === qId);
+          if (state.chipFilter === "unanswered" || state.chipFilter === "wrong") {
+            renderAll();
+          } else {
+            const card = document.getElementById(`card-${qId}`);
+            if (card && q) {
+              const idxText = card.querySelector(".badge-num")?.textContent.replace("Câu ", "") || "1";
+              card.outerHTML = renderMCQCard(q, idxText);
+            }
+          }
+        } else if (action === "tf") {
+          const key = btn.dataset.key;
+          const val = btn.dataset.val === "true";
+          if (!state.answersTF[qId]) state.answersTF[qId] = {};
+          if (state.answersTF[qId][key] !== undefined) return;
+
+          state.answersTF[qId][key] = val;
+          updateStats();
+
+          const q = state.tfList.find((item) => item.id === qId);
+          if (state.chipFilter === "unanswered" || state.chipFilter === "wrong") {
+            renderAll();
+          } else {
+            const card = document.getElementById(`card-${qId}`);
+            if (card && q) {
+              const idxText = card.querySelector(".badge-num")?.textContent.replace("Câu ", "") || "1";
+              card.outerHTML = renderTFCard(q, idxText);
+            }
+          }
+        } else if (action === "sa") {
+          checkShortAnswer(qId);
+        }
+      });
+
+      // Allow pressing Enter in Short Answer input
+      document.getElementById("quizContainer").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && e.target.classList.contains("sa-input")) {
+          const qId = e.target.id.replace("input-", "");
+          checkShortAnswer(qId);
+        }
+      });
+
+      // Lesson tabs
+      document.getElementById("lessonTabs").addEventListener("click", (e) => {
+        const tab = e.target.closest(".lesson-tab");
+        if (!tab) return;
+        document.querySelectorAll(".lesson-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        state.lessonFilter = tab.dataset.lesson;
+        renderAll();
+      });
+
+      // Filter chips
+      document.getElementById("filterChips").addEventListener("click", (e) => {
+        const chip = e.target.closest(".filter-chip");
+        if (!chip) return;
+        document.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.chipFilter = chip.dataset.filter;
+        renderAll();
+      });
+
+      // Action buttons
+      document.getElementById("btnShuffle").addEventListener("click", () => {
+        resetAll(true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        showToast("🔀 Đã trộn lại thứ tự câu hỏi và đáp án A/B/C/D!");
+      });
+
+      document.getElementById("btnReset").addEventListener("click", () => {
+        resetAll(false);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        showToast("🔄 Đã làm mới bài làm và trộn lại đáp án!");
+      });
+
+      // Light / Dark Theme
+      function initTheme() {
+        const saved = localStorage.getItem("sinh11_theme");
+        if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      }
+
+      document.getElementById("btnTheme").addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          document.documentElement.removeAttribute("data-theme");
+          localStorage.setItem("sinh11_theme", "light");
+          showToast("☀️ Đã chuyển sang chế độ Sáng");
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          localStorage.setItem("sinh11_theme", "dark");
+          showToast("🌙 Đã chuyển sang chế độ Tối");
+        }
+      });
+
+      // Smart Sticky Header: Auto-hide on scroll down, show on scroll up + Manual collapse
+      const stickyHeader = document.getElementById("stickyHeader");
+      const btnCollapse = document.getElementById("btnCollapse");
+      const collapseIcon = document.getElementById("collapseIcon");
+      const collapseText = document.getElementById("collapseText");
+      const floatingShowBar = document.getElementById("floatingShowBar");
+
+      btnCollapse.addEventListener("click", () => {
+        const isCollapsed = stickyHeader.classList.toggle("collapsed");
+        collapseIcon.textContent = isCollapsed ? "▼" : "▲";
+        collapseText.textContent = isCollapsed ? "Mở rộng" : "Thu gọn";
+      });
+
+      let lastScrollY = window.scrollY;
+      window.addEventListener("scroll", () => {
+        const currY = window.scrollY;
+        if (currY > 120 && currY > lastScrollY + 12) {
+          stickyHeader.classList.add("hidden-up");
+          floatingShowBar.classList.add("show");
+        } else if (currY < lastScrollY - 12 || currY <= 60) {
+          stickyHeader.classList.remove("hidden-up");
+          floatingShowBar.classList.remove("show");
+        }
+        lastScrollY = currY;
+      }, { passive: true });
+
+      floatingShowBar.addEventListener("click", () => {
+        stickyHeader.classList.remove("hidden-up");
+        floatingShowBar.classList.remove("show");
+      });
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      /* =========================================================
+         8. BOOTSTRAP
+         ========================================================= */
+      initTheme();
+      prepareQuestions(false);
+      renderAll();
+      updateStats();
+    })();
+  </script>
+</body>
+</html>
