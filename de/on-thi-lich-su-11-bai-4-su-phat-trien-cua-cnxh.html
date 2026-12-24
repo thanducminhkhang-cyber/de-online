@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn thi Lịch sử 11 - Bài 4: Sự phát triển của CNXH</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES (LIGHT / DARK)
+       ========================================================================== */
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #7c3aed;
+      --accent-soft: #f5f3ff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --transition: 0.22s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.15);
+      --accent: #a78bfa;
+      --accent-soft: rgba(167, 139, 250, 0.15);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.16);
+      --success-border: rgba(34, 197, 94, 0.45);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --danger-border: rgba(239, 68, 68, 0.45);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ==========================================================================
+       BASE & RESET
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      transition: all var(--transition);
+      touch-action: manipulation;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       STICKY AUTO-HIDE TOP BAR
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.28s ease, background-color var(--transition);
+    }
+
+    .topbar.hidden {
+      transform: translateY(-100%);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .icon-btn-primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    .icon-btn-primary:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-label-desktop {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .brand-title { font-size: 18px; }
+      .btn-label-desktop { display: inline; }
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & TABS
+       ========================================================================== */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 14px 60px;
+    }
+
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .tabs-nav {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+    }
+
+    .tab-btn {
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn small {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .tab-btn.active small {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* ==========================================================================
+       QUIZ CONTROL PANEL (STATS, PROGRESS, ACTIONS, FILTERS)
+       ========================================================================== */
+    .control-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stat-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-total { background: var(--surface-alt); border: 1px solid var(--border); }
+    .badge-correct { background: var(--success-bg); color: var(--success); }
+    .badge-wrong { background: var(--danger-bg); color: var(--danger); }
+    .badge-score { background: var(--primary-soft); color: var(--primary); }
+
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .action-group, .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+
+    /* ==========================================================================
+       QUESTION CARDS
+       ========================================================================== */
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .q-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .q-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      margin: 0 0 14px;
+      line-height: 1.55;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .options-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      margin-top: 1px;
+    }
+
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--text);
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--text);
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .explanation {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      font-size: 15px;
+      line-height: 1.55;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .explanation.exp-correct {
+      border-left-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .explanation.exp-wrong {
+      border-left-color: var(--danger);
+    }
+
+    .explanation strong {
+      display: inline-block;
+      margin-bottom: 2px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       KNOWLEDGE SUMMARY STYLES (TAB 1 & QUICK MODAL)
+       ========================================================================== */
+    .knowledge-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .knowledge-section h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 8px;
+    }
+
+    .knowledge-section h3 {
+      margin: 14px 0 8px;
+      font-size: 16.5px;
+      color: var(--accent);
+    }
+
+    .knowledge-section ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+
+    .knowledge-section li {
+      margin-bottom: 6px;
+    }
+
+    .highlight-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      margin: 10px 0;
+      font-size: 15.5px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      min-width: 480px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       QUICK KNOWLEDGE MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg);
+      width: 100%;
+      max-width: 860px;
+      max-height: 88vh;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--primary);
+    }
+
+    .modal-body {
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    /* ==========================================================================
+       TOAST MESSAGE (NO ALERT)
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--surface);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Auto-Hide Top Bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-title">Lịch sử 11 • Bài 4</span>
+        <span class="brand-sub">Sự phát triển của CNXH từ sau CTTG II đến nay</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn icon-btn-primary" id="btnQuickKnowledge" title="Tra nhanh kiến thức">
+          📖 <span class="btn-label-desktop">Tra nhanh kiến thức</span>
+        </button>
+        <button class="icon-btn" id="btnTheme" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 4 Main Navigation Tabs -->
+    <nav class="tabs-nav" aria-label="Chế độ ôn tập">
+      <button class="tab-btn active" data-tab="knowledge">
+        <span>📖 Kiến thức tổng hợp</span>
+        <small>Học nhanh Phần A</small>
+      </button>
+      <button class="tab-btn" data-tab="partB">
+        <span>📝 Phần B (15 câu gốc)</span>
+        <small>5 điểm đề thi</small>
+      </button>
+      <button class="tab-btn" data-tab="partA">
+        <span>🎯 Phần A (18 câu dự đoán)</span>
+        <small>5 điểm kiến thức</small>
+      </button>
+      <button class="tab-btn" data-tab="mock">
+        <span>⚡ Thi thử 10 câu</span>
+        <small>5đ Phần B + 5đ Phần A</small>
+      </button>
+    </nav>
+
+    <!-- Tab 1: Knowledge Container -->
+    <section id="view-knowledge"></section>
+
+    <!-- Tabs 2, 3, 4: Quiz Container -->
+    <section id="view-quiz" style="display: none;">
+      <div class="control-panel">
+        <div class="stats-row">
+          <div class="stat-badges" id="statsBadges"></div>
+          <div class="badge badge-score" id="scoreBadge" style="display: none;"></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="controls-row">
+          <div class="action-group">
+            <button class="btn btn-primary" id="btnShuffle">🔀 Trộn lại đề &amp; đáp án</button>
+            <button class="btn" id="btnReset">🔄 Làm lại</button>
+            <button class="btn btn-primary" id="btnNewMock" style="display: none;">✨ Tạo đề 10 câu mới</button>
+          </div>
+          <div class="filter-group" role="group" aria-label="Lọc câu hỏi">
+            <button class="btn filter-btn active" data-filter="all">Tất cả</button>
+            <button class="btn filter-btn" data-filter="unanswered">Chưa làm</button>
+            <button class="btn filter-btn" data-filter="wrong">Làm sai</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-list" id="quizList"></div>
+    </section>
+  </main>
+
+  <!-- Quick Knowledge Modal -->
+  <div class="modal-backdrop" id="knowledgeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modalTitle">📖 Tra nhanh kiến thức Bài 4</h3>
+        <button class="icon-btn" id="btnCloseModal" aria-label="Đóng">✕ Đóng</button>
+      </div>
+      <div class="modal-body" id="modalKnowledgeBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ==========================================================================
+       1. KNOWLEDGE CONTENT (PHẦN A - CÔ ĐỌNG, ĐẦY ĐỦ, DỄ NHỚ)
+       ========================================================================== */
+    const KNOWLEDGE_HTML = `
+      <div class="knowledge-section">
+        <h2>1. Sự phát triển của chủ nghĩa xã hội sau Chiến tranh thế giới thứ hai</h2>
+        <h3>a) Sự phát triển của chủ nghĩa xã hội ở Đông Âu</h3>
+        <ul>
+          <li><strong>Điều kiện thuận lợi:</strong> Thắng lợi của <strong>Hồng quân Liên Xô</strong> trong việc tiêu diệt chủ nghĩa phát xít ở châu Âu đã tạo điều kiện cho nhân dân Đông Âu nổi dậy giành chính quyền, thành lập nhà nước dân chủ nhân dân.</li>
+          <li><strong>Các nhà nước dân chủ nhân dân thành lập (1944 – 1949):</strong>
+            Ba Lan (1944), Ru-ma-ni (1944), Hung-ga-ri (1945), Tiệp Khắc (1945), Nam Tư (1945), An-ba-ni (1945), Bun-ga-ri (1946), Cộng hòa dân chủ Đức (1949).
+          </li>
+          <li><strong>2 giai đoạn phát triển (1945 – giữa thập niên 70):</strong>
+            <ul>
+              <li><em>1945 – 1949:</em> Hoàn thành nhiệm vụ cách mạng dân chủ nhân dân (cải cách ruộng đất, quốc hữu hóa nhà máy/xí nghiệp tư bản, thực hiện quyền tự do dân chủ...).</li>
+              <li><em>1949 – giữa những năm 70:</em> Xây dựng chủ nghĩa xã hội (công nghiệp hóa, điện khí hóa toàn quốc, phát triển nông nghiệp...) → từ nước nghèo trở thành quốc gia có công - nông nghiệp phát triển.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>b) Sự mở rộng của chủ nghĩa xã hội ở châu Á và khu vực Mỹ La-tinh</h3>
+        <ul>
+          <li><strong>Châu Á:</strong>
+            <ul>
+              <li><strong>Trung Quốc:</strong> Nước Cộng hòa Nhân dân Trung Hoa thành lập năm <strong>1949</strong> và đi lên CNXH.</li>
+              <li><strong>Việt Nam:</strong> Năm <strong>1954</strong> miền Bắc giải phóng, đi lên CNXH; sau giải phóng miền Nam (<strong>4/1975</strong>) và thống nhất đất nước về mặt nhà nước (<strong>1976</strong>), cả nước tiến lên CNXH.</li>
+              <li><strong>Lào:</strong> Tháng <strong>12/1975</strong> thành lập nước Cộng hòa Dân chủ Nhân dân Lào, đi theo con đường CNXH.</li>
+            </ul>
+          </li>
+          <li><strong>Mỹ La-tinh (Cu-ba):</strong> Cách mạng Cu-ba thắng lợi năm <strong>1959</strong> (lãnh đạo: Phi-đen Cát-xtơ-rô) → thành lập nước Cộng hòa Cu-ba. Từ năm <strong>1961</strong>, Cu-ba chính thức bước vào thời kì xây dựng CNXH, kiên định dù bị Mỹ cấm vận.</li>
+        </ul>
+        <div class="highlight-box">
+          <strong>Kết quả chung:</strong> Sau Chiến tranh thế giới thứ hai, CNXH vượt ra khỏi phạm vi một nước, trở thành một <strong>hệ thống thế giới</strong> (từ châu Âu sang châu Á, lan tới vùng biển Caribê thuộc Mỹ La-tinh).
+        </div>
+      </div>
+
+      <div class="knowledge-section">
+        <h2>2. Nguyên nhân khủng hoảng, sụp đổ của CNXH ở Đông Âu và Liên Xô</h2>
+        <h3>a) Diễn biến khủng hoảng, sụp đổ</h3>
+        <ul>
+          <li><strong>Đông Âu:</strong>
+            <ul>
+              <li><em>Nửa sau những năm 70:</em> Tốc độ tăng trưởng kinh tế bắt đầu <strong>suy giảm</strong>.</li>
+              <li><em>Những năm 80:</em> Rơi vào suy thoái, <strong>khủng hoảng kinh tế - xã hội trầm trọng</strong>.</li>
+              <li><em>Cuối những năm 80:</em> Chế độ CNXH tan rã ở Đông Âu. Năm <strong>1989</strong>, "Bức tường Béc-lin" sụp đổ → năm <strong>1990</strong>, thống nhất nước Đức (CHDC Đức sáp nhập vào CHLB Đức).</li>
+            </ul>
+          </li>
+          <li><strong>Liên Xô:</strong> Công cuộc cải tổ (từ 1985) thất bại đẩy đất nước vào khủng hoảng. Tháng <strong>12/1991</strong>, Nhà nước Liên bang Xô viết tan rã, chấm dứt chế độ CNXH sau hơn 70 năm tồn tại.</li>
+        </ul>
+
+        <h3>b) 4 nguyên nhân cơ bản dẫn đến khủng hoảng, sụp đổ</h3>
+        <ul>
+          <li><strong>Thứ nhất:</strong> Đường lối lãnh đạo chủ quan, duy ý chí; áp dụng máy móc mô hình kinh tế <em>tập trung, quan liêu, bao cấp</em> trong nhiều năm; chậm đổi mới cơ chế quản lí.</li>
+          <li><strong>Thứ hai:</strong> Không áp dụng kịp thời thành tựu của cuộc cách mạng khoa học - công nghệ hiện đại vào sản xuất → năng suất lao động giảm, kinh tế trì trệ, khủng hoảng lòng tin.</li>
+          <li><strong>Thứ ba (Nguyên nhân trực tiếp):</strong> Quá trình cải cách, cải tổ phạm sai lầm nghiêm trọng (<em>đổi mới chính trị đi trước cải tổ kinh tế, xóa bỏ vai trò lãnh đạo của Đảng Cộng sản</em>).</li>
+          <li><strong>Thứ tư:</strong> Hoạt động chống phá của các thế lực thù địch trong nước và bên ngoài.</li>
+        </ul>
+      </div>
+
+      <div class="knowledge-section">
+        <h2>3. Chủ nghĩa xã hội từ năm 1991 đến nay</h2>
+        <h3>a) Khái quát từ 1991 đến nay</h3>
+        <ul>
+          <li><strong>Việt Nam &amp; Lào:</strong> Đều bắt đầu công cuộc đổi mới từ năm <strong>1986</strong>, kiên định định hướng XHCN và đạt nhiều thành tựu to lớn về kinh tế, chính trị, xã hội.</li>
+          <li><strong>Cu-ba:</strong> Từ 1991 đến nay, dù đối mặt với <strong>lệnh cấm vận kéo dài của Mỹ và phương Tây</strong>, vẫn kiên định xây dựng CNXH và cải cách kinh tế.</li>
+          <li><strong>Ý nghĩa:</strong> Khẳng định CNXH có sức sống, triển vọng và con đường đi lên CNXH phù hợp với thực tiễn, xu thế thời đại.</li>
+        </ul>
+
+        <h3>b) Thành tựu công cuộc cải cách - mở cửa ở Trung Quốc (từ 12/1978)</h3>
+        <ul>
+          <li><strong>Chuyển đổi mô hình:</strong> Chuyển sang nền <strong>kinh tế thị trường xã hội chủ nghĩa</strong>.</li>
+          <li><strong>Kinh tế:</strong>
+            <ul>
+              <li>GDP tăng từ <strong>367,9 tỉ NDT (1978)</strong> lên <strong>114 nghìn tỉ NDT (2021)</strong>.</li>
+              <li>Tăng trưởng bình quân <strong>9,5%/năm (1980 – 2017)</strong>, vượt xa trung bình thế giới (2,9%).</li>
+              <li>Quy mô GDP: từ vị trí <strong>thứ 8 thế giới (thập kỉ 80)</strong> vươn lên <strong>thứ 2 thế giới (từ năm 2010)</strong>.</li>
+            </ul>
+          </li>
+          <li><strong>Khoa học - công nghệ:</strong> Phóng tàu vũ trụ <strong>Thần Châu</strong>, xây dựng hệ thống định vị vệ tinh <strong>Bắc Đẩu</strong>, đường sắt cao tốc, hạ tầng số, AI, công nghệ sinh học...</li>
+          <li><strong>Văn hóa - giáo dục:</strong> Kế hoạch trung và dài hạn <strong>2010 – 2020</strong> với mục tiêu trở thành một trong những cường quốc <strong>đổi mới, sáng tạo hàng đầu thế giới</strong>.</li>
+          <li><strong>Xã hội:</strong> Xóa đói giảm nghèo, thực hiện chính sách an sinh xã hội.</li>
+        </ul>
+      </div>
+
+      <div class="knowledge-section">
+        <h2>⏱️ Bảng "Mốc thời gian vàng" tra cứu nhanh</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 26%;">Thời gian</th>
+                <th>Sự kiện trọng tâm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1944</strong></td><td>Ba Lan và Ru-ma-ni thành lập nhà nước dân chủ nhân dân.</td></tr>
+              <tr><td><strong>1945</strong></td><td>Hung-ga-ri, Tiệp Khắc, Nam Tư, An-ba-ni thành lập nhà nước DCND.</td></tr>
+              <tr><td><strong>1946</strong></td><td>Bun-ga-ri thành lập nhà nước dân chủ nhân dân.</td></tr>
+              <tr><td><strong>1945 – 1949</strong></td><td>Đông Âu hoàn thành cách mạng dân chủ nhân dân.</td></tr>
+              <tr><td><strong>1949</strong></td><td>CHDC Đức và CHND Trung Hoa thành lập; Đông Âu bước vào xây dựng CNXH.</td></tr>
+              <tr><td><strong>1954</strong></td><td>Miền Bắc Việt Nam giải phóng, đi lên CNXH.</td></tr>
+              <tr><td><strong>1959 / 1961</strong></td><td>Cách mạng Cu-ba thắng lợi (1959); Cu-ba bước vào xây dựng CNXH (1961).</td></tr>
+              <tr><td><strong>4/1975 &amp; 1976</strong></td><td>Việt Nam giải phóng miền Nam (4/1975), thống nhất nhà nước (1976), cả nước đi lên CNXH.</td></tr>
+              <tr><td><strong>12/1975</strong></td><td>Thành lập nước CHDCND Lào, đi lên CNXH.</td></tr>
+              <tr><td><strong>12/1978</strong></td><td>Trung Quốc bắt đầu cải cách - mở cửa (kinh tế thị trường XHCN).</td></tr>
+              <tr><td><strong>Nửa sau thập niên 70</strong></td><td>Kinh tế các nước Đông Âu bắt đầu suy giảm.</td></tr>
+              <tr><td><strong>Thập niên 80</strong></td><td>Đông Âu khủng hoảng trầm trọng; GDP Trung Quốc đứng thứ 8 thế giới.</td></tr>
+              <tr><td><strong>1985</strong></td><td>Liên Xô tiến hành cải tổ (nhưng mắc nhiều sai lầm và thất bại).</td></tr>
+              <tr><td><strong>1986</strong></td><td>Việt Nam và Lào bắt đầu công cuộc Đổi mới.</td></tr>
+              <tr><td><strong>1989 / 1990</strong></td><td>"Bức tường Béc-lin" sụp đổ (1989); thống nhất nước Đức (1990).</td></tr>
+              <tr><td><strong>12/1991</strong></td><td>Liên bang Xô viết tan rã sau hơn 70 năm tồn tại.</td></tr>
+              <tr><td><strong>Từ 2010</strong></td><td>Quy mô GDP Trung Quốc vươn lên đứng thứ 2 thế giới; cải cách giáo dục 2010–2020.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    /* ==========================================================================
+       2. QUESTION DATASETS (PART B: 15 ORIGINAL | PART A: 18 PREDICTED)
+       Note: Every explanation NEVER hardcodes letters A/B/C/D!
+       ========================================================================== */
+    const PART_B_QUESTIONS = [
+      {
+        id: "B1",
+        source: "Phần B - Câu 1",
+        question: "Chủ nghĩa xã hội vượt ra khỏi phạm vi một nước và trở thành hệ thống thế giới trong giai đoạn",
+        correct: "sau Chiến tranh thế giới thứ hai.",
+        wrong: [
+          "trước Chiến tranh thế giới thứ hai.",
+          "trước khi Liên bang Xô Viết ra đời.",
+          "Chiến tranh thế giới thứ nhất kết thúc."
+        ],
+        explanation: "Sau Chiến tranh thế giới thứ hai, CNXH mở rộng sang Đông Âu, châu Á và Mỹ La-tinh, trở thành một hệ thống thế giới."
+      },
+      {
+        id: "B2",
+        source: "Phần B - Câu 2",
+        question: "Tháng 12-1978, Trung Quốc tiến hành mở cửa, chuyển đổi sang nền kinh tế",
+        correct: "thị trường xã hội chủ nghĩa.",
+        wrong: [
+          "thị trường định hướng xã hội chủ nghĩa.",
+          "thị trường định hướng tư bản chủ nghĩa.",
+          "thị trường tư bản chủ nghĩa."
+        ],
+        explanation: "Từ tháng 12/1978, Trung Quốc thực hiện cải cách - mở cửa, chuyển đổi thành công sang nền kinh tế thị trường xã hội chủ nghĩa (lưu ý: Việt Nam là kinh tế thị trường định hướng XHCN)."
+      },
+      {
+        id: "B3",
+        source: "Phần B - Câu 3",
+        question: "Nội dung nào sau đây là một trong những ý nghĩa của công cuộc cải cách mở cửa của Trung Quốc?",
+        correct: "Tạo điều kiện cho sự hội nhập quốc tế trên các lĩnh vực.",
+        wrong: [
+          "Giúp Trung Quốc trở thành cường quốc tư bản chủ nghĩa.",
+          "Đưa Trung Quốc trở thành một trong các con rồng châu Á.",
+          "Đưa cơ chế tập trung, quan liêu bao cấp thành xu thế chủ đạo."
+        ],
+        explanation: "Công cuộc cải cách - mở cửa giúp Trung Quốc phát triển mạnh mẽ, nâng cao vị thế và tạo điều kiện hội nhập quốc tế trên các lĩnh vực."
+      },
+      {
+        id: "B4",
+        source: "Phần B - Câu 4",
+        question: "Thắng lợi cách mạng Cu-ba năm 1959 gắn liền với vai trò lãnh đạo của",
+        correct: "Phi-đen Cát-xtơ-rô.",
+        wrong: [
+          "Mao Trạch Đông.",
+          "G. Na-xe.",
+          "N. Man-đê-la."
+        ],
+        explanation: "Phi-đen Cát-xtơ-rô là lãnh tụ kiệt xuất đã lãnh đạo cách mạng Cu-ba giành thắng lợi năm 1959 và thành lập nước Cộng hòa Cu-ba."
+      },
+      {
+        id: "B5",
+        source: "Phần B - Câu 5",
+        question: "Thành tựu của công cuộc đổi mới, cải cách ở các nước châu Á, khu vực Mỹ La-tinh đã khẳng định",
+        correct: "con đường đi lên chủ nghĩa xã hội phù hợp với thực tiễn và xu thế.",
+        wrong: [
+          "chủ nghĩa xã hội đã được xác lập trên phạm vi toàn thế giới.",
+          "sự thắng thế của chủ nghĩa xã hội trước chủ nghĩa tư bản.",
+          "chủ nghĩa tư bản không còn là một hệ thống duy nhất trên thế giới."
+        ],
+        explanation: "Những thành tựu ở châu Á và Mỹ La-tinh chứng minh CNXH có sức sống, triển vọng và phù hợp với thực tiễn, xu thế phát triển của thời đại."
+      },
+      {
+        id: "B6",
+        source: "Phần B - Câu 6",
+        question: "Những năm 80 của thế kỉ XX, quốc gia nào sau đây ở châu Á có quy mô GDP đứng thứ 8 trên thế giới?",
+        correct: "Trung Quốc.",
+        wrong: [
+          "Xin-ga-po.",
+          "Ấn Độ.",
+          "Nhật Bản."
+        ],
+        explanation: "Trong thập kỉ 80 của thế kỉ XX, quy mô GDP của Trung Quốc đứng vị trí thứ 8 thế giới, sau đó vươn lên thứ 2 thế giới từ năm 2010."
+      },
+      {
+        id: "B7",
+        source: "Phần B - Câu 7",
+        question: "Sau năm 1991, quốc gia nào sau đây ở Đông Nam Á vẫn kiên định xây dựng đất nước theo định hướng xã hội chủ nghĩa?",
+        correct: "Việt Nam.",
+        wrong: [
+          "Thái Lan.",
+          "Cam-pu-chia.",
+          "Xin-ga-po."
+        ],
+        explanation: "Sau năm 1991, ở khu vực Đông Nam Á, Việt Nam (và Lào) vẫn kiên định đi lên con đường xây dựng chủ nghĩa xã hội."
+      },
+      {
+        id: "B8",
+        source: "Phần B - Câu 8",
+        question: "Sau năm 1991, quốc gia nào sau đây ở khu vực Mỹ La-tinh vẫn kiên định xây dựng đất nước theo định hướng xã hội chủ nghĩa?",
+        correct: "Cu-ba.",
+        wrong: [
+          "Thái Lan.",
+          "Mê-hi-cô.",
+          "Việt Nam."
+        ],
+        explanation: "Ở khu vực Mỹ La-tinh, từ năm 1991 đến nay, Cu-ba vẫn quyết tâm đi theo con đường xây dựng CNXH dù bị Mỹ và phương Tây cấm vận."
+      },
+      {
+        id: "B9",
+        source: "Phần B - Câu 9",
+        question: "Trung Quốc thực hiện cải cách giáo dục (từ 2010 - 2020), với mục tiêu trở thành một trong những cường quốc",
+        correct: "đổi mới, sáng tạo hàng đầu thế giới.",
+        wrong: [
+          "có tiềm lực quân sự hàng đầu thế giới.",
+          "có nền kinh tế hàng đầu thế giới.",
+          "khoa học – kĩ thuật hàng đầu thế giới."
+        ],
+        explanation: "Kế hoạch quốc gia trung hạn và dài hạn về cải cách giáo dục (2010 - 2020) của Trung Quốc nhằm mục tiêu trở thành cường quốc đổi mới, sáng tạo hàng đầu thế giới."
+      },
+      {
+        id: "B10",
+        source: "Phần B - Câu 10",
+        question: "Vì sao những cải tổ ở Liên Xô từ năm 1985 không đạt được mục tiêu đề ra?",
+        correct: "Vì quá trình cải tổ mắc nhiều sai lầm, thiếu đồng bộ, làm khủng hoảng thêm trầm trọng.",
+        wrong: [
+          "Vì chỉ tập trung cải tổ kinh tế mà không quan tâm đến chính trị.",
+          "Vì không nhận được sự ủng hộ của các nước tư bản.",
+          "Vì Liên Xô không có đủ nguồn nhân lực để thực hiện cải tổ."
+        ],
+        explanation: "Quá trình cải tổ ở Liên Xô mắc sai lầm nghiêm trọng về đường lối và cách thức (đổi mới chính trị trước kinh tế, thiếu đồng bộ) khiến khủng hoảng ngày càng trầm trọng."
+      },
+      {
+        id: "B11",
+        source: "Phần B - Câu 11",
+        question: "Sự suy thoái về tư tưởng chính trị và đạo đức trong một bộ phận cán bộ lãnh đạo ở Liên Xô và Đông Âu đã tác động như thế nào đến sự tồn tại của chế độ?",
+        correct: "Làm suy giảm niềm tin của nhân dân đối với Đảng và Nhà nước.",
+        wrong: [
+          "Tạo điều kiện để nền kinh tế phát triển mạnh mẽ.",
+          "Giúp bộ máy nhà nước hoạt động hiệu quả hơn.",
+          "Tăng cường sự đoàn kết trong nội bộ Đảng Cộng sản."
+        ],
+        explanation: "Sự suy thoái trong bộ máy lãnh đạo cùng kinh tế trì trệ đã gây ra khủng hoảng lòng tin nghiêm trọng của nhân dân đối với Đảng và Nhà nước."
+      },
+      {
+        id: "B12",
+        source: "Phần B - Câu 12",
+        question: "Nội dung nào sau đây phản ánh đúng đặc điểm kinh tế của các nước xã hội chủ nghĩa ở Đông Âu từ nửa sau những năm 70 của thế kỉ XX?",
+        correct: "Tốc độ tăng trưởng kinh tế bắt đầu suy giảm.",
+        wrong: [
+          "Kinh tế phát triển nhanh chóng, trở thành những siêu cường.",
+          "Trở thành những trung tâm kinh tế của thế giới.",
+          "Kinh tế được phục hồi và phát triển trở lại."
+        ],
+        explanation: "Từ nửa sau những năm 70 của thế kỉ XX, tốc độ tăng trưởng kinh tế của các nước XHCN Đông Âu bắt đầu có sự suy giảm."
+      },
+      {
+        id: "B13",
+        source: "Phần B - Câu 13",
+        question: "Nội dung nào sau đây phản ánh đúng đặc điểm kinh tế của các nước xã hội chủ nghĩa ở Đông Âu từ những năm 80 của thế kỉ XX?",
+        correct: "Kinh tế rơi vào suy thoái, khủng hoảng trầm trọng.",
+        wrong: [
+          "Tốc độ tăng trưởng kinh tế bắt đầu suy giảm.",
+          "Trở thành những trung tâm kinh tế của thế giới.",
+          "Kinh tế được phục hồi và phát triển trở lại."
+        ],
+        explanation: "Nếu nửa sau những năm 70 mới bắt đầu suy giảm, thì từ những năm 80 của thế kỉ XX, các nước Đông Âu lâm vào thời kì suy thoái, khủng hoảng kinh tế - xã hội trầm trọng."
+      },
+      {
+        id: "B14",
+        source: "Phần B - Câu 14",
+        question: "Nội dung nào sau đây phản ánh đúng nguyên nhân cơ bản dẫn tới sự khủng hoảng và sụp đổ của chủ nghĩa xã hội ở Liên Xô và Đông Âu?",
+        correct: "Duy trì mô hình xã hội chủ nghĩa còn nhiều hạn chế, chưa phù hợp.",
+        wrong: [
+          "Tiến hành cải tổ đất nước, lấy phát triển kinh tế làm trọng tâm.",
+          "Đổi mới về cơ chế và tăng cường hệ thống quản lý kinh tế.",
+          "Tiến hành cải tổ đất nước theo hướng đi lên tư bản chủ nghĩa."
+        ],
+        explanation: "Việc áp dụng máy móc mô hình kinh tế tập trung, quan liêu, bao cấp còn nhiều hạn chế và chậm đổi mới là nguyên nhân cơ bản dẫn đến khủng hoảng, sụp đổ."
+      },
+      {
+        id: "B15",
+        source: "Phần B - Câu 15",
+        question: "Điểm chung nổi bật nhất của các nước xã hội chủ nghĩa Đông Âu và Liên Xô trong giai đoạn cuối những năm 80 của thế kỉ XX là gì?",
+        correct: "Rơi vào tình trạng khủng hoảng toàn diện kéo dài.",
+        wrong: [
+          "Chịu tác động trực tiếp của các cuộc chiến tranh.",
+          "Chấm dứt quá trình xây dựng nền công nghiệp hiện đại.",
+          "Thiết lập mô hình chính trị quân chủ chuyên chế."
+        ],
+        explanation: "Cuối những năm 80 của thế kỉ XX, cả Liên Xô và các nước Đông Âu đều rơi vào tình trạng khủng hoảng toàn diện kéo dài, dẫn tới sự sụp đổ của chế độ."
+      }
+    ];
+
+    const PART_A_QUESTIONS = [
+      {
+        id: "A1",
+        source: "Phần A - Dự đoán 1",
+        question: "Sự kiện nào tạo điều kiện thuận lợi cho nhân dân các nước Đông Âu nổi dậy giành chính quyền, thành lập nhà nước dân chủ nhân dân?",
+        correct: "Thắng lợi của Hồng quân Liên Xô trong việc tiêu diệt chủ nghĩa phát xít ở châu Âu.",
+        wrong: [
+          "Mỹ triển khai Kế hoạch Mác-san viện trợ cho châu Âu.",
+          "Sự thành lập của tổ chức Hiệp ước Bắc Đại Tây Dương (NATO).",
+          "Cách mạng Trung Quốc giành thắng lợi hoàn toàn năm 1949."
+        ],
+        explanation: "Thắng lợi của Hồng quân Liên Xô tiêu diệt chủ nghĩa phát xít ở châu Âu là điều kiện khách quan thuận lợi nhất giúp nhân dân Đông Âu giành chính quyền."
+      },
+      {
+        id: "A2",
+        source: "Phần A - Dự đoán 2",
+        question: "Nhà nước dân chủ nhân dân nào ở Đông Âu được thành lập vào năm 1949?",
+        correct: "Cộng hòa dân chủ Đức.",
+        wrong: [
+          "Cộng hòa Nhân dân Ba Lan.",
+          "Cộng hòa Hung-ga-ri.",
+          "Cộng hòa Bun-ga-ri."
+        ],
+        explanation: "Cộng hòa dân chủ Đức thành lập năm 1949 (Ba Lan 1944, Hung-ga-ri 1945, Bun-ga-ri 1946)."
+      },
+      {
+        id: "A3",
+        source: "Phần A - Dự đoán 3",
+        question: "Hai quốc gia Đông Âu sớm thành lập nhà nước dân chủ nhân dân ngay trong năm 1944 là",
+        correct: "Ba Lan và Ru-ma-ni.",
+        wrong: [
+          "Hung-ga-ri và Tiệp Khắc.",
+          "Nam Tư và An-ba-ni.",
+          "Bun-ga-ri và Cộng hòa dân chủ Đức."
+        ],
+        explanation: "Cộng hòa Nhân dân Ba Lan (1944) và Cộng hòa Nhân dân Ru-ma-ni (1944) là hai nhà nước dân chủ nhân dân ra đời sớm nhất ở Đông Âu."
+      },
+      {
+        id: "A4",
+        source: "Phần A - Dự đoán 4",
+        question: "Nhiệm vụ trọng tâm của các nước Đông Âu trong giai đoạn 1945 - 1949 là gì?",
+        correct: "Hoàn thành nhiệm vụ của cách mạng dân chủ nhân dân: cải cách ruộng đất, quốc hữu hóa xí nghiệp tư bản...",
+        wrong: [
+          "Tiến hành công nghiệp hóa, điện khí hóa toàn quốc trên quy mô lớn.",
+          "Thực hiện cải cách, mở cửa và hội nhập sâu rộng vào kinh tế thế giới.",
+          "Chuyển đổi sang nền kinh tế thị trường định hướng xã hội chủ nghĩa."
+        ],
+        explanation: "Giai đoạn 1945 - 1949, các nước Đông Âu hoàn thành cách mạng dân chủ nhân dân (cải cách ruộng đất, quốc hữu hóa nhà máy/xí nghiệp tư bản, thực hiện quyền tự do dân chủ...)."
+      },
+      {
+        id: "A5",
+        source: "Phần A - Dự đoán 5",
+        question: "Trong giai đoạn từ năm 1949 đến giữa những năm 70 của thế kỉ XX, các nước Đông Âu thực hiện nhiệm vụ chính nào?",
+        correct: "Xây dựng chủ nghĩa xã hội: công nghiệp hóa, điện khí hóa toàn quốc, phát triển nông nghiệp.",
+        wrong: [
+          "Khởi nghĩa vũ trang lật đổ chế độ phát xít và giành chính quyền.",
+          "Tiến hành cải tổ toàn diện hệ thống chính trị theo hướng đa nguyên.",
+          "Thực hiện cải cách ruộng đất và xóa bỏ hoàn toàn chế độ phong kiến."
+        ],
+        explanation: "Từ 1949 đến giữa những năm 70 là giai đoạn xây dựng CNXH ở Đông Âu với trọng tâm là công nghiệp hóa, điện khí hóa toàn quốc và phát triển nông nghiệp."
+      },
+      {
+        id: "A6",
+        source: "Phần A - Dự đoán 6",
+        question: "Sự kiện nào năm 1949 đánh dấu bước mở rộng quan trọng của chủ nghĩa xã hội sang châu Á?",
+        correct: "Nước Cộng hòa Nhân dân Trung Hoa thành lập và đi lên chủ nghĩa xã hội.",
+        wrong: [
+          "Miền Bắc Việt Nam hoàn toàn giải phóng và tiến lên chủ nghĩa xã hội.",
+          "Nước Cộng hòa Dân chủ Nhân dân Lào chính thức được thành lập.",
+          "Cách mạng Cu-ba giành thắng lợi và thành lập nước Cộng hòa Cu-ba."
+        ],
+        explanation: "Năm 1949, sau khi hoàn thành cách mạng dân tộc dân chủ nhân dân, nước Cộng hòa Nhân dân Trung Hoa thành lập và chọn con đường đi lên CNXH."
+      },
+      {
+        id: "A7",
+        source: "Phần A - Dự đoán 7",
+        question: "Cả nước Việt Nam chính thức cùng tiến lên chủ nghĩa xã hội sau mốc sự kiện nào?",
+        correct: "Giải phóng miền Nam tháng 4/1975 và thống nhất đất nước về mặt nhà nước năm 1976.",
+        wrong: [
+          "Thắng lợi của cuộc kháng chiến chống thực dân Pháp năm 1954.",
+          "Bắt đầu thực hiện công cuộc Đổi mới đất nước năm 1986.",
+          "Việt Nam gia nhập Hiệp hội các quốc gia Đông Nam Á (ASEAN) năm 1995."
+        ],
+        explanation: "Năm 1954 chỉ mới có miền Bắc đi lên CNXH; sau giải phóng miền Nam (4/1975) và thống nhất về mặt nhà nước (1976), cả nước Việt Nam cùng tiến lên CNXH."
+      },
+      {
+        id: "A8",
+        source: "Phần A - Dự đoán 8",
+        question: "Tháng 12/1975, quốc gia nào ở Đông Nam Á chính thức thành lập nước Cộng hòa Dân chủ Nhân dân và đi theo con đường xã hội chủ nghĩa?",
+        correct: "Lào.",
+        wrong: [
+          "Việt Nam.",
+          "Cam-pu-chia.",
+          "Mi-an-ma."
+        ],
+        explanation: "Tháng 12/1975, sau khi hoàn thành cách mạng giải phóng đất nước, nước Cộng hòa Dân chủ Nhân dân Lào chính thức thành lập và đi lên CNXH."
+      },
+      {
+        id: "A9",
+        source: "Phần A - Dự đoán 9",
+        question: "Cu-ba chính thức bước vào thời kì xây dựng chủ nghĩa xã hội từ năm nào?",
+        correct: "Năm 1961.",
+        wrong: [
+          "Năm 1959.",
+          "Năm 1975.",
+          "Năm 1991."
+        ],
+        explanation: "Cách mạng Cu-ba thắng lợi năm 1959 (thành lập nước Cộng hòa Cu-ba), và từ năm 1961 Cu-ba chính thức bước vào thời kì xây dựng CNXH."
+      },
+      {
+        id: "A10",
+        source: "Phần A - Dự đoán 10",
+        question: "Sự kiện nào diễn ra vào năm 1989 gắn liền với quá trình thống nhất nước Đức năm 1990?",
+        correct: "\"Bức tường Béc-lin\" sụp đổ.",
+        wrong: [
+          "Nhà nước Liên bang Xô viết chính thức tan rã.",
+          "Hội đồng tương trợ kinh tế (SEV) giải thể.",
+          "Tổ chức Hiệp ước Vác-sa-va chấm dứt hoạt động."
+        ],
+        explanation: "Sau khi \"Bức tường Béc-lin\" sụp đổ năm 1989, việc thống nhất nước Đức được thực hiện năm 1990 (CHDC Đức sáp nhập vào CHLB Đức)."
+      },
+      {
+        id: "A11",
+        source: "Phần A - Dự đoán 11",
+        question: "Chế độ xã hội chủ nghĩa ở Liên Xô chấm dứt sau hơn 70 năm tồn tại vào thời điểm nào?",
+        correct: "Tháng 12/1991.",
+        wrong: [
+          "Tháng 11/1989.",
+          "Tháng 10/1990.",
+          "Tháng 12/1985."
+        ],
+        explanation: "Tháng 12/1991, Nhà nước Liên bang Xô viết tan rã, chấm dứt chế độ xã hội chủ nghĩa ở Liên Xô sau hơn 70 năm tồn tại."
+      },
+      {
+        id: "A12",
+        source: "Phần A - Dự đoán 12",
+        question: "Sai lầm nào trong quá trình cải tổ ở Liên Xô và Đông Âu trực tiếp dẫn đến sự sụp đổ của chế độ xã hội chủ nghĩa?",
+        correct: "Đổi mới chính trị đi trước cải tổ kinh tế, xóa bỏ vai trò lãnh đạo của Đảng Cộng sản.",
+        wrong: [
+          "Tập trung cải tổ kinh tế quá nhanh mà không thay đổi bộ máy nhà nước.",
+          "Mở rộng quá mức quan hệ hợp tác kinh tế với các nước đang phát triển.",
+          "Chấm dứt hoàn toàn việc đầu tư cho ngành công nghiệp nặng và quốc phòng."
+        ],
+        explanation: "Việc đổi mới chính trị đi trước cải tổ kinh tế và xóa bỏ vai trò lãnh đạo của Đảng Cộng sản đã trực tiếp dẫn đến sự sụp đổ của CNXH ở Đông Âu và tan rã của Liên Xô."
+      },
+      {
+        id: "A13",
+        source: "Phần A - Dự đoán 13",
+        question: "Nguyên nhân nào dẫn tới tình trạng trì trệ kéo dài về kinh tế và suy giảm năng suất lao động xã hội ở Liên Xô và Đông Âu?",
+        correct: "Không áp dụng kịp thời thành tựu của cuộc cách mạng khoa học - công nghệ hiện đại vào sản xuất.",
+        wrong: [
+          "Thiếu hụt nghiêm trọng nguồn tài nguyên thiên nhiên và đất canh tác.",
+          "Bị các nước tư bản phương Tây bao vây, cô lập hoàn toàn về quân sự.",
+          "Dân số giảm sút nhanh chóng do hậu quả của các cuộc xung đột khu vực."
+        ],
+        explanation: "Thành tựu của cách mạng khoa học - công nghệ hiện đại không được áp dụng kịp thời vào sản xuất làm năng suất lao động suy giảm, kinh tế trì trệ kéo dài."
+      },
+      {
+        id: "A14",
+        source: "Phần A - Dự đoán 14",
+        question: "Việt Nam và Lào cùng bắt đầu thực hiện công cuộc đổi mới đất nước theo định hướng xã hội chủ nghĩa từ năm nào?",
+        correct: "Năm 1986.",
+        wrong: [
+          "Năm 1978.",
+          "Năm 1991.",
+          "Năm 1975."
+        ],
+        explanation: "Từ năm 1986, cả Việt Nam và Lào đều bắt đầu thực hiện đường lối đổi mới toàn diện đất nước theo định hướng xã hội chủ nghĩa."
+      },
+      {
+        id: "A15",
+        source: "Phần A - Dự đoán 15",
+        question: "Trong giai đoạn 1980 - 2017, tốc độ tăng trưởng GDP bình quân hàng năm của Trung Quốc đạt mức nào?",
+        correct: "9,5%, vượt xa mức trung bình thế giới là 2,9%.",
+        wrong: [
+          "5,5%, cao hơn mức trung bình thế giới là 2,9%.",
+          "12,5%, dẫn đầu tuyệt đối trên toàn cầu.",
+          "6,8%, tương đương mức trung bình của khu vực châu Á."
+        ],
+        explanation: "Giai đoạn 1980 - 2017, tăng trưởng GDP bình quân hàng năm của Trung Quốc đạt 9,5%, vượt xa mức trung bình thế giới (2,9%)."
+      },
+      {
+        id: "A16",
+        source: "Phần A - Dự đoán 16",
+        question: "Từ năm 2010, quy mô GDP của Trung Quốc vươn lên đứng vị trí thứ mấy trên thế giới?",
+        correct: "Thứ hai thế giới.",
+        wrong: [
+          "Thứ nhất thế giới.",
+          "Thứ ba thế giới.",
+          "Thứ tư thế giới."
+        ],
+        explanation: "Từ vị trí thứ 8 thế giới (thập kỉ 80), quy mô GDP của Trung Quốc đã vươn lên vị trí thứ hai thế giới từ năm 2010."
+      },
+      {
+        id: "A17",
+        source: "Phần A - Dự đoán 17",
+        question: "Thành tựu nổi bật của Trung Quốc trong lĩnh vực hàng không vũ trụ và định vị vệ tinh là gì?",
+        correct: "Phóng tàu Thần Châu vào không gian và xây dựng hệ thống định vị vệ tinh Bắc Đẩu.",
+        wrong: [
+          "Phóng tàu Phương Đông và xây dựng hệ thống định vị toàn cầu GPS.",
+          "Đưa người đầu tiên đặt chân lên Mặt Trăng và xây dựng trạm vũ trụ Mir.",
+          "Phóng vệ tinh Sputnik và phát triển hệ thống định vị GLONASS."
+        ],
+        explanation: "Trung Quốc đạt thành tựu lớn về khoa học - công nghệ: phóng tàu Thần Châu vào không gian và xây dựng hệ thống định vị vệ tinh Bắc Đẩu."
+      },
+      {
+        id: "A18",
+        source: "Phần A - Dự đoán 18",
+        question: "Từ năm 1991 đến nay, khó khăn lớn nhất từ bên ngoài mà Cu-ba phải đối mặt trong quá trình xây dựng chủ nghĩa xã hội là gì?",
+        correct: "Lệnh cấm vận kéo dài của Mỹ và phương Tây.",
+        wrong: [
+          "Sự can thiệp quân sự trực tiếp từ các nước láng giềng Mỹ La-tinh.",
+          "Thiên tai động đất và sóng thần xảy ra liên miên.",
+          "Sự cạnh tranh thương mại gay gắt từ các nước Đông Âu."
+        ],
+        explanation: "Từ năm 1991 đến nay, Cu-ba vẫn đối mặt với nhiều khó khăn, đặc biệt là lệnh cấm vận kéo dài của Mỹ và phương Tây, nhưng vẫn kiên định con đường CNXH."
+      }
+    ];
+
+    /* ==========================================================================
+       3. UTILITIES (FISHER-YATES SHUFFLE, TOAST)
+       ========================================================================== */
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function prepareQuizItems(rawList, shuffleOrder = false) {
+      const list = shuffleOrder ? fisherYatesShuffle(rawList) : [...rawList];
+      return list.map(q => {
+        const rawOptions = [
+          { text: q.correct, isCorrect: true },
+          ...q.wrong.map(w => ({ text: w, isCorrect: false }))
+        ];
+        return {
+          ...q,
+          options: fisherYatesShuffle(rawOptions),
+          selectedIndex: null // null = unanswered
+        };
+      });
+    }
+
+    function generateMockExam() {
+      const pickB = fisherYatesShuffle(PART_B_QUESTIONS).slice(0, 5);
+      const pickA = fisherYatesShuffle(PART_A_QUESTIONS).slice(0, 5);
+      return prepareQuizItems([...pickB, ...pickA], true);
+    }
+
+    /* ==========================================================================
+       4. APPLICATION STATE
+       ========================================================================== */
+    const state = {
+      activeTab: "knowledge",
+      filter: "all",
+      quizzes: {
+        partB: prepareQuizItems(PART_B_QUESTIONS, false),
+        partA: prepareQuizItems(PART_A_QUESTIONS, false),
+        mock: generateMockExam()
+      }
+    };
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    /* ==========================================================================
+       5. RENDER FUNCTIONS
+       ========================================================================== */
+    function renderKnowledge() {
+      document.getElementById("view-knowledge").innerHTML = KNOWLEDGE_HTML;
+      document.getElementById("modalKnowledgeBody").innerHTML = KNOWLEDGE_HTML;
+    }
+
+    function updateTabVisibility() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
+      });
+
+      const isKnowledge = state.activeTab === "knowledge";
+      document.getElementById("view-knowledge").style.display = isKnowledge ? "block" : "none";
+      document.getElementById("view-quiz").style.display = isKnowledge ? "none" : "block";
+
+      if (!isKnowledge) {
+        document.getElementById("btnNewMock").style.display =
+          state.activeTab === "mock" ? "inline-flex" : "none";
+        renderQuiz();
+      }
+    }
+
+    function renderStats(items) {
+      const total = items.length;
+      let correct = 0;
+      let wrong = 0;
+
+      items.forEach(item => {
+        if (item.selectedIndex !== null) {
+          if (item.options[item.selectedIndex].isCorrect) correct++;
+          else wrong++;
+        }
+      });
+
+      const answered = correct + wrong;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+      document.getElementById("statsBadges").innerHTML = `
+        <span class="badge badge-total">📋 Tổng: ${answered}/${total}</span>
+        <span class="badge badge-correct">✅ Đúng: ${correct}</span>
+        <span class="badge badge-wrong">❌ Sai: ${wrong}</span>
+      `;
+
+      const scoreBadge = document.getElementById("scoreBadge");
+      if (state.activeTab === "mock") {
+        scoreBadge.style.display = "inline-flex";
+        scoreBadge.textContent = `🏆 Điểm thi thử: ${correct}/10`;
+      } else {
+        scoreBadge.style.display = "none";
+      }
+
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function renderQuiz() {
+      const items = state.quizzes[state.activeTab];
+      renderStats(items);
+
+      // Update filter buttons
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      const listEl = document.getElementById("quizList");
+      const filtered = items
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => {
+          if (state.filter === "unanswered") return item.selectedIndex === null;
+          if (state.filter === "wrong") {
+            return item.selectedIndex !== null && !item.options[item.selectedIndex].isCorrect;
+          }
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        const msg =
+          state.filter === "wrong"
+            ? "🎉 Tuyệt vời! Bạn chưa có câu làm sai nào trong mục này."
+            : "🎉 Bạn đã hoàn thành tất cả các câu hỏi trong mục này!";
+        listEl.innerHTML = `<div class="empty-state">${msg}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(({ item, idx }) => {
+        const isAnswered = item.selectedIndex !== null;
+        const correctIdx = item.options.findIndex(o => o.isCorrect);
+        const correctLetter = LETTERS[correctIdx];
+        const isUserCorrect = isAnswered && item.options[item.selectedIndex].isCorrect;
+
+        const optionsHtml = item.options.map((opt, optIdx) => {
+          let cls = "opt-btn";
+          if (isAnswered) {
+            if (opt.isCorrect) cls += " correct";
+            else if (optIdx === item.selectedIndex) cls += " wrong";
+          }
+          return `
+            <button
+              class="${cls}"
+              data-qidx="${idx}"
+              data-oidx="${optIdx}"
+              ${isAnswered ? "disabled" : ""}
+            >
+              <span class="opt-letter">${LETTERS[optIdx]}</span>
+              <span>${opt.text}</span>
+            </button>
+          `;
+        }).join("");
+
+        const explanationHtml = isAnswered ? `
+          <div class="explanation ${isUserCorrect ? "exp-correct" : "exp-wrong"}">
+            <strong>${isUserCorrect ? "✅ Chính xác!" : "❌ Chưa chính xác!"} Đáp án đúng là ${correctLetter}.</strong><br/>
+            💡 <em>Giải thích:</em> ${item.explanation}
+          </div>
+        ` : "";
+
+        return `
+          <article class="q-card">
+            <div class="q-header">
+              <span class="q-num">Câu ${idx + 1}</span>
+              <span class="q-tag">${item.source}</span>
+            </div>
+            <p class="q-text">${item.question}</p>
+            <div class="options-grid">${optionsHtml}</div>
+            ${explanationHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* ==========================================================================
+       6. EVENT LISTENERS
+       ========================================================================== */
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeTab = btn.dataset.tab;
+        state.filter = "all";
+        updateTabVisibility();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // Option selection (event delegation)
+    document.getElementById("quizList").addEventListener("click", e => {
+      const btn = e.target.closest(".opt-btn");
+      if (!btn || btn.disabled) return;
+      const qIdx = Number(btn.dataset.qidx);
+      const oIdx = Number(btn.dataset.oidx);
+      const items = state.quizzes[state.activeTab];
+      if (items[qIdx].selectedIndex !== null) return;
+      items[qIdx].selectedIndex = oIdx;
+      renderQuiz();
+    });
+
+    // Filter buttons
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        renderQuiz();
+      });
+    });
+
+    // Shuffle current quiz & options
+    document.getElementById("btnShuffle").addEventListener("click", () => {
+      const tab = state.activeTab;
+      if (tab === "partB") {
+        state.quizzes.partB = prepareQuizItems(PART_B_QUESTIONS, true);
+      } else if (tab === "partA") {
+        state.quizzes.partA = prepareQuizItems(PART_A_QUESTIONS, true);
+      } else if (tab === "mock") {
+        state.quizzes.mock = prepareQuizItems(state.quizzes.mock, true);
+      }
+      state.filter = "all";
+      renderQuiz();
+      showToast("🔀 Đã trộn lại thứ tự câu hỏi và 4 đáp án!");
+    });
+
+    // Reset current quiz answers
+    document.getElementById("btnReset").addEventListener("click", () => {
+      const items = state.quizzes[state.activeTab];
+      items.forEach(q => { q.selectedIndex = null; });
+      state.filter = "all";
+      renderQuiz();
+      showToast("🔄 Đã làm mới kết quả bài làm!");
+    });
+
+    // Generate new 10-question mock exam
+    document.getElementById("btnNewMock").addEventListener("click", () => {
+      state.quizzes.mock = generateMockExam();
+      state.filter = "all";
+      renderQuiz();
+      showToast("✨ Đã tạo đề thi thử 10 câu mới (5đ Phần B + 5đ Phần A)!");
+    });
+
+    // Quick Knowledge Modal
+    const modal = document.getElementById("knowledgeModal");
+    document.getElementById("btnQuickKnowledge").addEventListener("click", () => {
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    });
+    document.getElementById("btnCloseModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    // Light / Dark Mode Toggle
+    const btnTheme = document.getElementById("btnTheme");
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      btnTheme.textContent = theme === "dark" ? "☀️" : "🌙";
+      try { localStorage.setItem("ls11_theme", theme); } catch (_) {}
+    }
+
+    const savedTheme = (() => {
+      try { return localStorage.getItem("ls11_theme"); } catch (_) { return null; }
+    })();
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+    btnTheme.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // Auto-hide top bar on scroll down, show on scroll up
+    let lastScrollY = window.scrollY;
+    const topbar = document.getElementById("topbar");
+    window.addEventListener("scroll", () => {
+      const currentY = window.scrollY;
+      if (currentY > 80 && currentY > lastScrollY) {
+        topbar.classList.add("hidden");
+      } else {
+        topbar.classList.remove("hidden");
+      }
+      lastScrollY = currentY;
+    }, { passive: true });
+
+    /* ==========================================================================
+       7. INITIALIZATION
+       ========================================================================== */
+    renderKnowledge();
+    updateTabVisibility();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2895 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Tiếng Anh 11 – Global Success (ASEAN, Global Warming &amp; Listening Unit 4)</title>
+  <style>
+    /* =========================================================
+       CSS CUSTOM PROPERTIES (LIGHT & DARK THEME)
+       ========================================================= */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --surface-hover: #eef2ff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+
+      --hl-bg: #fef08a;
+      --hl-text: #713f12;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: 0.18s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --surface-hover: #263348;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-light: #94a3b8;
+      --border: #263244;
+      --border-strong: #334155;
+
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-border: rgba(129, 140, 248, 0.4);
+
+      --success: #4ade80;
+      --success-bg: #052e16;
+      --success-border: rgba(74, 222, 128, 0.45);
+
+      --danger: #f87171;
+      --danger-bg: #450a0a;
+      --danger-border: rgba(248, 113, 113, 0.45);
+
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.15);
+      --warning-border: rgba(251, 191, 36, 0.4);
+
+      --hl-bg: rgba(250, 204, 21, 0.28);
+      --hl-text: #fef08a;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.5);
+    }
+
+    /* =========================================================
+       BASE & RESET
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       MOBILE STICKY TOP BAR (< 900px)
+       ========================================================= */
+    .mobile-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mobile-topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .mobile-brand {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mobile-score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .mobile-actions-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .mobile-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 14px 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .mobile-tabs::-webkit-scrollbar,
+    .mobile-actions-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* =========================================================
+       MAIN LAYOUT (DESKTOP >= 900px / MOBILE < 900px)
+       ========================================================= */
+    .app-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .sidebar {
+      display: none;
+    }
+
+    .main-content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 900px) {
+      .mobile-topbar,
+      .mobile-tabs {
+        display: none;
+      }
+
+      .app-container {
+        display: grid;
+        grid-template-columns: 310px minmax(0, 1fr);
+        gap: 24px;
+        padding: 24px 20px 56px;
+        align-items: start;
+      }
+
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        position: sticky;
+        top: 20px;
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+        padding-right: 2px;
+      }
+    }
+
+    /* =========================================================
+       CARDS & SIDEBAR WIDGETS
+       ========================================================= */
+    .sidebar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .section-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-light);
+      margin: 0 0 10px;
+    }
+
+    /* =========================================================
+       TABS & BUTTONS (MIN 44PX TOUCH TARGETS)
+       ========================================================= */
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-align: left;
+      transition: all var(--transition);
+      margin-bottom: 8px;
+    }
+
+    .tab-btn:last-child {
+      margin-bottom: 0;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary-border);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
+    }
+
+    .tab-badge {
+      font-size: 0.76rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-left: 6px;
+    }
+
+    .tab-btn.active .tab-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .mobile-tab-btn {
+      flex-shrink: 0;
+      min-height: 44px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .mobile-tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary-border);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .control-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      padding: 6px 2px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       PROGRESS & SCORE
+       ========================================================= */
+    .score-summary {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .score-big {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .score-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-hover);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #10b981);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* =========================================================
+       FILTER PILLS & QUESTION NAVIGATOR PALETTE
+       ========================================================= */
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .filter-btn {
+      min-height: 38px;
+      padding: 5px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: all var(--transition);
+    }
+
+    .filter-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .palette-item {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .palette-item:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .palette-item.correct {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .palette-item.wrong {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    /* =========================================================
+       HEADER & BANNERS
+       ========================================================= */
+    .quiz-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-header h1 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .quiz-header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .celebration-banner {
+      background: linear-gradient(135deg, var(--primary-soft), var(--success-bg));
+      border: 1px solid var(--success-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .celebration-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: var(--text);
+    }
+
+    .celebration-sub {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* =========================================================
+       OFFICIAL LISTENING AUDIO PLAYER & BILINGUAL TRANSCRIPT
+       ========================================================= */
+    .audio-card {
+      background: var(--surface);
+      border: 1.5px solid var(--primary-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .audio-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .audio-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .audio-status {
+      font-size: 0.88rem;
+      color: var(--primary);
+      font-weight: 700;
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    .speed-btn {
+      min-height: 44px;
+      padding: 0 11px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      transition: all var(--transition);
+    }
+
+    .speed-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .transcript-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .speech-fallback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: var(--warning);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .transcript-box {
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    .transcript-hint {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      font-style: italic;
+    }
+
+    .transcript-line {
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .transcript-line:hover {
+      background: var(--surface-hover);
+    }
+
+    .transcript-line.speaking {
+      background: var(--primary-soft);
+      border-left-color: var(--primary);
+    }
+
+    .transcript-speaker {
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .transcript-speaker.phong {
+      color: #0284c7;
+    }
+
+    [data-theme="dark"] .transcript-speaker.phong {
+      color: #38bdf8;
+    }
+
+    .transcript-vi {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .kw-hl {
+      background: var(--hl-bg);
+      color: var(--hl-text);
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       SECTION HEADERS & READING PASSAGES
+       ========================================================= */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-header {
+      padding: 12px 16px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+    }
+
+    .section-header h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .section-header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .passage-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .passage-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 10px;
+    }
+
+    .passage-box p {
+      margin: 0 0 12px;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .passage-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* =========================================================
+       QUESTION CARDS
+       ========================================================= */
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition);
+      scroll-margin-top: 96px;
+    }
+
+    .question-card.state-correct {
+      border-color: var(--success-border);
+    }
+
+    .question-card.state-wrong {
+      border-color: var(--danger-border);
+    }
+
+    .q-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.86rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .q-text {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .prompt-block {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      white-space: pre-line;
+      color: var(--text);
+    }
+
+    /* =========================================================
+       MCQ OPTIONS & TRUE/FALSE BUTTONS
+       ========================================================= */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 700px) {
+      .options-grid.two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      text-align: left;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      transition: all var(--transition);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .option-btn.opt-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .option-btn.opt-correct .opt-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.opt-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .option-btn.opt-wrong .opt-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    /* Stacked T/F on small mobile for thumb comfort, side-by-side on wider */
+    .tf-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .tf-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tf-btn {
+      min-height: 48px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: all var(--transition);
+    }
+
+    .tf-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .tf-btn.opt-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .tf-btn.opt-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    /* =========================================================
+       ESSAY / REWRITE INPUT
+       ========================================================= */
+    .rewrite-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rewrite-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rewrite-prefix {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+
+    .rewrite-input {
+      flex: 1;
+      min-width: 220px;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 16px;
+      transition: border-color var(--transition);
+    }
+
+    .rewrite-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .rewrite-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* =========================================================
+       HIGH-CONTRAST CRISP EXPLANATION BOXES
+       ========================================================= */
+    .feedback-box {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-left: 5px solid var(--primary);
+      color: #0f172a;
+      font-size: 15.5px;
+      line-height: 1.65;
+      box-shadow: var(--shadow-sm);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-box.correct {
+      background: #f0fdf4;
+      border-color: #86efac;
+      border-left: 5px solid #15803d;
+    }
+
+    .feedback-box.wrong {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      border-left: 5px solid #b91c1c;
+    }
+
+    [data-theme="dark"] .feedback-box {
+      background: #1e293b;
+      color: #f8fafc;
+      border-color: #334155;
+    }
+
+    [data-theme="dark"] .feedback-box.correct {
+      background: #052e16;
+      border-color: rgba(74, 222, 128, 0.4);
+      border-left: 5px solid #4ade80;
+    }
+
+    [data-theme="dark"] .feedback-box.wrong {
+      background: #450a0a;
+      border-color: rgba(248, 113, 113, 0.45);
+      border-left: 5px solid #f87171;
+    }
+
+    .feedback-status {
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+    }
+
+    [data-theme="dark"] .feedback-status {
+      border-bottom-color: rgba(248, 250, 252, 0.15);
+    }
+
+    .feedback-box.correct .feedback-status {
+      color: #14532d;
+    }
+
+    .feedback-box.wrong .feedback-status {
+      color: #991b1b;
+    }
+
+    [data-theme="dark"] .feedback-box.correct .feedback-status {
+      color: #4ade80;
+    }
+
+    [data-theme="dark"] .feedback-box.wrong .feedback-status {
+      color: #fca5a5;
+    }
+
+    .exp-section {
+      margin-bottom: 12px;
+    }
+
+    .exp-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-label {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 15.5px;
+      margin-bottom: 5px;
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    .exp-label-trans {
+      color: #0c4a6e;
+      background: #e0f2fe;
+    }
+
+    [data-theme="dark"] .exp-label-trans {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    .exp-label-correct {
+      color: #14532d;
+      background: #dcfce7;
+    }
+
+    [data-theme="dark"] .exp-label-correct {
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.2);
+    }
+
+    .exp-label-wrong {
+      color: #7f1d1d;
+      background: #fee2e2;
+    }
+
+    [data-theme="dark"] .exp-label-wrong {
+      color: #fca5a5;
+      background: rgba(248, 113, 113, 0.22);
+    }
+
+    .exp-label-trap {
+      color: #92400e;
+      background: #fef3c7;
+    }
+
+    [data-theme="dark"] .exp-label-trap {
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.2);
+    }
+
+    .exp-text {
+      color: #0f172a;
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+
+    [data-theme="dark"] .exp-text {
+      color: #f8fafc;
+    }
+
+    .exp-wrong-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exp-wrong-list li {
+      color: #0f172a;
+      font-size: 15.5px;
+      line-height: 1.62;
+    }
+
+    [data-theme="dark"] .exp-wrong-list li {
+      color: #f8fafc;
+    }
+
+    .wrong-opt-tag {
+      font-weight: 800;
+      color: #991b1b;
+    }
+
+    [data-theme="dark"] .wrong-opt-tag {
+      color: #fca5a5;
+    }
+
+    .feedback-model {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 8px 0 12px;
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 15.5px;
+    }
+
+    [data-theme="dark"] .feedback-model {
+      background: rgba(15, 23, 42, 0.75);
+      border-color: #475569;
+      color: #f8fafc;
+    }
+
+    .diag-alert {
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #78350f;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 8px 0 12px;
+      font-weight: 700;
+      font-size: 15.5px;
+      line-height: 1.55;
+    }
+
+    [data-theme="dark"] .diag-alert {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: #fbbf24;
+      color: #fef3c7;
+    }
+
+    .empty-filter {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       MOBILE STICKY TOP BAR (< 900px)
+       ========================================================= -->
+  <header class="mobile-topbar">
+    <div class="mobile-topbar-row">
+      <div class="mobile-brand">📘 Tiếng Anh 11 – Global Success</div>
+      <div class="mobile-score-pill" id="mobileScorePill">0 / 24</div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="mobileProgressFill"></div>
+    </div>
+    <div class="mobile-actions-row">
+      <button type="button" class="btn btn-sm" id="mobileShuffleBtn">🔀 Trộn lại đề</button>
+      <button type="button" class="btn btn-sm" id="mobileResetBtn">🔄 Làm lại</button>
+      <button type="button" class="btn btn-sm" id="mobileThemeBtn">🌙 Tối</button>
+    </div>
+  </header>
+
+  <nav class="mobile-tabs" id="mobileTabs" aria-label="Chọn bộ đề ôn tập"></nav>
+
+  <!-- =========================================================
+       MAIN TWO-COLUMN APP CONTAINER
+       ========================================================= -->
+  <div class="app-container">
+
+    <!-- DESKTOP STICKY SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <h2 class="brand-title">📘 Tiếng Anh 11 – Global Success</h2>
+        <p class="brand-sub">ASEAN, Global Warming &amp; Listening Unit 4</p>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="section-label">Chọn bộ đề</div>
+        <div id="desktopTabs"></div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="section-label">Tiến độ &amp; Điểm số</div>
+        <div class="score-summary">
+          <span class="score-big" id="desktopScoreBig">0 / 24</span>
+          <span class="score-meta" id="desktopAnsweredMeta">Đã làm: 0/24</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="desktopProgressFill"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="section-label">Bộ lọc &amp; Bảng câu hỏi</div>
+        <div class="filter-row" id="desktopFilters">
+          <button type="button" class="filter-btn active" data-filter="all">Tất cả</button>
+          <button type="button" class="filter-btn" data-filter="unanswered">Chưa làm</button>
+          <button type="button" class="filter-btn" data-filter="wrong">Làm sai</button>
+        </div>
+        <div class="palette-grid" id="questionPalette"></div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="section-label">Điều khiển</div>
+        <div class="control-stack">
+          <label class="toggle-row">
+            <input type="checkbox" id="shuffleOrderToggle" />
+            <span>Trộn cả thứ tự câu độc lập</span>
+          </label>
+          <button type="button" class="btn btn-primary btn-block" id="desktopShuffleBtn">🔀 Trộn lại đề &amp; đáp án</button>
+          <button type="button" class="btn btn-block" id="desktopResetBtn">🔄 Làm lại tab này</button>
+          <button type="button" class="btn btn-block" id="desktopThemeBtn">🌙 Chuyển chế độ Tối</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content" id="mainContent"></main>
+
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         EXACT OFFICIAL LISTENING TRANSCRIPT (11 LINES VERBATIM)
+         UNIT 4: ASEAN AND VIET NAM (E11 - LISTENING)
+         ========================================================= */
+      const OFFICIAL_TRANSCRIPT = [
+        {
+          speaker: "Lan",
+          en: "Hi Phong. Did you hear the news? A group of foreign students are coming to visit our school. I wonder if their visit is part of the ASEAN School Tour Programme that our teacher mentioned yesterday.",
+          vi: "Chào Phong. Bạn đã nghe những tin tức chưa? Một nhóm sinh viên nước ngoài đang đến thăm trường của chúng ta. Tớ tự hỏi liệu chuyến thăm của họ có phải là một phần của Chương trình Tham quan Trường học ASEAN mà giáo viên của chúng ta đã đề cập ngày hôm qua hay không.",
+          highlights: ["A group of foreign students are coming to visit our school", "yesterday"]
+        },
+        {
+          speaker: "Phong",
+          en: "Yes, it is. I'm working with other members of the school's Youth Union to prepare a special event to welcome them.",
+          vi: "Đúng rồi. Tớ đang làm việc với các thành viên khác trong Đoàn thanh niên của trường để chuẩn bị một sự kiện đặc biệt để chào đón họ.",
+          highlights: ["working with other members of the school's Youth Union"]
+        },
+        {
+          speaker: "Lan",
+          en: "When are they coming?",
+          vi: "Khi nào họ đến?",
+          highlights: []
+        },
+        {
+          speaker: "Phong",
+          en: "On 5th of May. They'll spend one day at our school during their five-day tour in Viet Nam. After that, they'll go to Indonesia.",
+          vi: "Vào ngày 5 tháng 5. Họ sẽ dành một ngày tại trường chúng ta trong chuyến du lịch năm ngày của họ tại Việt Nam. Sau đó, họ sẽ đến Indonesia.",
+          highlights: ["On 5th of May", "one day at our school", "five-day tour in Viet Nam", "go to Indonesia"]
+        },
+        {
+          speaker: "Lan",
+          en: "How many students are there in the group?",
+          vi: "Có bao nhiêu học sinh trong nhóm?",
+          highlights: []
+        },
+        {
+          speaker: "Phong",
+          en: "As far as I know, there'll be about thirteen students from Korea, and other ASEAN countries. This will definitely be a great opportunity for us to make friends with them, and learn about their culture.",
+          vi: "Theo như tớ biết, sẽ có khoảng 13 sinh viên đến từ Hàn Quốc và các nước ASEAN khác. Đây chắc chắn sẽ là một cơ hội tuyệt vời để chúng ta kết bạn với họ, và tìm hiểu về văn hóa của họ.",
+          highlights: ["about thirteen students from Korea, and other ASEAN countries"]
+        },
+        {
+          speaker: "Lan",
+          en: "Exactly. It's also a great way for us to learn more about Korea and ASEAN members.",
+          vi: "Chính xác. Đó cũng là một cách tuyệt vời để chúng ta tìm hiểu thêm về Hàn Quốc và các thành viên ASEAN.",
+          highlights: ["Korea and ASEAN members"]
+        },
+        {
+          speaker: "Phong",
+          en: "We also plan on having discussions about how young people in the region can help build an ASEAN community.",
+          vi: "Chúng ta cũng có kế hoạch thảo luận về cách những người trẻ tuổi trong khu vực có thể giúp xây dựng một cộng đồng ASEAN.",
+          highlights: ["ASEAN community"]
+        },
+        {
+          speaker: "Lan",
+          en: "I have a suggestion. Why don't you ask all students from our school to come up with ideas for activities during the group's visit? This way, everyone will be keener to take part in the event.",
+          vi: "Tớ có một đề nghị. Tại sao bạn không yêu cầu tất cả học sinh từ trường của chúng ta đưa ra ý tưởng cho các hoạt động trong chuyến thăm của nhóm? Bằng cách này, mọi người sẽ hào hứng tham gia sự kiện hơn.",
+          highlights: ["ideas for activities"]
+        },
+        {
+          speaker: "Phong",
+          en: "Sound great, Lan. I'll post a call for ideas on our Youth Union webpage. I hope many students will be interested in contributing to the event.",
+          vi: "Nghe hay đấy, Lan. Tớ sẽ đăng lời kêu gọi ý kiến trên trang web của Đoàn Thanh niên. Tớ hy vọng nhiều sinh viên sẽ quan tâm đóng góp cho sự kiện này.",
+          highlights: ["Sound great, Lan", "Youth Union webpage"]
+        },
+        {
+          speaker: "Lan",
+          en: "OK, I'll look out for the post. I already have some ideas for activities.",
+          vi: "OK, tớ sẽ trông chờ bài đăng. Tớ đã có một số ý tưởng cho các hoạt động rồi đấy.",
+          highlights: ["already have some ideas for activities"]
+        }
+      ];
+
+      /* =========================================================
+         QUIZ DATA DEFINITION (TAB 1, TAB 2, TAB 3)
+         ========================================================= */
+      const QUIZ_TABS = [
+        /* ==================== TAB 1: ĐỀ TỔNG HỢP ==================== */
+        {
+          id: "tab1",
+          shortTitle: "Đề Tổng Hợp",
+          fullTitle: "Đề Tổng Hợp – ASEAN & Global Warming",
+          subtitle: "20 câu Trắc nghiệm (Trọng âm, Từ vựng – Ngữ pháp, Sắp xếp, Đọc điền, Đọc hiểu) + 4 câu Tự luận viết lại câu.",
+          badge: "24 câu",
+          hasListening: false,
+          sections: [
+            {
+              id: "t1-s1",
+              title: "Phần I: Stress (Trọng âm)",
+              instruction: "Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of primary stress.",
+              shuffleable: true,
+              questions: [
+                {
+                  id: "q1",
+                  label: "1",
+                  type: "mcq",
+                  text: "Choose the word that differs from the other three in the position of primary stress:",
+                  translation: "Chọn từ có vị trí trọng âm chính khác với ba từ còn lại.",
+                  options: [
+                    { text: "propose", isCorrect: true, reason: "Động từ 2 âm tiết /prəˈpəʊz/ (đề xuất) — nhấn âm tiết thứ 2. Khác với 3 danh từ còn lại đều nhấn âm 1." },
+                    { text: "methane", isCorrect: false, reason: "Danh từ 2 âm tiết /ˈmiːθeɪn/ (khí mê-tan) — nhấn âm tiết thứ 1." },
+                    { text: "climate", isCorrect: false, reason: "Danh từ 2 âm tiết /ˈklaɪmət/ (khí hậu) — nhấn âm tiết thứ 1." },
+                    { text: "issue", isCorrect: false, reason: "Danh từ 2 âm tiết /ˈɪʃuː/ (vấn đề) — nhấn âm tiết thứ 1." }
+                  ]
+                },
+                {
+                  id: "q2",
+                  label: "2",
+                  type: "mcq",
+                  text: "Choose the word that differs from the other three in the position of primary stress:",
+                  translation: "Chọn từ có vị trí trọng âm chính khác với ba từ còn lại.",
+                  options: [
+                    { text: "volunteer", isCorrect: true, reason: "Danh/động từ 3 âm tiết có đuôi -eer /ˌvɒlənˈtɪə(r)/ (tình nguyện viên) — nhấn âm tiết thứ 3. Khác với 3 từ còn lại nhấn âm 1." },
+                    { text: "energy", isCorrect: false, reason: "Danh từ 3 âm tiết /ˈenədʒi/ (năng lượng) — nhấn âm tiết thứ 1." },
+                    { text: "festival", isCorrect: false, reason: "Danh từ 3 âm tiết /ˈfestɪvl/ (lễ hội) — nhấn âm tiết thứ 1." },
+                    { text: "resident", isCorrect: false, reason: "Danh từ 3 âm tiết /ˈrezɪdənt/ (cư dân) — nhấn âm tiết thứ 1." }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "t1-s2",
+              title: "Phần II: Vocabulary & Grammar (Từ vựng & Ngữ pháp)",
+              instruction: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+              shuffleable: true,
+              questions: [
+                {
+                  id: "q3",
+                  label: "3",
+                  type: "mcq",
+                  text: "Student exchange programmes help build closer ________ and mutual respect among ASEAN member countries.",
+                  translation: "Các chương trình trao đổi học sinh giúp xây dựng mối quan hệ gần gũi hơn và sự tôn trọng lẫn nhau giữa các nước thành viên ASEAN.",
+                  options: [
+                    { text: "relations", isCorrect: true, reason: "Danh từ 'mối quan hệ'; cụm collocation chuẩn: 'build closer relations' = xây dựng mối quan hệ gắn kết hơn." },
+                    { text: "emissions", isCorrect: false, reason: "Khí thải — không hợp ngữ cảnh trao đổi học sinh." },
+                    { text: "consequences", isCorrect: false, reason: "Hậu quả — mang nghĩa tiêu cực, không đi với 'build closer'." },
+                    { text: "stoves", isCorrect: false, reason: "Bếp lò — hoàn toàn sai nghĩa; cẩn thận đừng nhầm khi đọc lướt!" }
+                  ]
+                },
+                {
+                  id: "q4",
+                  label: "4",
+                  type: "mcq",
+                  text: "Solar and wind energy are key ________ sources that help decrease greenhouse gas emissions.",
+                  translation: "Năng lượng mặt trời và gió là những nguồn năng lượng tái tạo chủ chốt giúp giảm phát thải khí nhà kính.",
+                  options: [
+                    { text: "renewable", isCorrect: true, reason: "Tính từ 'có thể tái tạo'; cụm 'renewable sources' = các nguồn năng lượng tái tạo." },
+                    { text: "solid", isCorrect: false, reason: "Thể rắn — thường đi với 'solid fuels' như than đá, củi gây ô nhiễm." },
+                    { text: "current", isCorrect: false, reason: "Hiện tại — không diễn tả đặc tính xanh của năng lượng mặt trời/gió." },
+                    { text: "eye-opening", isCorrect: false, reason: "Mở mang tầm mắt — dùng cho trải nghiệm, không dùng cho nguồn năng lượng." }
+                  ]
+                },
+                {
+                  id: "q5",
+                  label: "5",
+                  type: "mcq",
+                  text: "A ________ is a person chosen to speak or act for a group, organisation, or country at an event.",
+                  translation: "Người đại diện là người được chọn để phát biểu hoặc hành động thay mặt cho một nhóm, tổ chức hoặc quốc gia tại một sự kiện.",
+                  options: [
+                    { text: "representative", isCorrect: true, reason: "Danh từ 'người đại diện' — khớp hoàn toàn với định nghĩa 'chosen to speak or act for...'." },
+                    { text: "volunteer", isCorrect: false, reason: "Tình nguyện viên — người làm việc tự nguyện không lương, không phải người được cử đi thay mặt." },
+                    { text: "methane", isCorrect: false, reason: "Khí mê-tan — danh từ chỉ vật/chất khí, không chỉ người." },
+                    { text: "consequence", isCorrect: false, reason: "Hậu quả — danh từ chỉ sự việc, không chỉ người." }
+                  ]
+                },
+                {
+                  id: "q6",
+                  label: "6",
+                  type: "mcq",
+                  text: "Governments should focus ________ cutting methane and carbon dioxide emissions to slow global warming.",
+                  translation: "Các chính phủ nên tập trung vào việc cắt giảm khí thải mê-tan và CO2 để làm chậm sự nóng lên toàn cầu.",
+                  options: [
+                    { text: "on", isCorrect: true, reason: "Cụm động từ cố định 'focus on + V-ing/N' = tập trung vào điều gì." },
+                    { text: "in", isCorrect: false, reason: "'focus' không đi với giới từ 'in'." },
+                    { text: "at", isCorrect: false, reason: "'focus' không đi với giới từ 'at'." },
+                    { text: "for", isCorrect: false, reason: "'focus' không đi với giới từ 'for'." }
+                  ]
+                },
+                {
+                  id: "q7",
+                  label: "7",
+                  type: "mcq",
+                  text: "If people keep on ________ forests to expand farmland, climate change will get worse.",
+                  translation: "Nếu con người tiếp tục chặt phá rừng để mở rộng đất nông nghiệp, biến đổi khí hậu sẽ trở nên tồi tệ hơn.",
+                  options: [
+                    { text: "cutting down", isCorrect: true, reason: "Cụm động từ 'cut down forests' = chặt phá rừng; sau 'keep on' dùng V-ing → 'cutting down'." },
+                    { text: "finding out", isCorrect: false, reason: "Tìm hiểu, phát hiện ra — sai nghĩa với 'forests'." },
+                    { text: "taking part in", isCorrect: false, reason: "Tham gia vào — dùng cho hoạt động/sự kiện, không đi với 'forests'." },
+                    { text: "referring to", isCorrect: false, reason: "Đề cập đến, nhắc đến — sai hoàn toàn về nghĩa." }
+                  ]
+                },
+                {
+                  id: "q8",
+                  label: "8",
+                  type: "mcq",
+                  text: "Pupils really enjoy ________ part in cultural exchange activities with friends from ASEAN nations.",
+                  translation: "Học sinh thực sự thích tham gia các hoạt động giao lưu văn hóa với bạn bè từ các quốc gia ASEAN.",
+                  options: [
+                    { text: "taking", isCorrect: true, reason: "Cấu trúc 'enjoy + V-ing' và cụm 'take part in' = tham gia." },
+                    { text: "take", isCorrect: false, reason: "Động từ nguyên mẫu không 'to', sai sau 'enjoy'." },
+                    { text: "to take", isCorrect: false, reason: "'to-V', sai vì 'enjoy' chỉ đi với danh động từ V-ing." },
+                    { text: "took", isCorrect: false, reason: "Động từ quá khứ đơn, sai cấu trúc sau 'enjoy'." }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "t1-s3",
+              title: "Phần III: Arrangement (Sắp xếp hội thoại / đoạn văn / thư)",
+              instruction: "Mark the letter A, B, C, or D to indicate the correct arrangement of the sentences to make a meaningful conversation/paragraph/letter.",
+              shuffleable: true,
+              questions: [
+                {
+                  id: "q9",
+                  label: "9",
+                  type: "mcq",
+                  text: "Choose the correct arrangement of the sentences:",
+                  promptBlock: "a. Bao: Yes, it is. Feel free to sit down.\nb. Ngan: Excuse me, is anyone sitting here?\nc. Ngan: Thanks a lot.",
+                  translation: "b. Ngân: Xin lỗi, có ai ngồi ở đây không? → a. Bảo: Vâng, cứ tự nhiên ngồi nhé. → c. Ngân: Cảm ơn nhiều.",
+                  options: [
+                    { text: "b – a – c", isCorrect: true, reason: "Ngân hỏi lịch sự xem ghế trống không (b) → Bảo đáp lại mời ngồi (a) → Ngân cảm ơn (c)." },
+                    { text: "a – b – c", isCorrect: false, reason: "Trả lời mời ngồi trước khi được hỏi là vô lý." },
+                    { text: "c – a – b", isCorrect: false, reason: "Cảm ơn mở đầu hội thoại không có ngữ cảnh." },
+                    { text: "b – c – a", isCorrect: false, reason: "Chưa nghe trả lời đã cảm ơn trước là ngược trình tự." }
+                  ]
+                },
+                {
+                  id: "q10",
+                  label: "10",
+                  type: "mcq",
+                  text: "Choose the correct arrangement of the sentences:",
+                  promptBlock: "a. Vinh: First, we should stop burning solid fuels like coal and wood for cooking.\nb. Huong: How can we cut down black carbon emissions at home?\nc. Vinh: We can also avoid burning trash or crop straw in open fires.\nd. Huong: What other steps can we take?\ne. Huong: Great suggestions! Small actions really help protect the environment.",
+                  translation: "b. Hương hỏi cách giảm cacbon đen tại nhà → a. Vinh nêu cách đầu tiên ('First...') → d. Hương hỏi thêm bước khác → c. Vinh bổ sung ('also...') → e. Hương khen gợi ý hay.",
+                  options: [
+                    { text: "b – a – d – c – e", isCorrect: true, reason: "Hương hỏi cách giảm cacbon đen (b) → Vinh nêu cách đầu tiên 'First...' (a) → Hương hỏi thêm cách khác 'What other steps...' (d) → Vinh bổ sung 'also...' (c) → Hương khen gợi ý hay kết thúc (e)." },
+                    { text: "b – a – c – d – e", isCorrect: false, reason: "Vinh nói 'also' (c) xong Hương mới hỏi 'What other steps' (d) mà không có câu trả lời tiếp theo." },
+                    { text: "a – b – d – c – e", isCorrect: false, reason: "Câu trả lời 'First...' (a) đứng trước câu hỏi (b)." },
+                    { text: "d – b – a – c – e", isCorrect: false, reason: "Mở đầu bằng 'What other steps' (d) khi chưa nêu bước đầu tiên nào." }
+                  ]
+                },
+                {
+                  id: "q11",
+                  label: "11",
+                  type: "mcq",
+                  text: "Choose the correct arrangement of the sentences:",
+                  promptBlock: "a. Taking part in regional youth programmes offers many advantages to students.\nb. Second, participants can develop teamwork, leadership, and speaking skills.\nc. First, ASEAN youth projects help young people learn about diverse cultures and customs.\nd. In brief, these experiences help prepare young people to become active regional citizens.\ne. Furthermore, they can build friendships with peers across Southeast Asia.",
+                  translation: "a. Câu chủ đề lợi ích chương trình thanh niên khu vực → c. Thứ nhất, hiểu văn hóa đa dạng → b. Thứ hai, phát triển kỹ năng → e. Hơn nữa, kết bạn khắp Đông Nam Á → d. Tóm lại, trở thành công dân khu vực năng động.",
+                  options: [
+                    { text: "a – c – b – e – d", isCorrect: true, reason: "Câu chủ đề (a) → Ý 1 'First' (c) → Ý 2 'Second' (b) → Ý bổ sung 'Furthermore' (e) → Câu kết 'In brief' (d)." },
+                    { text: "c – a – b – e – d", isCorrect: false, reason: "Đặt ý 'First' (c) trước câu chủ đề tổng quát (a)." },
+                    { text: "a – b – c – e – d", isCorrect: false, reason: "Đảo 'Second' (b) lên trước 'First' (c)." },
+                    { text: "a – c – e – b – d", isCorrect: false, reason: "Chèn 'Furthermore' (e) vào giữa cặp liệt kê 'First' (c) và 'Second' (b)." }
+                  ]
+                },
+                {
+                  id: "q12",
+                  label: "12",
+                  type: "mcq",
+                  text: "Choose the correct arrangement of the sentences:",
+                  promptBlock: "Dear Classmates,\na. At the event, we will plant trees, pick up litter, and share ways to save power.\nb. We are pleased to invite you to our school's Green Earth Day this Saturday morning.\nc. Please gather at the school gate at 7:30 a.m. and bring a refillable bottle.\nd. It is a good opportunity for everyone to take practical action against global warming.\ne. We hope to see you all there!\nWarm regards,",
+                  translation: "Mở thư mời dự Ngày Trái Đất Xanh (b) → Nêu ý nghĩa cơ hội hành động thiết thực (d) → Chi tiết hoạt động tại sự kiện (a) → Dặn dò giờ/địa điểm tập trung (c) → Hẹn gặp lại (e).",
+                  options: [
+                    { text: "b – d – a – c – e", isCorrect: true, reason: "Mở thư mời dự Ngày Trái Đất Xanh (b) → Nêu ý nghĩa của sự kiện đó 'It is a good opportunity...' (d) → Chi tiết hoạt động tại sự kiện 'At the event...' (a) → Hướng dẫn thời gian/địa điểm tập trung (c) → Lời hẹn gặp kết thư (e). Đại từ 'It' ở (d) nối trực tiếp ngay sau 'Green Earth Day' ở (b) nên mạch liên kết chặt nhất." },
+                    { text: "a – b – d – c – e", isCorrect: false, reason: "Kể hoạt động 'At the event' (a) trước khi giới thiệu đó là sự kiện gì (b)." },
+                    { text: "b – a – d – c – e", isCorrect: false, reason: "Dù đọc vẫn xuôi, nhưng câu (d) có 'It' thay cho tên sự kiện ở (b) bị tách ra xa sau liệt kê nhiều hành động ở (a); đáp án chuẩn liên kết là b – d – a – c – e." },
+                    { text: "b – a – c – d – e", isCorrect: false, reason: "Đưa hướng dẫn tập trung (c) lên trước phần nêu ý nghĩa sự kiện (d) làm đứt mạch kết thư." }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "t1-s4",
+              title: "Phần IV: Leaflet Cloze Reading (Đọc điền tờ rơi)",
+              instruction: "Read the following leaflet and mark the letter A, B, C, or D to indicate the option that best fits each of the numbered blanks.",
+              shuffleable: false,
+              passage: {
+                title: "DISCOVER FUTURE CITIES – SMART & GREEN LIVING!",
+                paragraphs: [
+                  "Future cities aim to tackle urban issues and raise living standards. Sensors and smart tools help traffic move <strong>(13) ________</strong> and conserve power. Green transit such as electric buses and trains lowers <strong>(14) ________</strong> emissions and air pollution. Every citizen can contribute by riding public transport, while <strong>(15) ________</strong> prefer cycling or walking in green areas. Let's build a cleaner future because healthy cities are vital <strong>(16) ________</strong> our well-being!"
+                ]
+              },
+              questions: [
+                {
+                  id: "q13",
+                  label: "13",
+                  type: "mcq",
+                  text: "Choose the best option for blank (13):",
+                  translation: "Cảm biến và các công cụ thông minh giúp giao thông di chuyển trơn tru và tiết kiệm điện năng.",
+                  options: [
+                    { text: "smoothly", isCorrect: true, reason: "Trạng từ bổ nghĩa cho động từ 'move' → 'move smoothly' = di chuyển trơn tru, thông suốt." },
+                    { text: "smooth", isCorrect: false, reason: "Tính từ, không bổ nghĩa trực tiếp cho động từ thường 'move'." },
+                    { text: "smoothness", isCorrect: false, reason: "Danh từ 'sự trơn tru', sai từ loại." },
+                    { text: "smoother", isCorrect: false, reason: "Tính từ so sánh hơn, không có cấu trúc so sánh và sai từ loại." }
+                  ]
+                },
+                {
+                  id: "q14",
+                  label: "14",
+                  type: "mcq",
+                  text: "Choose the best option for blank (14):",
+                  translation: "Giao thông xanh như xe buýt điện và tàu điện làm giảm lượng khí thải các-bon và ô nhiễm không khí.",
+                  options: [
+                    { text: "carbon", isCorrect: true, reason: "Cụm danh từ cố định 'carbon emissions' = lượng khí thải các-bon." },
+                    { text: "water", isCorrect: false, reason: "Nước — không ghép với 'emissions'." },
+                    { text: "noise", isCorrect: false, reason: "Tiếng ồn — thường đi với 'noise pollution', không dùng 'noise emissions'." },
+                    { text: "soil", isCorrect: false, reason: "Đất — không ghép với 'emissions'." }
+                  ]
+                },
+                {
+                  id: "q15",
+                  label: "15",
+                  type: "mcq",
+                  text: "Choose the best option for blank (15):",
+                  translation: "Mỗi công dân có thể đóng góp bằng cách đi phương tiện công cộng, trong khi những người khác thích đạp xe hoặc đi bộ ở khu vực xanh.",
+                  options: [
+                    { text: "others", isCorrect: true, reason: "Đại từ chỉ người số nhiều '= other citizens/people', làm chủ ngữ khớp với động từ số nhiều 'prefer'." },
+                    { text: "much", isCorrect: false, reason: "Dùng với danh từ không đếm được, không làm chủ ngữ đi với 'prefer' số nhiều." },
+                    { text: "little", isCorrect: false, reason: "Dùng với danh từ không đếm được, sai ngữ pháp." },
+                    { text: "every", isCorrect: false, reason: "Hạn định từ, bắt buộc có danh từ đếm được số ít đứng sau — không đứng một mình." }
+                  ]
+                },
+                {
+                  id: "q16",
+                  label: "16",
+                  type: "mcq",
+                  text: "Choose the best option for blank (16):",
+                  translation: "Hãy xây dựng một tương lai sạch hơn vì những thành phố lành mạnh rất thiết yếu cho sức khỏe và hạnh phúc của chúng ta!",
+                  options: [
+                    { text: "for", isCorrect: true, reason: "Cấu trúc tính từ cố định 'be vital for/to sth' = thiết yếu, sống còn đối với cái gì." },
+                    { text: "on", isCorrect: false, reason: "'vital' không đi với giới từ 'on'." },
+                    { text: "with", isCorrect: false, reason: "'vital' không đi với giới từ 'with'." },
+                    { text: "at", isCorrect: false, reason: "'vital' không đi với giới từ 'at'." }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "t1-s5",
+              title: "Phần V: Reading Comprehension (Đọc hiểu)",
+              instruction: "Read the following passage (adapted from Unit 4 – Reading, SGK trang 45–46) and choose the best answer to each of the questions.",
+              shuffleable: false,
+              passage: {
+                title: "THE ASEAN YOUTH VOLUNTEER PROGRAMME (AYVP)",
+                paragraphs: [
+                  "The ASEAN Youth Volunteer Programme (AYVP) is a dedicated platform that encourages youth volunteering and supports the development of the ASEAN community. Since its launch, AYVP has brought together young volunteers from all ASEAN member countries to work on community projects in areas such as education, environment, heritage preservation, and social enterprise.",
+                  "To be selected for the programme, applicants must be qualified for the specific themes of the year, have a good command of English, and show strong leadership potential. During the programme, volunteers receive training, exchange cultural traditions, and propose practical solutions to local issues. Many participants describe <strong><u>it</u></strong> as an eye-opening experience that helps them build lifelong friendships across Southeast Asia."
+                ]
+              },
+              questions: [
+                {
+                  id: "q17",
+                  label: "17",
+                  type: "mcq",
+                  text: "What is the passage mainly about?",
+                  translation: "Đoạn văn chủ yếu nói về điều gì?",
+                  options: [
+                    { text: "The goals, requirements, and benefits of the ASEAN Youth Volunteer Programme.", isCorrect: true, reason: "Đoạn 1 nói mục tiêu & dự án; Đoạn 2 nói yêu cầu tuyển chọn & lợi ích của AYVP — bao quát toàn bài." },
+                    { text: "How to apply for a job at an international bank in ASEAN.", isCorrect: false, reason: "Bài không hề nhắc đến ngân hàng hay xin việc." },
+                    { text: "Traditional dishes and festivals in Southeast Asian countries.", isCorrect: false, reason: "Không nhắc tới món ăn hay lễ hội truyền thống." },
+                    { text: "Environmental problems caused by burning fossil fuels.", isCorrect: false, reason: "Lạc đề sang Unit 5, không có trong bài đọc này." }
+                  ]
+                },
+                {
+                  id: "q18",
+                  label: "18",
+                  type: "mcq",
+                  text: "The word <strong>it</strong> in paragraph 2 refers to ________.",
+                  translation: "Từ 'it' ở đoạn 2 dùng để chỉ ________.",
+                  options: [
+                    { text: "the programme", isCorrect: true, reason: "Câu trước nói 'During the programme...' và câu tiếp 'Many participants describe it as an eye-opening experience...' → 'it' chỉ chương trình AYVP." },
+                    { text: "a good command of English", isCorrect: false, reason: "Khả năng tiếng Anh là yêu cầu đầu vào, không phải 'trải nghiệm mở mang tầm mắt'." },
+                    { text: "heritage preservation", isCorrect: false, reason: "Chỉ là một lĩnh vực nhỏ ở đoạn 1, không phải đối tượng của đoạn 2." },
+                    { text: "social enterprise", isCorrect: false, reason: "Cũng chỉ là một lĩnh vực nhỏ ở đoạn 1." }
+                  ]
+                },
+                {
+                  id: "q19",
+                  label: "19",
+                  type: "mcq",
+                  text: "Which of the following is TRUE according to the passage?",
+                  translation: "Điều nào sau đây là ĐÚNG theo đoạn văn?",
+                  options: [
+                    { text: "Applicants must have a good command of English to join AYVP.", isCorrect: true, reason: "Dẫn chứng đoạn 2: 'applicants must... have a good command of English'." },
+                    { text: "AYVP only accepts young volunteers from one ASEAN country.", isCorrect: false, reason: "Sai — đoạn 1 nói 'from ALL ASEAN member countries'." },
+                    { text: "Volunteers never receive any training during the programme.", isCorrect: false, reason: "Sai — đoạn 2 nói 'volunteers receive training'." },
+                    { text: "AYVP projects only focus on building roads and bridges.", isCorrect: false, reason: "Sai — bài nêu 4 lĩnh vực: education, environment, heritage preservation, social enterprise." }
+                  ]
+                },
+                {
+                  id: "q20",
+                  label: "20",
+                  type: "mcq",
+                  text: "Which of the following is NOT MENTIONED in the passage as an area of AYVP community projects?",
+                  translation: "Lĩnh vực nào sau đây KHÔNG ĐƯỢC NHẮC ĐẾN trong đoạn văn như một mảng dự án cộng đồng của AYVP?",
+                  options: [
+                    { text: "Space exploration", isCorrect: true, reason: "Khám phá vũ trụ không hề được nhắc tới trong đoạn 1." },
+                    { text: "Education", isCorrect: false, reason: "Có nhắc ở cuối đoạn 1: 'such as education...'." },
+                    { text: "Environment", isCorrect: false, reason: "Có nhắc ở cuối đoạn 1: '...environment...'." },
+                    { text: "Heritage preservation", isCorrect: false, reason: "Có nhắc ở cuối đoạn 1: '...heritage preservation...'." }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "t1-s6",
+              title: "Phần VI: TỰ LUẬN (Viết lại câu)",
+              instruction: "Rewrite the following sentences using gerunds or present/past participle clauses.",
+              shuffleable: false,
+              questions: [
+                {
+                  id: "w1",
+                  label: "TL1",
+                  type: "rewrite",
+                  text: "1. She likes to find out about traditional festivals in ASEAN countries.",
+                  prefix: "→ She enjoys",
+                  placeholder: "Nhập phần còn lại hoặc cả câu hoàn chỉnh...",
+                  acceptedAnswers: [
+                    "finding out about traditional festivals in ASEAN countries",
+                    "She enjoys finding out about traditional festivals in ASEAN countries"
+                  ],
+                  modelAnswer: "She enjoys finding out about traditional festivals in ASEAN countries.",
+                  translation: "Cô ấy thích tìm hiểu về các lễ hội truyền thống ở các nước ASEAN.",
+                  whyCorrect: "Cấu trúc <strong>enjoy + V-ing</strong> (thích làm gì). Đổi <code>to find out</code> → <code>finding out</code>, giữ nguyên phần còn lại.",
+                  commonTrap: "Đừng quên đổi <code>find</code> thành <code>finding</code> và đừng ghi thừa chữ <code>to</code> (không viết <code>enjoys to finding</code>)."
+                },
+                {
+                  id: "w2",
+                  label: "TL2",
+                  type: "rewrite",
+                  text: "2. Shall we hold a poster contest about global warming at school?",
+                  prefix: "→ I suggest",
+                  placeholder: "Nhập phần còn lại hoặc cả câu hoàn chỉnh...",
+                  acceptedAnswers: [
+                    "holding a poster contest about global warming at school",
+                    "I suggest holding a poster contest about global warming at school"
+                  ],
+                  modelAnswer: "I suggest holding a poster contest about global warming at school.",
+                  translation: "Chúng ta tổ chức cuộc thi vẽ áp phích về nóng lên toàn cầu ở trường nhé? → Tôi đề nghị tổ chức cuộc thi vẽ áp phích về nóng lên toàn cầu ở trường.",
+                  whyCorrect: "Cấu trúc đề xuất <strong>Shall we + V...?</strong> viết lại bằng <strong>I suggest + V-ing...</strong>. Đổi <code>hold</code> → <code>holding</code>, kết thúc bằng dấu chấm.",
+                  commonTrap: "Hay quên đổi dấu <code>?</code> ở cuối câu thành dấu <code>.</code> hoặc nhầm sang <code>suggest to hold</code>."
+                },
+                {
+                  id: "w3",
+                  label: "TL3",
+                  type: "rewrite",
+                  text: "3. Greenhouse gases trap heat in the atmosphere and make global temperatures rise.",
+                  prefix: "→",
+                  placeholder: "Viết lại câu dùng mệnh đề hiện tại phân từ (V-ing)...",
+                  acceptedAnswers: [
+                    "Trapping heat in the atmosphere, greenhouse gases make global temperatures rise",
+                    "Greenhouse gases trap heat in the atmosphere, making global temperatures rise"
+                  ],
+                  modelAnswer: "Trapping heat in the atmosphere, greenhouse gases make global temperatures rise.",
+                  translation: "Giữ nhiệt trong bầu khí quyển, các khí nhà kính làm cho nhiệt độ toàn cầu tăng lên.",
+                  whyCorrect: "Hai vế cùng chủ ngữ <code>Greenhouse gases</code> và vế 1 mang nghĩa <strong>CHỦ ĐỘNG</strong> (<code>trap heat</code>) → rút gọn vế 1 thành <strong>Present Participle Clause (V-ing)</strong>: <em>Trapping heat in the atmosphere, greenhouse gases make global temperatures rise.</em> Lưu ý: sau dấu phẩy không viết hoa <code>greenhouse</code>.",
+                  commonTrap: "KHÔNG dùng V-ed (<code>Trapped/Traped</code>) vì khí nhà kính chủ động giữ nhiệt; nhớ gấp đôi chữ <code>p</code> thành <code>Trapping</code>.",
+                  diagnose: function (raw) {
+                    const low = raw.toLowerCase();
+                    if (/\btraped\b|\btrapped\b/.test(low)) {
+                      return "⚠️ Cẩn thận! Khí nhà kính CHỦ ĐỘNG giữ nhiệt ('trap heat'), không phải bị động → phải dùng Hiện tại phân từ (V-ing): <strong>Trapping</strong> (gấp đôi chữ p), KHÔNG dùng Trapped!";
+                    }
+                    if (/\btraping\b/.test(low)) {
+                      return "⚠️ Chú ý chính tả: <code>trap</code> kết thúc bằng phụ âm-nguyên âm-phụ âm nên gấp đôi chữ <code>p</code> thành <strong>Trapping</strong>.";
+                    }
+                    return "";
+                  }
+                },
+                {
+                  id: "w4",
+                  label: "TL4",
+                  type: "rewrite",
+                  text: "4. Many low-lying areas were flooded by rising sea levels and became hard to live in.",
+                  prefix: "→",
+                  placeholder: "Viết lại câu dùng mệnh đề quá khứ phân từ (V3/ed)...",
+                  acceptedAnswers: [
+                    "Flooded by rising sea levels, many low-lying areas became hard to live in",
+                    "Being flooded by rising sea levels, many low-lying areas became hard to live in"
+                  ],
+                  modelAnswer: "Flooded by rising sea levels, many low-lying areas became hard to live in.",
+                  translation: "Bị ngập lụt bởi mực nước biển dâng cao, nhiều khu vực trũng thấp đã trở nên khó sinh sống.",
+                  whyCorrect: "Hai vế cùng chủ ngữ <code>Many low-lying areas</code> và vế 1 mang nghĩa <strong>BỊ ĐỘNG</strong> (<code>were flooded</code>) → bỏ chủ ngữ + <code>were</code>, giữ lại <strong>Past Participle (V3/ed)</strong>: <em>Flooded by rising sea levels, many low-lying areas became hard to live in.</em>",
+                  commonTrap: "Nhớ chép đủ danh từ <code>areas</code> sau tính từ <code>low-lying</code>, không dùng <code>Flooding</code> (chủ động) và không viết hoa <code>many</code> sau dấu phẩy.",
+                  diagnose: function (raw) {
+                    const low = raw.toLowerCase();
+                    if (low.trim().length > 0 && !/\bareas\b/.test(low)) {
+                      return "⚠️ Bạn bị chép thiếu danh từ <strong>areas</strong> sau tính từ <code>low-lying</code> rồi! Nhớ ghi đầy đủ <code>many low-lying areas</code> nhé.";
+                    }
+                    if (/\bflooding\b/.test(low)) {
+                      return "⚠️ Câu gốc là bị động (<code>were flooded</code>), nên phải rút gọn bằng Quá khứ phân từ (V3/ed): <strong>Flooded</strong>, không dùng Flooding.";
+                    }
+                    return "";
+                  }
+                }
+              ]
+            }
+          ]
+        },
+
+        /* ==================== TAB 2: LISTENING – ĐỀ ÔN SỐ 1 ==================== */
+        {
+          id: "tab2",
+          shortTitle: "Listening – Đề 1",
+          fullTitle: "Listening – Đề Ôn Số 1 (Unit 4: ASEAN and Viet Nam)",
+          subtitle: "4 câu True/False + 4 câu Trắc nghiệm theo bài nghe chuẩn E11 – Listening.",
+          badge: "8 câu",
+          hasListening: true,
+          sections: [
+            {
+              id: "t2-s1",
+              title: "Part 1: True or False",
+              instruction: "Listen to the conversation and decide whether the statements are True (T) or False (F).",
+              shuffleable: false,
+              questions: [
+                {
+                  id: "l1-1",
+                  label: "1",
+                  type: "tf",
+                  text: "A group of foreign students is going to visit Lan and Phong's school.",
+                  answer: true,
+                  translation: "Một nhóm học sinh nước ngoài sắp đến thăm trường của Lan và Phong.",
+                  whyCorrect: "Ngay câu mở đầu Lan nói: <em>\"A group of foreign students are coming to visit our school.\"</em> (Một nhóm sinh viên nước ngoài đang đến thăm trường của chúng ta).",
+                  whyNotOther: "Không chọn False vì thông tin hoàn toàn trùng khớp với lời mở đầu của Lan."
+                },
+                {
+                  id: "l1-2",
+                  label: "2",
+                  type: "tf",
+                  text: "The visitors will stay at the school for five days.",
+                  answer: false,
+                  translation: "Các vị khách sẽ ở lại trường trong 5 ngày.",
+                  whyCorrect: "<strong>Bẫy rất hay dính (one day at school ≠ five-day tour in Viet Nam)!</strong> Dẫn chứng lời Phong: <em>\"They'll spend <strong>one day</strong> at our school during their <strong>five-day tour in Viet Nam</strong>.\"</em> → Họ chỉ ở <strong>trường 1 ngày</strong>, còn 5 ngày là tổng thời gian chuyến du lịch tại Việt Nam!",
+                  whyNotOther: "Không chọn True vì 5 ngày là thời gian ở Việt Nam, KHÔNG phải thời gian ở lại trường."
+                },
+                {
+                  id: "l1-3",
+                  label: "3",
+                  type: "tf",
+                  text: "After leaving Viet Nam, the group will visit Indonesia.",
+                  answer: true,
+                  translation: "Sau khi rời Việt Nam, nhóm sẽ đến thăm Indonesia.",
+                  whyCorrect: "Phong nói rõ: <em>\"...during their five-day tour in Viet Nam. <strong>After that, they'll go to Indonesia.</strong>\"</em> (Sau đó, họ sẽ đến Indonesia).",
+                  whyNotOther: "Không chọn False vì điểm đến kế tiếp sau Việt Nam đúng là Indonesia."
+                },
+                {
+                  id: "l1-4",
+                  label: "4",
+                  type: "tf",
+                  text: "Lan already has some ideas for the activities during the visit.",
+                  answer: true,
+                  translation: "Lan đã có sẵn một số ý tưởng cho các hoạt động trong chuyến thăm.",
+                  whyCorrect: "Câu cuối cùng trong băng Lan nói: <em>\"OK, I'll look out for the post. <strong>I already have some ideas for activities.</strong>\"</em> (OK, tớ sẽ trông chờ bài đăng. Tớ đã có một số ý tưởng cho các hoạt động rồi đấy).",
+                  whyNotOther: "Không chọn False vì Lan xác nhận rõ ràng ở câu cuối là mình ĐÃ CÓ sẵn một số ý tưởng rồi."
+                }
+              ]
+            },
+            {
+              id: "t2-s2",
+              title: "Part 2: Multiple Choice",
+              instruction: "Listen again and choose the best option (A, B, or C) to complete each sentence.",
+              shuffleable: true,
+              questions: [
+                {
+                  id: "l1-5",
+                  label: "5",
+                  type: "mcq",
+                  text: "Their visit is part of the ASEAN School Tour Programme mentioned by the teacher ________.",
+                  translation: "Chuyến thăm của họ là một phần của Chương trình Tham quan Trường học ASEAN mà giáo viên đã đề cập vào ________.",
+                  options: [
+                    { text: "yesterday", isCorrect: true, reason: "Lan nói: <em>\"...that our teacher mentioned <strong>yesterday</strong>.\"</em> (mà giáo viên của chúng ta đã đề cập ngày hôm qua)." },
+                    { text: "last week", isCorrect: false, reason: "Trong bài không nhắc 'tuần trước', chính xác là 'yesterday'." },
+                    { text: "last month", isCorrect: false, reason: "Trong bài không nhắc 'tháng trước', chính xác là 'yesterday'." }
+                  ]
+                },
+                {
+                  id: "l1-6",
+                  label: "6",
+                  type: "mcq",
+                  text: "The foreign students will arrive at the school on ________ of May.",
+                  translation: "Các học sinh nước ngoài sẽ đến trường vào ngày ________ tháng Năm.",
+                  options: [
+                    { text: "5th", isCorrect: true, reason: "Phong nói: <em>\"On <strong>5th of May</strong>.\"</em> (Vào ngày 5 tháng 5)." },
+                    { text: "4th", isCorrect: false, reason: "Không phải ngày 4; Phong nói rõ '5th of May'." },
+                    { text: "15th", isCorrect: false, reason: "Bẫy nghe nhầm âm 5th /fɪfθ/ với 15th /ˌfɪfˈtiːnθ/; bài nghe là ngày 5 tháng 5." }
+                  ]
+                },
+                {
+                  id: "l1-7",
+                  label: "7",
+                  type: "mcq",
+                  text: "They will also have discussions on how young people can help build an ASEAN ________.",
+                  translation: "Họ cũng sẽ có các cuộc thảo luận về cách người trẻ có thể giúp xây dựng một ________ ASEAN.",
+                  options: [
+                    { text: "community", isCorrect: true, reason: "Phong nói: <em>\"...how young people in the region can help build an <strong>ASEAN community</strong>.\"</em> (xây dựng một cộng đồng ASEAN)." },
+                    { text: "culture", isCorrect: false, reason: "Từ 'culture' xuất hiện ở câu trước ('learn about their culture'), không phải ở chỗ 'build an ASEAN...'." },
+                    { text: "school", isCorrect: false, reason: "Không phải 'ASEAN school', mà là 'ASEAN community'." }
+                  ]
+                },
+                {
+                  id: "l1-8",
+                  label: "8",
+                  type: "mcq",
+                  text: "Phong will post a call for ideas on the Youth Union ________.",
+                  translation: "Phong sẽ đăng lời kêu gọi ý kiến trên ________ của Đoàn Thanh niên.",
+                  options: [
+                    { text: "webpage", isCorrect: true, reason: "Phong nói: <em>\"I'll post a call for ideas on our <strong>Youth Union webpage</strong>.\"</em> (trang web của Đoàn Thanh niên)." },
+                    { text: "noticeboard", isCorrect: false, reason: "Không nhắc đến bảng thông báo 'noticeboard'." },
+                    { text: "fanpage", isCorrect: false, reason: "Bẫy từ gần nghĩa quen thuộc; trong băng đọc chính xác là 'webpage', không phải 'fanpage'." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+
+        /* ==================== TAB 3: LISTENING – ĐỀ ÔN SỐ 2 ==================== */
+        {
+          id: "tab3",
+          shortTitle: "Listening – Đề 2",
+          fullTitle: "Listening – Đề Ôn Số 2 (Unit 4: ASEAN and Viet Nam)",
+          subtitle: "4 câu True/False + 4 câu Trắc nghiệm theo bài nghe chuẩn E11 – Listening.",
+          badge: "8 câu",
+          hasListening: true,
+          sections: [
+            {
+              id: "t3-s1",
+              title: "Part 1: True or False",
+              instruction: "Listen to the conversation and decide whether the statements are True (T) or False (F).",
+              shuffleable: false,
+              questions: [
+                {
+                  id: "l2-1",
+                  label: "1",
+                  type: "tf",
+                  text: "Phong is preparing the welcome event completely alone.",
+                  answer: false,
+                  translation: "Phong đang chuẩn bị sự kiện chào đón hoàn toàn một mình.",
+                  whyCorrect: "Phong nói: <em>\"I'm working <strong>with other members of the school's Youth Union</strong> to prepare a special event to welcome them.\"</em> (Tớ đang làm việc cùng các thành viên khác trong Đoàn thanh niên của trường → không hề làm một mình).",
+                  whyNotOther: "Không chọn True vì Phong làm việc cùng các thành viên khác trong Đoàn Thanh niên."
+                },
+                {
+                  id: "l2-2",
+                  label: "2",
+                  type: "tf",
+                  text: "The foreign students are coming to Viet Nam for a five-day tour.",
+                  answer: true,
+                  translation: "Các học sinh nước ngoài đến Việt Nam trong chuyến tham quan 5 ngày.",
+                  whyCorrect: "Phong nói: <em>\"...during their <strong>five-day tour in Viet Nam</strong>.\"</em> (Lưu ý phân biệt với Đề 1 Câu 2: ở Việt Nam 5 ngày là ĐÚNG, còn ở trường 5 ngày là SAI!).",
+                  whyNotOther: "Không chọn False vì thời gian chuyến tham quan tại Việt Nam đúng là 5 ngày."
+                },
+                {
+                  id: "l2-3",
+                  label: "3",
+                  type: "tf",
+                  text: "There are about thirty students in the visiting group.",
+                  answer: false,
+                  translation: "Có khoảng 30 học sinh trong đoàn đến thăm.",
+                  whyCorrect: "<strong>Bẫy phát âm kinh điển: thirteen (13) ≠ thirty (30)!</strong> Dẫn chứng lời Phong: <em>\"As far as I know, there'll be about <strong>thirteen</strong> students from Korea, and other ASEAN countries.\"</em> → Chỉ có khoảng <strong>13 học sinh</strong> (thirteen), KHÔNG PHẢI 30 (thirty)!",
+                  whyNotOther: "Không chọn True vì số lượng trong bài là 13 (thirteen), không phải 30 (thirty)."
+                },
+                {
+                  id: "l2-4",
+                  label: "4",
+                  type: "tf",
+                  text: "Phong thinks Lan's suggestion is a great idea.",
+                  answer: true,
+                  translation: "Phong nghĩ đề xuất của Lan là một ý tưởng tuyệt vời.",
+                  whyCorrect: "Ngay sau khi Lan đề xuất, Phong đáp: <em>\"<strong>Sound great, Lan.</strong>\"</em> (Nghe hay đấy, Lan).",
+                  whyNotOther: "Không chọn False vì Phong hoàn toàn đồng tình và khen ngợi đề xuất của Lan."
+                }
+              ]
+            },
+            {
+              id: "t3-s2",
+              title: "Part 2: Multiple Choice",
+              instruction: "Listen again and choose the best option (A, B, or C) to complete each sentence.",
+              shuffleable: true,
+              questions: [
+                {
+                  id: "l2-5",
+                  label: "5",
+                  type: "mcq",
+                  text: "Phong is working with other members of the school's ________.",
+                  translation: "Phong đang làm việc cùng các thành viên khác thuộc ________ của trường.",
+                  options: [
+                    { text: "Youth Union", isCorrect: true, reason: "Phong nói: <em>\"I'm working with other members of the school's <strong>Youth Union</strong>...\"</em> (Đoàn Thanh niên của trường)." },
+                    { text: "English Club", isCorrect: false, reason: "Trong bài không hề nhắc đến Câu lạc bộ Tiếng Anh." },
+                    { text: "Music Club", isCorrect: false, reason: "Trong bài không hề nhắc đến Câu lạc bộ Âm nhạc." }
+                  ]
+                },
+                {
+                  id: "l2-6",
+                  label: "6",
+                  type: "mcq",
+                  text: "The group will spend ________ at their school.",
+                  translation: "Nhóm sẽ dành ________ tại trường của họ.",
+                  options: [
+                    { text: "one day", isCorrect: true, reason: "Phong nói: <em>\"They'll spend <strong>one day</strong> at our school...\"</em> (Họ sẽ dành một ngày tại trường chúng ta)." },
+                    { text: "two days", isCorrect: false, reason: "Không phải 2 ngày; bài nghe là 'one day'." },
+                    { text: "three days", isCorrect: false, reason: "Không phải 3 ngày; bài nghe là 'one day'." }
+                  ]
+                },
+                {
+                  id: "l2-7",
+                  label: "7",
+                  type: "mcq",
+                  text: "The visiting students come from ________ and other ASEAN countries.",
+                  translation: "Các học sinh đến thăm đến từ ________ và các quốc gia ASEAN khác.",
+                  options: [
+                    { text: "Korea", isCorrect: true, reason: "Phong nói: <em>\"...about thirteen students from <strong>Korea</strong>, and other ASEAN countries.\"</em> (đến từ Hàn Quốc và các nước ASEAN khác)." },
+                    { text: "Japan", isCorrect: false, reason: "Bài không nhắc đến Nhật Bản." },
+                    { text: "Thailand", isCorrect: false, reason: "Bài không nhắc đến Thái Lan." }
+                  ]
+                },
+                {
+                  id: "l2-8",
+                  label: "8",
+                  type: "mcq",
+                  text: "Lan suggests asking students to come up with ideas for ________ during the visit.",
+                  translation: "Lan đề nghị yêu cầu học sinh đưa ra ý tưởng cho ________ trong suốt chuyến thăm.",
+                  options: [
+                    { text: "activities", isCorrect: true, reason: "Lan nói: <em>\"...ask all students from our school to come up with ideas for <strong>activities</strong> during the group's visit?\"</em> (ý tưởng cho các hoạt động)." },
+                    { text: "gifts", isCorrect: false, reason: "Không phải quà tặng 'gifts'." },
+                    { text: "games", isCorrect: false, reason: "Không phải chỉ riêng trò chơi 'games', mà là 'activities' nói chung." }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ];
+
+      /* =========================================================
+         APP STATE
+         ========================================================= */
+      const state = {
+        activeTabId: "tab1",
+        filter: "all",
+        shuffleQuestionOrder: false,
+        tabData: {},
+        speech: {
+          supported: "speechSynthesis" in window,
+          isPlaying: false,
+          isPaused: false,
+          singleMode: false,
+          rate: 1.0,
+          currentLine: -1,
+          showTranscript: false,
+          showVi: true,
+          showHighlights: true
+        }
+      };
+
+      const LETTERS = ["A", "B", "C", "D"];
+
+      /* =========================================================
+         FISHER-YATES SHUFFLE
+         ========================================================= */
+      function fisherYatesShuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function initTabState(tab, shouldShuffleOrder) {
+        const shuffledOptions = {};
+        const questionOrder = {};
+
+        tab.sections.forEach(sec => {
+          const qIds = sec.questions.map(q => q.id);
+          questionOrder[sec.id] = (shouldShuffleOrder && sec.shuffleable)
+            ? fisherYatesShuffle(qIds)
+            : qIds;
+
+          sec.questions.forEach(q => {
+            if (q.type === "mcq") {
+              shuffledOptions[q.id] = fisherYatesShuffle(q.options);
+            }
+          });
+        });
+
+        state.tabData[tab.id] = {
+          shuffledOptions,
+          questionOrder,
+          answers: {}
+        };
+      }
+
+      function initAllTabs() {
+        QUIZ_TABS.forEach(tab => initTabState(tab, state.shuffleQuestionOrder));
+      }
+
+      function getActiveTab() {
+        return QUIZ_TABS.find(t => t.id === state.activeTabId);
+      }
+
+      function getOrderedQuestionsForTab(tab) {
+        const tData = state.tabData[tab.id];
+        const all = [];
+        tab.sections.forEach(sec => {
+          const order = tData.questionOrder[sec.id] || sec.questions.map(q => q.id);
+          order.forEach(qId => {
+            const q = sec.questions.find(item => item.id === qId);
+            if (q) all.push(q);
+          });
+        });
+        return all;
+      }
+
+      function normalizeText(str) {
+        return String(str || "")
+          .trim()
+          .toLowerCase()
+          .replace(/[.!?]+$/g, "")
+          .replace(/\s+/g, " ")
+          .replace(/\s+,/g, ",");
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      function formatTranscriptEN(line) {
+        let html = escapeHtml(line.en);
+        if (state.speech.showHighlights && line.highlights && line.highlights.length > 0) {
+          line.highlights.forEach(phrase => {
+            const re = new RegExp(escapeRegex(escapeHtml(phrase)), "gi");
+            html = html.replace(re, match => `<mark class="kw-hl">${match}</mark>`);
+          });
+        }
+        return html;
+      }
+
+      /* =========================================================
+         THEME MANAGEMENT
+         ========================================================= */
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try { localStorage.setItem("ta11_u4_theme", theme); } catch (e) {}
+        const dBtn = document.getElementById("desktopThemeBtn");
+        const mBtn = document.getElementById("mobileThemeBtn");
+        if (dBtn) dBtn.textContent = theme === "dark" ? "☀️ Chuyển chế độ Sáng" : "🌙 Chuyển chế độ Tối";
+        if (mBtn) mBtn.textContent = theme === "dark" ? "☀️ Sáng" : "🌙 Tối";
+      }
+
+      function toggleTheme() {
+        const cur = document.documentElement.getAttribute("data-theme") || "light";
+        applyTheme(cur === "dark" ? "light" : "dark");
+      }
+
+      function initTheme() {
+        let saved = "light";
+        try {
+          saved = localStorage.getItem("ta11_u4_theme") ||
+            (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        } catch (e) {}
+        applyTheme(saved);
+      }
+
+      /* =========================================================
+         WEB SPEECH API AUDIO SIMULATOR (LAN vs PHONG)
+         ========================================================= */
+      function stopSpeech(resetUI = true) {
+        if (state.speech.supported) {
+          window.speechSynthesis.cancel();
+        }
+        state.speech.isPlaying = false;
+        state.speech.isPaused = false;
+        state.speech.singleMode = false;
+        state.speech.currentLine = -1;
+        if (resetUI) updateAudioUI();
+      }
+
+      function pickVoiceForSpeaker(speaker) {
+        if (!state.speech.supported) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const enVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+        if (enVoices.length === 0) return null;
+
+        if (speaker === "Lan") {
+          return (
+            enVoices.find(v => /female|samantha|victoria|zira|karen|google uk english female|aria|jenny/i.test(v.name)) ||
+            enVoices[0]
+          );
+        } else {
+          return (
+            enVoices.find(v => /male|daniel|alex|david|mark|google uk english male|guy|ryan/i.test(v.name)) ||
+            enVoices[1] ||
+            enVoices[0]
+          );
+        }
+      }
+
+      function speakLine(index, singleOnly = false) {
+        if (!state.speech.supported) {
+          updateAudioUI("Trình duyệt không hỗ trợ Web Speech API.");
+          return;
+        }
+        if (index >= OFFICIAL_TRANSCRIPT.length) {
+          stopSpeech(true);
+          updateAudioUI("Đã phát xong hội thoại (11/11).");
+          return;
+        }
+
+        state.speech.currentLine = index;
+        state.speech.isPlaying = true;
+        state.speech.isPaused = false;
+        state.speech.singleMode = singleOnly;
+        updateAudioUI();
+
+        const line = OFFICIAL_TRANSCRIPT[index];
+        const utter = new SpeechSynthesisUtterance(line.en);
+        const voice = pickVoiceForSpeaker(line.speaker);
+        if (voice) utter.voice = voice;
+        utter.lang = "en-US";
+        utter.rate = state.speech.rate;
+        utter.pitch = line.speaker === "Lan" ? 1.15 : 0.88;
+
+        utter.onend = () => {
+          if (!state.speech.isPlaying || state.speech.isPaused) return;
+          if (singleOnly) {
+            stopSpeech(true);
+          } else {
+            speakLine(index + 1, false);
+          }
+        };
+        utter.onerror = () => {
+          stopSpeech(true);
+        };
+
+        window.speechSynthesis.speak(utter);
+      }
+
+      function togglePlayPause() {
+        if (!state.speech.supported) return;
+        if (state.speech.isPlaying && !state.speech.isPaused) {
+          window.speechSynthesis.pause();
+          state.speech.isPaused = true;
+          updateAudioUI();
+        } else if (state.speech.isPlaying && state.speech.isPaused) {
+          window.speechSynthesis.resume();
+          state.speech.isPaused = false;
+          updateAudioUI();
+        } else {
+          window.speechSynthesis.cancel();
+          speakLine(0, false);
+        }
+      }
+
+      function setSpeechRate(rate) {
+        state.speech.rate = rate;
+        if (state.speech.isPlaying) {
+          const curIdx = Math.max(0, state.speech.currentLine);
+          const isSingle = state.speech.singleMode;
+          window.speechSynthesis.cancel();
+          speakLine(curIdx, isSingle);
+        } else {
+          updateAudioUI();
+        }
+      }
+
+      function updateAudioUI(customMsg) {
+        const playBtn = document.getElementById("audioPlayBtn");
+        const statusEl = document.getElementById("audioStatus");
+        if (playBtn) {
+          if (state.speech.isPlaying && !state.speech.isPaused) {
+            playBtn.textContent = "⏸ Tạm dừng";
+          } else if (state.speech.isPlaying && state.speech.isPaused) {
+            playBtn.textContent = "▶ Tiếp tục";
+          } else {
+            playBtn.textContent = "▶ Nghe hội thoại";
+          }
+        }
+        if (statusEl) {
+          if (customMsg) {
+            statusEl.textContent = customMsg;
+          } else if (state.speech.isPlaying && !state.speech.isPaused) {
+            const line = OFFICIAL_TRANSCRIPT[state.speech.currentLine];
+            statusEl.textContent = line
+              ? `Đang đọc câu ${state.speech.currentLine + 1}/${OFFICIAL_TRANSCRIPT.length} – ${line.speaker}`
+              : "Đang phát...";
+          } else if (state.speech.isPaused) {
+            statusEl.textContent = `Đã tạm dừng (Câu ${state.speech.currentLine + 1}/${OFFICIAL_TRANSCRIPT.length})`;
+          } else {
+            statusEl.textContent = `Sẵn sàng • Tốc độ ${state.speech.rate}x`;
+          }
+        }
+        document.querySelectorAll(".speed-btn").forEach(btn => {
+          btn.classList.toggle("active", parseFloat(btn.dataset.rate) === state.speech.rate);
+        });
+        document.querySelectorAll(".transcript-line").forEach(el => {
+          const idx = parseInt(el.dataset.lineIdx, 10);
+          el.classList.toggle("speaking", state.speech.isPlaying && idx === state.speech.currentLine);
+        });
+      }
+
+      /* =========================================================
+         RENDER TABS, STATS & PALETTE
+         ========================================================= */
+      function renderTabs() {
+        const desktopTabs = document.getElementById("desktopTabs");
+        const mobileTabs = document.getElementById("mobileTabs");
+
+        desktopTabs.innerHTML = QUIZ_TABS.map(tab => `
+          <button type="button" class="tab-btn ${tab.id === state.activeTabId ? "active" : ""}" data-tab="${tab.id}">
+            <span>${tab.shortTitle}</span>
+            <span class="tab-badge">${tab.badge}</span>
+          </button>
+        `).join("");
+
+        mobileTabs.innerHTML = QUIZ_TABS.map(tab => `
+          <button type="button" class="mobile-tab-btn ${tab.id === state.activeTabId ? "active" : ""}" data-tab="${tab.id}">
+            ${tab.shortTitle} (${tab.badge})
+          </button>
+        `).join("");
+
+        desktopTabs.querySelectorAll("[data-tab]").forEach(btn => {
+          btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+        mobileTabs.querySelectorAll("[data-tab]").forEach(btn => {
+          btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+      }
+
+      function updateStatsAndPalette() {
+        const tab = getActiveTab();
+        const tData = state.tabData[tab.id];
+        const questions = getOrderedQuestionsForTab(tab);
+        const total = questions.length;
+        let answered = 0;
+        let correct = 0;
+
+        questions.forEach(q => {
+          const ans = tData.answers[q.id];
+          if (ans) {
+            answered++;
+            if (ans.isCorrect) correct++;
+          }
+        });
+
+        const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+        document.getElementById("desktopScoreBig").textContent = `${correct} / ${total}`;
+        document.getElementById("desktopAnsweredMeta").textContent = `Đã làm: ${answered}/${total}`;
+        document.getElementById("desktopProgressFill").style.width = `${pct}%`;
+
+        document.getElementById("mobileScorePill").textContent = `Điểm: ${correct}/${total} (${answered}/${total})`;
+        document.getElementById("mobileProgressFill").style.width = `${pct}%`;
+
+        const paletteEl = document.getElementById("questionPalette");
+        paletteEl.innerHTML = questions.map(q => {
+          const ans = tData.answers[q.id];
+          let cls = "";
+          if (ans) cls = ans.isCorrect ? "correct" : "wrong";
+          return `<button type="button" class="palette-item ${cls}" data-jump="${q.id}" title="Câu ${q.label}">${q.label}</button>`;
+        }).join("");
+
+        paletteEl.querySelectorAll("[data-jump]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const targetId = btn.dataset.jump;
+            if (!document.getElementById(`card-${targetId}`) && state.filter !== "all") {
+              setFilter("all");
+            }
+            const targetEl = document.getElementById(`card-${targetId}`);
+            if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        });
+
+        document.querySelectorAll("#desktopFilters .filter-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.filter === state.filter);
+        });
+      }
+
+      /* =========================================================
+         RENDER MAIN QUIZ AREA
+         ========================================================= */
+      function renderMain() {
+        const tab = getActiveTab();
+        const tData = state.tabData[tab.id];
+        const main = document.getElementById("mainContent");
+        const allQuestions = getOrderedQuestionsForTab(tab);
+
+        let answeredCount = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+        allQuestions.forEach(q => {
+          const ans = tData.answers[q.id];
+          if (ans) {
+            answeredCount++;
+            if (ans.isCorrect) correctCount++;
+            else wrongCount++;
+          }
+        });
+
+        let html = `
+          <section class="quiz-header">
+            <h1>${tab.fullTitle}</h1>
+            <p>${tab.subtitle}</p>
+          </section>
+        `;
+
+        if (answeredCount === allQuestions.length && allQuestions.length > 0) {
+          const pct = Math.round((correctCount / allQuestions.length) * 100);
+          html += `
+            <section class="celebration-banner">
+              <div>
+                <h2 class="celebration-title">🎉 Hoàn thành! Điểm số: ${correctCount}/${allQuestions.length} (${pct}%)</h2>
+                <p class="celebration-sub">${wrongCount === 0 ? "Xuất sắc! Bạn đã trả lời đúng tất cả các câu hỏi." : `Bạn còn ${wrongCount} câu chưa đúng. Hãy xem lại lời giải chi tiết nhé!`}</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                ${wrongCount > 0 ? `<button type="button" class="btn btn-primary" id="reviewWrongBtn">🔍 Xem lại ${wrongCount} câu sai</button>` : ""}
+                <button type="button" class="btn" id="celebrationRetryBtn">🔀 Trộn &amp; Làm lại</button>
+              </div>
+            </section>
+          `;
+        }
+
+        if (tab.hasListening) {
+          html += `
+            <section class="audio-card">
+              <div class="audio-header">
+                <div class="audio-title">🎧 UNIT 4: ASEAN AND VIET NAM (E11 – LISTENING)</div>
+                <div class="audio-status" id="audioStatus">Sẵn sàng • Tốc độ ${state.speech.rate}x</div>
+              </div>
+              <div class="audio-controls">
+                <button type="button" class="btn btn-primary" id="audioPlayBtn" ${!state.speech.supported ? "disabled" : ""}>▶ Nghe hội thoại</button>
+                <button type="button" class="btn" id="audioStopBtn" ${!state.speech.supported ? "disabled" : ""}>⏹ Dừng</button>
+                <div class="speed-group" role="group" aria-label="Tốc độ đọc">
+                  <button type="button" class="speed-btn ${state.speech.rate === 0.75 ? "active" : ""}" data-rate="0.75" title="Chậm - dễ nghe">0.75x</button>
+                  <button type="button" class="speed-btn ${state.speech.rate === 0.9 ? "active" : ""}" data-rate="0.9" title="Vừa">0.9x</button>
+                  <button type="button" class="speed-btn ${state.speech.rate === 1.0 ? "active" : ""}" data-rate="1.0" title="Chuẩn">1.0x</button>
+                  <button type="button" class="speed-btn ${state.speech.rate === 1.15 ? "active" : ""}" data-rate="1.15" title="Nhanh">1.15x</button>
+                </div>
+              </div>
+              ${!state.speech.supported ? `<div class="speech-fallback">⚠️ Trình duyệt của bạn không hỗ trợ Web Speech API. Bạn vẫn có thể mở Transcript song ngữ bên dưới để luyện đọc và làm bài.</div>` : ""}
+              <div class="transcript-tools">
+                <button type="button" class="btn btn-sm" id="toggleTranscriptBtn">
+                  ${state.speech.showTranscript ? "📜 Ẩn Transcript" : "📜 Hiện Transcript"}
+                </button>
+                <button type="button" class="btn btn-sm ${state.speech.showTranscript ? "" : "hidden"}" id="toggleViBtn">
+                  ${state.speech.showVi ? "🇻🇳 Ẩn Dịch Tiếng Việt" : "🇻🇳 Hiện Dịch Tiếng Việt"}
+                </button>
+                <button type="button" class="btn btn-sm ${state.speech.showTranscript ? "" : "hidden"}" id="toggleHlBtn">
+                  ${state.speech.showHighlights ? "🖍️ Ẩn Từ khóa đáp án" : "🖍️ Hiện Từ khóa đáp án"}
+                </button>
+              </div>
+              <div class="transcript-box ${state.speech.showTranscript ? "" : "hidden"}" id="transcriptBox">
+                <p class="transcript-hint">💡 Mẹo: Nhấn vào bất kỳ câu thoại nào bên dưới để nghe đọc riêng câu đó.</p>
+                ${OFFICIAL_TRANSCRIPT.map((line, i) => `
+                  <div class="transcript-line ${state.speech.isPlaying && state.speech.currentLine === i ? "speaking" : ""}" data-line-idx="${i}">
+                    <span class="transcript-speaker ${line.speaker === "Phong" ? "phong" : ""}">${line.speaker}:</span>
+                    <span class="transcript-en">${formatTranscriptEN(line)}</span>
+                    <span class="transcript-vi ${state.speech.showVi ? "" : "hidden"}">${escapeHtml(line.vi)}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+          `;
+        }
+
+        let visibleTotal = 0;
+        tab.sections.forEach(sec => {
+          const order = tData.questionOrder[sec.id] || sec.questions.map(q => q.id);
+          const filteredQs = order
+            .map(id => sec.questions.find(q => q.id === id))
+            .filter(q => {
+              if (!q) return false;
+              const ans = tData.answers[q.id];
+              if (state.filter === "unanswered") return !ans;
+              if (state.filter === "wrong") return ans && !ans.isCorrect;
+              return true;
+            });
+
+          if (filteredQs.length === 0) return;
+          visibleTotal += filteredQs.length;
+
+          html += `<section class="section-block">`;
+          html += `
+            <div class="section-header">
+              <h2>${sec.title}</h2>
+              <p>${sec.instruction}</p>
+            </div>
+          `;
+
+          if (sec.passage) {
+            html += `
+              <article class="passage-box">
+                <h3 class="passage-title">${sec.passage.title}</h3>
+                ${sec.passage.paragraphs.map(p => `<p>${p}</p>`).join("")}
+              </article>
+            `;
+          }
+
+          filteredQs.forEach(q => {
+            html += renderQuestionCard(q, tData);
+          });
+
+          html += `</section>`;
+        });
+
+        if (visibleTotal === 0) {
+          html += `
+            <div class="empty-filter">
+              <p style="margin:0 0 12px; font-weight:600;">Không có câu hỏi nào phù hợp với bộ lọc hiện tại.</p>
+              <button type="button" class="btn btn-primary" id="clearFilterBtn">Xem tất cả câu hỏi</button>
+            </div>
+          `;
+        }
+
+        main.innerHTML = html;
+        bindMainEvents();
+        updateStatsAndPalette();
+        if (tab.hasListening) updateAudioUI();
+      }
+
+      /* =========================================================
+         RENDER INDIVIDUAL QUESTION CARD
+         ========================================================= */
+      function renderQuestionCard(q, tData) {
+        const ans = tData.answers[q.id];
+        const cardStateCls = ans ? (ans.isCorrect ? "state-correct" : "state-wrong") : "";
+        let bodyHtml = "";
+
+        if (q.type === "mcq") {
+          const opts = tData.shuffledOptions[q.id] || q.options;
+          const isShort = opts.every(o => o.text.length <= 36);
+
+          bodyHtml = `
+            <div class="options-grid ${isShort ? "two-col" : ""}">
+              ${opts.map((opt, idx) => {
+                let cls = "";
+                if (ans) {
+                  if (opt.isCorrect) cls = "opt-correct";
+                  else if (ans.selectedIdx === idx) cls = "opt-wrong";
+                }
+                return `
+                  <button type="button" class="option-btn ${cls}" data-q="${q.id}" data-idx="${idx}" ${ans ? "disabled" : ""}>
+                    <span class="opt-letter">${LETTERS[idx]}</span>
+                    <span>${opt.text}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          `;
+
+          if (ans) {
+            const correctIdx = opts.findIndex(o => o.isCorrect);
+            const correctLetter = LETTERS[correctIdx];
+            const correctOpt = opts[correctIdx];
+            const wrongListHtml = opts
+              .map((opt, idx) => {
+                if (opt.isCorrect) return "";
+                return `<li><span class="wrong-opt-tag">${LETTERS[idx]}. ${opt.text}:</span> ${opt.reason}</li>`;
+              })
+              .join("");
+
+            bodyHtml += `
+              <div class="feedback-box ${ans.isCorrect ? "correct" : "wrong"}">
+                <div class="feedback-status">
+                  ${ans.isCorrect
+                    ? `✅ Chính xác! Bạn đã chọn đúng ${correctLetter}. ${correctOpt.text}`
+                    : `❌ Chưa đúng! Đáp án đúng là: ${correctLetter}. ${correctOpt.text}`}
+                </div>
+                ${q.translation ? `
+                  <div class="exp-section">
+                    <div class="exp-label exp-label-trans">📖 Dịch nghĩa</div>
+                    <p class="exp-text">${q.translation}</p>
+                  </div>
+                ` : ""}
+                <div class="exp-section">
+                  <div class="exp-label exp-label-correct">✅ Vì sao chọn đáp án ${correctLetter} (${correctOpt.text})</div>
+                  <p class="exp-text">${correctOpt.reason}</p>
+                </div>
+                <div class="exp-section">
+                  <div class="exp-label exp-label-wrong">❌ Vì sao KHÔNG chọn các đáp án khác</div>
+                  <ul class="exp-wrong-list">${wrongListHtml}</ul>
+                </div>
+              </div>
+            `;
+          }
+        } else if (q.type === "tf") {
+          const trueCls = ans ? (q.answer === true ? "opt-correct" : (ans.selectedBool === true ? "opt-wrong" : "")) : "";
+          const falseCls = ans ? (q.answer === false ? "opt-correct" : (ans.selectedBool === false ? "opt-wrong" : "")) : "";
+
+          bodyHtml = `
+            <div class="tf-row">
+              <button type="button" class="tf-btn ${trueCls}" data-q="${q.id}" data-tf="true" ${ans ? "disabled" : ""}>Đúng (True)</button>
+              <button type="button" class="tf-btn ${falseCls}" data-q="${q.id}" data-tf="false" ${ans ? "disabled" : ""}>Sai (False)</button>
+            </div>
+          `;
+
+          if (ans) {
+            const correctLabel = q.answer ? "Đúng (True)" : "Sai (False)";
+            const wrongLabel = q.answer ? "Sai (False)" : "Đúng (True)";
+            bodyHtml += `
+              <div class="feedback-box ${ans.isCorrect ? "correct" : "wrong"}">
+                <div class="feedback-status">
+                  ${ans.isCorrect
+                    ? `✅ Chính xác! Đáp án đúng: ${correctLabel}`
+                    : `❌ Chưa đúng! Đáp án đúng là: ${correctLabel}`}
+                </div>
+                <div class="exp-section">
+                  <div class="exp-label exp-label-trans">📖 Dịch nghĩa</div>
+                  <p class="exp-text">${q.translation}</p>
+                </div>
+                <div class="exp-section">
+                  <div class="exp-label exp-label-correct">✅ Vì sao chọn ${correctLabel}</div>
+                  <p class="exp-text">${q.whyCorrect}</p>
+                </div>
+                <div class="exp-section">
+                  <div class="exp-label exp-label-wrong">❌ Vì sao KHÔNG chọn ${wrongLabel}</div>
+                  <p class="exp-text">${q.whyNotOther}</p>
+                </div>
+              </div>
+            `;
+          }
+        } else if (q.type === "rewrite") {
+          const val = ans ? (ans.userText || "") : "";
+          bodyHtml = `
+            <div class="rewrite-wrap">
+              <div class="rewrite-input-row">
+                <span class="rewrite-prefix">${q.prefix}</span>
+                <input type="text" class="rewrite-input" id="input-${q.id}" data-q="${q.id}" value="${escapeHtml(val)}" placeholder="${q.placeholder}" autocomplete="off" />
+              </div>
+              <div class="rewrite-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-check-rewrite="${q.id}">Kiểm tra đáp án</button>
+                <button type="button" class="btn btn-sm" data-reveal-rewrite="${q.id}">Xem đáp án mẫu</button>
+              </div>
+            </div>
+          `;
+
+          if (ans) {
+            bodyHtml += `
+              <div class="feedback-box ${ans.isCorrect ? "correct" : "wrong"}">
+                <div class="feedback-status">
+                  ${ans.isCorrect
+                    ? "✅ Chính xác! Câu viết lại của bạn hoàn toàn chuẩn xác."
+                    : (ans.revealed ? "📖 Đáp án mẫu & Giải thích chi tiết" : "❌ Chưa khớp hoàn toàn. Hãy đối chiếu với đáp án mẫu bên dưới:")}
+                </div>
+                ${ans.diagnostic ? `<div class="diag-alert">${ans.diagnostic}</div>` : ""}
+                <div class="feedback-model">✍️ Đáp án mẫu: ${q.modelAnswer}</div>
+                <div class="exp-section">
+                  <div class="exp-label exp-label-trans">📖 Dịch nghĩa</div>
+                  <p class="exp-text">${q.translation}</p>
+                </div>
+                <div class="exp-section">
+                  <div class="exp-label exp-label-correct">✅ Công thức &amp; Cách chuyển</div>
+                  <p class="exp-text">${q.whyCorrect}</p>
+                </div>
+                <div class="exp-section">
+                  <div class="exp-label exp-label-trap">⚠️ Lỗi sai thường gặp cần tránh</div>
+                  <p class="exp-text">${q.commonTrap}</p>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        return `
+          <article class="question-card ${cardStateCls}" id="card-${q.id}">
+            <div class="q-top">
+              <span class="q-num">Câu ${q.label}</span>
+              <p class="q-text">${q.text}</p>
+            </div>
+            ${q.promptBlock ? `<div class="prompt-block">${q.promptBlock}</div>` : ""}
+            ${bodyHtml}
+          </article>
+        `;
+      }
+
+      /* =========================================================
+         EVENT BINDING
+         ========================================================= */
+      function findQuestionById(tab, qId) {
+        for (const sec of tab.sections) {
+          const found = sec.questions.find(q => q.id === qId);
+          if (found) return found;
+        }
+        return null;
+      }
+
+      function handleRewriteCheck(qId, isReveal) {
+        const tab = getActiveTab();
+        const tData = state.tabData[tab.id];
+        const q = findQuestionById(tab, qId);
+        if (!q) return;
+
+        const inputEl = document.getElementById(`input-${qId}`);
+        const rawText = inputEl ? inputEl.value : "";
+
+        if (isReveal) {
+          tData.answers[qId] = {
+            isCorrect: false,
+            userText: rawText,
+            revealed: true,
+            diagnostic: ""
+          };
+          renderMain();
+          return;
+        }
+
+        const normUser = normalizeText(rawText);
+        const isCorrect = q.acceptedAnswers.some(a => normalizeText(a) === normUser);
+        const diagnostic = (!isCorrect && typeof q.diagnose === "function") ? q.diagnose(rawText) : "";
+
+        tData.answers[qId] = {
+          isCorrect,
+          userText: rawText,
+          revealed: false,
+          diagnostic
+        };
+        renderMain();
+      }
+
+      function bindMainEvents() {
+        const tab = getActiveTab();
+        const tData = state.tabData[tab.id];
+
+        document.querySelectorAll(".option-btn[data-q]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const qId = btn.dataset.q;
+            if (tData.answers[qId]) return;
+            const idx = parseInt(btn.dataset.idx, 10);
+            const opts = tData.shuffledOptions[qId];
+            tData.answers[qId] = { isCorrect: Boolean(opts[idx] && opts[idx].isCorrect), selectedIdx: idx };
+            renderMain();
+          });
+        });
+
+        document.querySelectorAll(".tf-btn[data-q]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const qId = btn.dataset.q;
+            if (tData.answers[qId]) return;
+            const selectedBool = btn.dataset.tf === "true";
+            const q = findQuestionById(tab, qId);
+            tData.answers[qId] = { isCorrect: q && q.answer === selectedBool, selectedBool };
+            renderMain();
+          });
+        });
+
+        document.querySelectorAll("[data-check-rewrite]").forEach(btn => {
+          btn.addEventListener("click", () => handleRewriteCheck(btn.dataset.checkRewrite, false));
+        });
+
+        document.querySelectorAll("[data-reveal-rewrite]").forEach(btn => {
+          btn.addEventListener("click", () => handleRewriteCheck(btn.dataset.revealRewrite, true));
+        });
+
+        document.querySelectorAll(".rewrite-input").forEach(input => {
+          input.addEventListener("keydown", e => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              handleRewriteCheck(input.dataset.q, false);
+            }
+          });
+        });
+
+        const reviewWrongBtn = document.getElementById("reviewWrongBtn");
+        if (reviewWrongBtn) reviewWrongBtn.addEventListener("click", () => setFilter("wrong"));
+
+        const celebrationRetryBtn = document.getElementById("celebrationRetryBtn");
+        if (celebrationRetryBtn) celebrationRetryBtn.addEventListener("click", shuffleAndResetActiveTab);
+
+        const clearFilterBtn = document.getElementById("clearFilterBtn");
+        if (clearFilterBtn) clearFilterBtn.addEventListener("click", () => setFilter("all"));
+
+        const playBtn = document.getElementById("audioPlayBtn");
+        if (playBtn) playBtn.addEventListener("click", togglePlayPause);
+
+        const stopBtn = document.getElementById("audioStopBtn");
+        if (stopBtn) stopBtn.addEventListener("click", () => stopSpeech(true));
+
+        document.querySelectorAll(".speed-btn").forEach(btn => {
+          btn.addEventListener("click", () => setSpeechRate(parseFloat(btn.dataset.rate)));
+        });
+
+        const transcriptBtn = document.getElementById("toggleTranscriptBtn");
+        const viBtn = document.getElementById("toggleViBtn");
+        const hlBtn = document.getElementById("toggleHlBtn");
+
+        if (transcriptBtn) {
+          transcriptBtn.addEventListener("click", () => {
+            state.speech.showTranscript = !state.speech.showTranscript;
+            document.getElementById("transcriptBox").classList.toggle("hidden", !state.speech.showTranscript);
+            if (viBtn) viBtn.classList.toggle("hidden", !state.speech.showTranscript);
+            if (hlBtn) hlBtn.classList.toggle("hidden", !state.speech.showTranscript);
+            transcriptBtn.textContent = state.speech.showTranscript ? "📜 Ẩn Transcript" : "📜 Hiện Transcript";
+          });
+        }
+
+        if (viBtn) {
+          viBtn.addEventListener("click", () => {
+            state.speech.showVi = !state.speech.showVi;
+            document.querySelectorAll(".transcript-vi").forEach(el => {
+              el.classList.toggle("hidden", !state.speech.showVi);
+            });
+            viBtn.textContent = state.speech.showVi ? "🇻🇳 Ẩn Dịch Tiếng Việt" : "🇻🇳 Hiện Dịch Tiếng Việt";
+          });
+        }
+
+        if (hlBtn) {
+          hlBtn.addEventListener("click", () => {
+            state.speech.showHighlights = !state.speech.showHighlights;
+            document.querySelectorAll(".transcript-line").forEach(el => {
+              const idx = parseInt(el.dataset.lineIdx, 10);
+              const enSpan = el.querySelector(".transcript-en");
+              if (enSpan && OFFICIAL_TRANSCRIPT[idx]) {
+                enSpan.innerHTML = formatTranscriptEN(OFFICIAL_TRANSCRIPT[idx]);
+              }
+            });
+            hlBtn.textContent = state.speech.showHighlights ? "🖍️ Ẩn Từ khóa đáp án" : "🖍️ Hiện Từ khóa đáp án";
+          });
+        }
+
+        document.querySelectorAll(".transcript-line").forEach(el => {
+          el.addEventListener("click", () => {
+            if (!state.speech.supported) return;
+            const idx = parseInt(el.dataset.lineIdx, 10);
+            window.speechSynthesis.cancel();
+            speakLine(idx, true);
+          });
+        });
+      }
+
+      /* =========================================================
+         NAVIGATION & GLOBAL CONTROLS
+         ========================================================= */
+      function switchTab(tabId) {
+        if (state.activeTabId === tabId) return;
+        stopSpeech(false);
+        state.activeTabId = tabId;
+        state.filter = "all";
+        renderTabs();
+        renderMain();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function setFilter(filterVal) {
+        state.filter = filterVal;
+        renderMain();
+      }
+
+      function shuffleAndResetActiveTab() {
+        stopSpeech(false);
+        const tab = getActiveTab();
+        state.filter = "all";
+        initTabState(tab, state.shuffleQuestionOrder);
+        renderMain();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function bindGlobalControls() {
+        document.getElementById("desktopShuffleBtn").addEventListener("click", shuffleAndResetActiveTab);
+        document.getElementById("mobileShuffleBtn").addEventListener("click", shuffleAndResetActiveTab);
+
+        document.getElementById("desktopResetBtn").addEventListener("click", shuffleAndResetActiveTab);
+        document.getElementById("mobileResetBtn").addEventListener("click", shuffleAndResetActiveTab);
+
+        document.getElementById("desktopThemeBtn").addEventListener("click", toggleTheme);
+        document.getElementById("mobileThemeBtn").addEventListener("click", toggleTheme);
+
+        document.getElementById("shuffleOrderToggle").addEventListener("change", e => {
+          state.shuffleQuestionOrder = e.target.checked;
+        });
+
+        document.querySelectorAll("#desktopFilters .filter-btn").forEach(btn => {
+          btn.addEventListener("click", () => setFilter(btn.dataset.filter));
+        });
+
+        if (state.speech.supported) {
+          window.speechSynthesis.onvoiceschanged = () => {};
+        }
+      }
+
+      /* =========================================================
+         BOOTSTRAP
+         ========================================================= */
+      initTheme();
+      initAllTabs();
+      bindGlobalControls();
+      renderTabs();
+      renderMain();
+    })();
+  </script>
+</body>
+</html>

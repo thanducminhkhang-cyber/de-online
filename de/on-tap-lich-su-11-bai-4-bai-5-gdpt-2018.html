@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn Tập Lịch Sử 11 – Bài 4 & Bài 5 (GDPT 2018)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --bg-alt: #e2e8f0;
+    --card: #ffffff;
+    --card-hover: #f8fafc;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --accent: #3730a3;
+    --accent-2: #4f46e5;
+    --accent-soft: #e0e7ff;
+    --accent-text: #ffffff;
+    --correct: #0f766e;
+    --correct-bg: #ccfbf1;
+    --correct-border: #14b8a6;
+    --wrong: #be123c;
+    --wrong-bg: #ffe4e6;
+    --wrong-border: #fb7185;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --warn-border: #f59e0b;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --radius: 12px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --bg-alt: #1e293b;
+    --card: #1e293b;
+    --card-hover: #263449;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --accent: #6366f1;
+    --accent-2: #818cf8;
+    --accent-soft: #312e81;
+    --accent-text: #ffffff;
+    --correct: #2dd4bf;
+    --correct-bg: rgba(20, 184, 166, 0.16);
+    --correct-border: #14b8a6;
+    --wrong: #fda4af;
+    --wrong-bg: rgba(244, 63, 94, 0.16);
+    --wrong-border: #f43f5e;
+    --warn: #fcd34d;
+    --warn-bg: rgba(245, 158, 11, 0.16);
+    --warn-border: #f59e0b;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  /* Mobile Sticky Top Bar */
+  .mobile-topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 120;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 8px 12px;
+    transition: transform 0.25s ease;
+  }
+  .mobile-topbar.hidden-bar { transform: translateY(-100%); }
+  .mobile-topbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mobile-title {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--accent);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mobile-stats {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mobile-menu-drawer {
+    display: none;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    max-height: 68vh;
+    overflow-y: auto;
+  }
+  .mobile-menu-drawer.open { display: block; }
+
+  /* Progress Bar */
+  .progress-track {
+    width: 100%;
+    height: 7px;
+    background: var(--bg-alt);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+
+  /* Main App Shell */
+  .app-shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 78px 12px 60px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  /* Sidebar */
+  .sidebar { display: none; }
+  @media (min-width: 768px) {
+    .mobile-topbar { display: none; }
+    .app-shell {
+      padding: 20px 18px 64px;
+      grid-template-columns: 300px 1fr;
+      align-items: start;
+      gap: 22px;
+    }
+    .sidebar {
+      display: block;
+      position: sticky;
+      top: 16px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand h1 { font-size: 1.05rem; margin: 0; color: var(--accent); line-height: 1.3; }
+  .brand span { display: block; font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+  }
+  .btn:hover { background: var(--card-hover); border-color: var(--accent); }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+  .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+  .btn-sm { min-height: 38px; padding: 6px 12px; font-size: 0.85rem; }
+  .btn-icon { min-width: 44px; min-height: 44px; padding: 0; font-size: 1.15rem; }
+  .btn-block { width: 100%; }
+
+  /* Top Horizontal Quick Tabs inside Main Content */
+  .top-tabs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .top-tab-pill {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .top-tab-pill:hover { border-color: var(--accent); background: var(--card-hover); }
+  .top-tab-pill.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Sidebar Nav Tabs */
+  .nav-tabs { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .tab-btn {
+    width: 100%;
+    text-align: left;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { background: var(--bg-alt); }
+  .tab-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  [data-theme="dark"] .tab-btn.active { color: #e0e7ff; }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--bg-alt);
+    color: var(--text-muted);
+  }
+  .badge-b4 { background: #dbeafe; color: #1e40af; }
+  .badge-b5 { background: #e0e7ff; color: #3730a3; }
+  .badge-moc { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+  [data-theme="dark"] .badge-b4 { background: #1e3a8a; color: #bfdbfe; }
+  [data-theme="dark"] .badge-b5 { background: #312e81; color: #c7d2fe; }
+
+  /* Overview Banner */
+  .overview-strip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .overview-strip h2 { margin: 0 0 6px; font-size: 1.05rem; color: var(--accent); }
+  .overview-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  .overview-counts strong { color: var(--text); }
+
+  /* Filters */
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .filter-pill {
+    min-height: 38px;
+    padding: 6px 12px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-muted);
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Stats & Palette */
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
+  .stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 6px 4px; text-align: center; }
+  .stat-box .num { font-size: 1.05rem; font-weight: 800; display: block; }
+  .stat-box .lbl { font-size: 0.7rem; color: var(--text-muted); }
+  .stat-correct .num { color: var(--correct); }
+  .stat-wrong .num { color: var(--wrong); }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 8px; max-height: 220px; overflow-y: auto; padding-right: 2px; }
+  .pal-btn {
+    min-height: 34px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pal-btn.p-correct { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct); }
+  .pal-btn.p-wrong { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong); }
+  .pal-btn.p-partial { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .section-header h2 { margin: 0; font-size: 1.2rem; }
+  .q-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .q-text { font-size: 1.02rem; font-weight: 700; margin: 0 0 12px; }
+
+  /* MCQ Options */
+  .options-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 768px) {
+    .options-grid.two-col { grid-template-columns: 1fr 1fr; }
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.96rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--card-hover); }
+  .opt-btn:disabled { cursor: default; }
+  .opt-letter {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--bg-alt);
+    color: var(--text);
+    font-weight: 800;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .opt-btn.is-correct { background: var(--correct-bg); border-color: var(--correct-border); color: var(--text); }
+  .opt-btn.is-correct .opt-letter { background: var(--correct); color: #fff; }
+  .opt-btn.is-wrong { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--text); }
+  .opt-btn.is-wrong .opt-letter { background: var(--wrong); color: #fff; }
+
+  .explain-box {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 0.91rem;
+    border-left: 4px solid var(--accent);
+    background: var(--bg);
+  }
+  .explain-box.ok { border-left-color: var(--correct); background: var(--correct-bg); }
+  .explain-box.err { border-left-color: var(--wrong); background: var(--wrong-bg); }
+
+  /* True/False */
+  .source-quote {
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 9px 9px 0;
+    padding: 13px 15px;
+    font-size: 0.96rem;
+    margin-bottom: 12px;
+    line-height: 1.62;
+  }
+  .source-cite {
+    display: block;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-style: normal;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    text-align: right;
+  }
+  .tf-item { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: var(--card); }
+  .tf-statement { font-size: 0.95rem; margin: 0 0 10px; }
+  .tf-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tf-btn {
+    min-height: 44px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .tf-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .tf-btn:disabled { cursor: default; }
+  .tf-btn.picked-correct { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct); }
+  .tf-btn.picked-wrong { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong); }
+  .tf-score-row {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    background: var(--bg); padding: 10px 12px; border-radius: 9px; font-size: 0.88rem; margin-top: 10px;
+  }
+
+  /* Essay */
+  .essay-area {
+    width: 100%; min-height: 112px; padding: 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-family: inherit; font-size: 0.96rem; resize: vertical; margin-bottom: 10px;
+  }
+  .checklist { margin-top: 12px; display: none; }
+  .checklist.open { display: block; }
+  .chk-row {
+    display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px;
+    border-radius: 8px; background: var(--bg); margin-bottom: 6px; cursor: pointer; font-size: 0.92rem;
+  }
+  .chk-row input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--correct); flex-shrink: 0; }
+
+  /* Tables & Timelines */
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 560px; }
+  th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+  [data-theme="dark"] th { color: #e0e7ff; }
+
+  .timeline-scroll {
+    overflow-x: auto; padding: 10px 4px; background: var(--bg);
+    border: 1px solid var(--border); border-radius: 10px; margin: 10px 0;
+  }
+
+  /* Flashcards */
+  .flashcard-wrap {
+    perspective: 1000px;
+    margin: 12px 0;
+  }
+  .flashcard {
+    position: relative;
+    min-height: 165px;
+    border-radius: 14px;
+    border: 2px solid var(--accent);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 18px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .flashcard:hover { background: var(--accent-soft); }
+  .flashcard.flipped { background: var(--correct-bg); border-color: var(--correct-border); }
+  .fc-tag { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+  .fc-main { font-size: 1.35rem; font-weight: 800; color: var(--accent); }
+  .flashcard.flipped .fc-main { color: var(--text); font-size: 1.05rem; font-weight: 600; }
+  .fc-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-top: 10px; }
+
+  .checkbox-inline { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-muted); margin: 8px 0; cursor: pointer; }
+  .checkbox-inline input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+  .timer-pill {
+    font-family: ui-monospace, SFMono-Regular, monospace; font-weight: 800; font-size: 1.05rem;
+    padding: 6px 14px; border-radius: 99px; background: var(--accent-soft); color: var(--accent);
+  }
+  [data-theme="dark"] .timer-pill { color: #e0e7ff; }
+
+  .summary-panel {
+    background: var(--correct-bg);
+    border: 2px solid var(--correct-border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .summary-panel h3 { margin: 0 0 8px; color: var(--correct); }
+
+  .empty-state { text-align: center; padding: 30px 16px; color: var(--text-muted); }
+  .small-muted { font-size: 0.82rem; color: var(--text-muted); }
+  .action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<!-- Mobile Sticky Top Bar -->
+<header class="mobile-topbar" id="mobileTopbar">
+  <div class="mobile-topbar-row">
+    <div class="mobile-title">Ôn Tập Lịch Sử 11 – Bài 4 & 5</div>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <button class="btn btn-icon" id="mThemeBtn" title="Đổi giao diện Sáng/Tối" aria-label="Đổi giao diện">🌓</button>
+      <button class="btn btn-icon" id="mMenuBtn" title="Mở menu điều hướng" aria-label="Mở menu">≡</button>
+    </div>
+  </div>
+  <div class="mobile-stats">
+    <span id="mStatText">Tiến độ: 0/0</span>
+    <span id="mScoreText">Điểm: 0.00</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="mProgressFill"></div></div>
+  <div class="mobile-menu-drawer" id="mobileDrawer">
+    <div class="nav-tabs" id="mNavTabs"></div>
+    <div class="action-row">
+      <button class="btn btn-primary btn-block" id="mShuffleBtn">🔀 Trộn lại đề & đáp án</button>
+      <button class="btn btn-block" id="mResetBtn">↺ Làm lại tab này</button>
+    </div>
+    <label class="checkbox-inline"><input type="checkbox" id="mShuffleQChk"> Trộn cả thứ tự câu hỏi</label>
+  </div>
+</header>
+
+<div class="app-shell">
+  <!-- Desktop Sticky Left Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div>
+        <h1>Lịch Sử 11 – GDPT 2018</h1>
+        <span>Bài 4 & Bài 5 (Offline 100%)</span>
+      </div>
+      <button class="btn btn-icon" id="dThemeBtn" title="Đổi Sáng / Tối">🌓</button>
+    </div>
+
+    <nav class="nav-tabs" id="dNavTabs"></nav>
+
+    <div style="border-top:1px solid var(--border); padding-top:12px;">
+      <div class="small-muted" style="display:flex; justify-content:space-between;">
+        <span>Tiến độ tab hiện tại</span>
+        <strong id="dPctText">0%</strong>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="dProgressFill"></div></div>
+
+      <div class="stat-grid">
+        <div class="stat-box stat-correct"><span class="num" id="dCorrect">0</span><span class="lbl">Đúng</span></div>
+        <div class="stat-box stat-wrong"><span class="num" id="dWrong">0</span><span class="lbl">Sai</span></div>
+        <div class="stat-box"><span class="num" id="dLeft">0</span><span class="lbl">Chưa làm</span></div>
+      </div>
+
+      <div style="text-align:center; font-size:0.9rem; font-weight:700; margin:6px 0 10px; color:var(--accent);" id="dScoreSummary">
+        Điểm: 0.00
+      </div>
+
+      <button class="btn btn-primary btn-block" id="dShuffleBtn">🔀 Trộn lại đề & đáp án</button>
+      <label class="checkbox-inline"><input type="checkbox" id="dShuffleQChk"> Trộn cả thứ tự câu hỏi</label>
+      <button class="btn btn-block" id="dResetBtn" style="margin-top:4px;">↺ Xóa & làm lại tab này</button>
+
+      <div id="paletteSection" style="margin-top:14px;">
+        <div class="small-muted" style="font-weight:700;">Bảng câu hỏi (nhảy nhanh):</div>
+        <div class="palette-grid" id="dPalette"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main>
+    <div class="overview-strip">
+      <h2>📚 Tổng quan đề ôn tập Lịch sử 11 – Bài 4 & Bài 5</h2>
+      <div class="overview-counts">
+        <span><strong>16</strong> MCQ gốc</span> •
+        <span><strong>60</strong> MCQ Lý thuyết & Mốc TG</span> •
+        <span><strong>8</strong> Đúng/Sai (<strong>32</strong> ý)</span> •
+        <span><strong>6</strong> Tự luận</span> •
+        <span><strong>Thi thử 45p</strong></span> •
+        <span><strong>2 Timeline SVG & Flashcard</strong></span>
+      </div>
+    </div>
+
+    <!-- Prominent Top Tabs for fast access on both PC & Mobile -->
+    <div class="top-tabs-bar" id="topTabsBar"></div>
+
+    <div id="filterBar" class="filters"></div>
+    <div id="viewContainer"></div>
+  </main>
+</div>
+
+<script>
+// ==================== 1. DỮ LIỆU CHÍNH XÁC 100% ====================
+const MCQ_CORE = [
+  { id: 1, lesson: 4, q: "Nội dung nào sau đây phản ánh đúng nguyên nhân cơ bản dẫn tới sự khủng hoảng và sụp đổ của chủ nghĩa xã hội ở Liên Xô và Đông Âu?", options: [{ text: "Duy trì mô hình xã hội chủ nghĩa còn nhiều hạn chế, chưa phù hợp.", correct: true }, { text: "Tiến hành cải tổ đất nước, lấy phát triển kinh tế làm trọng tâm.", correct: false }, { text: "Đổi mới về cơ chế và tăng cường hệ thống quản lý kinh tế.", correct: false }, { text: "Tiến hành cải tổ đất nước theo hướng đi lên tư bản chủ nghĩa.", correct: false }], exp: "Theo đề cương Bài 4, nguyên nhân cơ bản là do duy trì mô hình kinh tế tập trung, quan liêu, bao cấp còn nhiều hạn chế, chậm đổi mới và cải tổ phạm sai lầm." },
+  { id: 2, lesson: 5, q: "Đến cuối thế kỉ XIX - đầu thế kỉ XX, Xiêm vẫn giữ được độc lập dân tộc là do", options: [{ text: "tiến hành canh tân đất nước và chính sách ngoại giao mềm dẻo.", correct: true }, { text: "kiên quyết huy động toàn dân đứng lên đấu tranh chống xâm lược.", correct: false }, { text: "nước Xiêm nghèo tài nguyên, lại thường xuyên hứng chịu thiên tai.", correct: false }, { text: "dựa vào sự viện trợ của Nhật Bản để đấu tranh chống xâm lược.", correct: false }], exp: "Dưới thời vua Ra-ma IV và Ra-ma V, Xiêm tiến hành cải cách toàn diện (canh tân) kết hợp ngoại giao mềm dẻo, khôn khéo giữa Anh và Pháp nên giữ được độc lập." },
+  { id: 3, lesson: 5, q: "Chính sách ngoại giao mềm dẻo của Xiêm được thể hiện qua việc", options: [{ text: "vừa lợi dụng Anh - Pháp vừa tiến hành cải cách để tạo nguồn lực cho đất nước.", correct: false }, { text: "vừa lợi dụng vị trí “nước đệm” vừa cắt nhượng một số vùng đất phụ thuộc để giữ gìn chủ quyền.", correct: true }, { text: "vừa lợi dụng vị trí “nước đệm” vừa chấp nhận kí kết hiệp ước bất bình đẳng với các đế quốc Anh, Pháp.", correct: false }, { text: "vừa lợi dụng vị trí “nước đệm” vừa phát huy nguồn lực của đất nước để phát triển.", correct: false }], exp: "Ngoại giao mềm dẻo thể hiện trực tiếp qua việc lợi dụng vị trí \"nước đệm\" giữa Anh - Pháp và cắt nhượng vùng đất thuộc ảnh hưởng ở Lào, Cam-pu-chia (cho Pháp, 1907) và Mã Lai (cho Anh, 1909) để bảo vệ chủ quyền cốt lõi." },
+  { id: 4, lesson: 5, q: "Nhận định nào sau đây phản ánh đúng nhất vai trò của vua Ra-ma IV và Ra-ma V đối với việc bảo vệ nền độc lập của Xiêm?", options: [{ text: "Kiên quyết đóng cửa đất nước, hạn chế mọi quan hệ với phương Tây.", correct: false }, { text: "Tập trung phát triển quân sự, không quan tâm đến kinh tế và giáo dục.", correct: false }, { text: "Tiến hành cải cách, mở cửa và thực hiện chính sách ngoại giao linh hoạt để tăng cường sức mạnh đất nước.", correct: true }, { text: "Dựa hoàn toàn vào sự giúp đỡ của Anh để chống lại Pháp.", correct: false }], exp: "Ra-ma IV (từ 1851) mở cửa buôn bán; Ra-ma V (từ 1868) đẩy mạnh cải cách kinh tế, hành chính, giáo dục và ngoại giao linh hoạt." },
+  { id: 5, lesson: 4, q: "Vì sao mô hình chủ nghĩa xã hội ở Liên Xô và Đông Âu rơi vào tình trạng khủng hoảng kéo dài?", options: [{ text: "Do các nước không có nguồn tài nguyên thiên nhiên phong phú.", correct: false }, { text: "Do duy trì cơ chế quản lí tập trung, quan liêu, bao cấp kéo dài, chậm đổi mới.", correct: true }, { text: "Do các nước tư bản ngừng quan hệ thương mại với Liên Xô và Đông Âu.", correct: false }, { text: "Do các nước xã hội chủ nghĩa không có sự hỗ trợ lẫn nhau.", correct: false }], exp: "Áp dụng máy móc mô hình kinh tế tập trung, quan liêu, bao cấp trong nhiều năm, chậm đổi mới cơ chế và không áp dụng kịp thời thành tựu KH-CN dẫn đến khủng hoảng kéo dài." },
+  { id: 6, lesson: 5, q: "Nhận thức được mối đe dọa xâm lược của thực dân phương Tây và nhu cầu phát triển đất nước, từ giữa thế kỉ XIX, Xiêm đã", options: [{ text: "thực hiện chính sách “bế quan tỏa cảng”.", correct: false }, { text: "thực hiện chính sách cấm đạo Thiên Chúa.", correct: false }, { text: "tiến hành công cuộc cải cách theo hướng hiện đại.", correct: true }, { text: "khước từ mọi quan hệ giao thương với phương Tây.", correct: false }], exp: "Từ giữa thế kỉ XIX (bắt đầu từ vua Ra-ma IV năm 1851), Xiêm đã chủ động cải cách theo hướng hiện đại để ứng phó với nguy cơ xâm lược của Anh và Pháp." },
+  { id: 7, lesson: 5, q: "Vì sao Xiêm là nước duy nhất ở Đông Nam Á không trở thành thuộc địa của thực dân phương Tây vào cuối thế kỉ XIX - đầu thế kỉ XX?", options: [{ text: "Xiêm có tiềm lực quân sự vượt trội so với các nước phương Tây.", correct: false }, { text: "Xiêm thực hiện chính sách ngoại giao khôn khéo, mềm dẻo.", correct: true }, { text: "Xiêm nhận được sự bảo vệ trực tiếp của tất cả các nước phương Tây.", correct: false }, { text: "Xiêm không có vị trí chiến lược và tài nguyên thiên nhiên đáng chú ý.", correct: false }], exp: "Bên cạnh công cuộc cải cách trong nước, đường lối ngoại giao khôn khéo, mềm dẻo giúp Xiêm tránh bị biến thành thuộc địa." },
+  { id: 8, lesson: 5, q: "Vì sao Xiêm được xem là vùng đệm giữa phạm vi ảnh hưởng của Anh và Pháp ở Đông Nam Á?", options: [{ text: "Vì Xiêm nằm giữa khu vực thuộc địa của Anh ở phía Tây và thuộc địa của Pháp ở phía Đông.", correct: true }, { text: "Vì Xiêm nằm giữa hai đại dương lớn của thế giới.", correct: false }, { text: "Vì Xiêm có quan hệ đồng minh quân sự với cả Anh và Pháp.", correct: false }, { text: "Vì Anh và Pháp không quan tâm đến việc mở rộng ảnh hưởng ở Xiêm.", correct: false }], exp: "Phía Tây Xiêm là Miến Điện (và Mã Lai phía Nam) thuộc Anh; phía Đông Xiêm là Đông Dương thuộc Pháp. Do đó Xiêm nằm giữa, thành \"vùng đệm\" cân bằng ảnh hưởng giữa hai đế quốc." },
+  { id: 9, lesson: 4, q: "Việc chậm đổi mới và sửa chữa những sai lầm trong quá trình xây dựng chủ nghĩa xã hội đã dẫn đến hậu quả nào?", options: [{ text: "Làm cho nền kinh tế phát triển nhanh và ổn định hơn.", correct: false }, { text: "Tăng cường sức mạnh và uy tín của Đảng Cộng sản.", correct: false }, { text: "Khiến khủng hoảng kinh tế, chính trị và xã hội ngày càng trầm trọng.", correct: true }, { text: "Giúp các nước Đông Âu và Liên Xô mở rộng ảnh hưởng quốc tế.", correct: false }], exp: "Chậm đổi mới cơ chế kinh tế và sai lầm trong cải tổ làm năng suất suy giảm, lòng tin xã hội sa sút, khủng hoảng ngày càng trầm trọng." },
+  { id: 10, lesson: 5, q: "Nội dung nào sau đây phản ánh đúng điểm chung của những chính sách cải cách của vua Rama V khiến cuối thế kỉ XIX - đầu thế kỉ XX, Xiêm vẫn giữ được độc lập dân tộc?", options: [{ text: "Thực hiện chính sách “mềm dẻo”, giúp Xiêm trở thành nước tư bản chủ nghĩa giàu mạnh nhất châu Á.", correct: false }, { text: "Thực hiện chính sách “bế quan tỏa cảng”, giúp Xiêm hòa nhập vào sự phát triển của chủ nghĩa tư bản thế giới.", correct: false }, { text: "Thực hiện chính sách “mở cửa”, giúp Xiêm hòa nhập vào sự phát triển của chủ nghĩa tư bản thế giới.", correct: true }, { text: "Thực hiện chính sách “mở cửa”, giúp Xiêm phát triển thành nước tư bản chủ nghĩa giàu mạnh nhất châu Á.", correct: false }], exp: "Cải cách của Xiêm mang tinh thần \"mở cửa\", từng bước đưa Xiêm phát triển theo con đường TBCN và hội nhập với thế giới (không phải \"giàu mạnh nhất châu Á\")." },
+  { id: 11, lesson: 5, q: "Yếu tố khách quan giúp Xiêm không bị biến thành thuộc địa như các nước khác trong khu vực Đông Nam Á vào cuối thế kỉ XIX là", options: [{ text: "Xiêm thực hiện chính sách ngoại giao mềm dẻo.", correct: false }, { text: "Xiêm cắt vùng đệm cho các nước đế quốc.", correct: false }, { text: "Xiêm trở thành “vùng đệm” của Hà Lan và Pháp.", correct: false }, { text: "Xiêm trở thành “vùng đệm” của Anh và Pháp.", correct: true }], exp: "Vị trí địa lí nằm giữa hai phạm vi thuộc địa Anh và Pháp là yếu tố khách quan (còn ngoại giao mềm dẻo/cải cách là yếu tố chủ quan)." },
+  { id: 12, lesson: 5, q: "Việc Xiêm chủ động tiến hành cải cách đất nước dưới thời vua Ra-ma V có ý nghĩa như thế nào đối với việc bảo vệ nền độc lập?", options: [{ text: "Giúp Xiêm trở thành cường quốc quân sự hàng đầu thế giới.", correct: false }, { text: "Giúp Xiêm loại bỏ hoàn toàn ảnh hưởng của các nước phương Tây.", correct: false }, { text: "Tăng cường tiềm lực kinh tế, chính trị, quân sự, tạo khả năng tự bảo vệ đất nước.", correct: true }, { text: "Giúp Xiêm mở rộng lãnh thổ sang các nước láng giềng.", correct: false }], exp: "Cải cách toàn diện giúp đất nước phát triển, tăng cường nội lực kinh tế - chính trị - quân sự để ứng phó hiệu quả với làn sóng thực dân." },
+  { id: 13, lesson: 4, q: "Vì sao sự chống phá của các thế lực thù địch được xem là một trong những nguyên nhân dẫn đến sự sụp đổ của chủ nghĩa xã hội ở Liên Xô và Đông Âu?", options: [{ text: "Vì làm cho các nước này không thể phát triển công nghiệp.", correct: false }, { text: "Vì tác động từ bên ngoài kết hợp với những khó khăn, sai lầm từ bên trong, làm gia tăng tình trạng bất ổn.", correct: true }, { text: "Vì khiến các nước này mất hoàn toàn nguồn tài nguyên thiên nhiên.", correct: false }, { text: "Vì trực tiếp quyết định mọi chính sách kinh tế của Liên Xô và Đông Âu.", correct: false }], exp: "Các thế lực thù địch bên trong và bên ngoài góp phần làm gia tăng sự bất ổn và rối loạn trong bối cảnh khủng hoảng sẵn có." },
+  { id: 14, lesson: 4, q: "Nhận định nào sau đây giải thích đầy đủ nhất nguyên nhân dẫn đến sự sụp đổ của mô hình chủ nghĩa xã hội ở Liên Xô và Đông Âu?", options: [{ text: "Do sự chống phá của các thế lực thù địch từ bên ngoài.", correct: false }, { text: "Do những khó khăn khách quan của nền kinh tế thế giới.", correct: false }, { text: "Do những sai lầm, hạn chế trong mô hình xây dựng chủ nghĩa xã hội, chậm đổi mới, cùng sự chống phá từ bên ngoài.", correct: true }, { text: "Do sự phát triển mạnh mẽ của các nước tư bản phương Tây.", correct: false }], exp: "Đáp án đầy đủ nhất phải kết hợp cả nguyên nhân chủ quan bên trong (sai lầm mô hình, chậm đổi mới, sai lầm cải tổ) và nguyên nhân bên ngoài (chống phá của thế lực thù địch)." },
+  { id: 15, lesson: 5, q: "Nhận thức được vị trí địa lý chiến lược, Xiêm đã làm gì để bảo vệ nền độc lập của mình giữa thế kỉ XIX?", options: [{ text: "Nhà nước giảm thuế nông nghiệp, xóa bỏ chế độ lao dịch, khuyến khích tư nhân bỏ vốn kinh doanh, cho phép tư bản nước ngoài được phép đầu tư kinh doanh...", correct: false }, { text: "Mở các trường học theo mô hình phương Tây, quân đội được trang bị và huấn luyện theo kiểu phương Tây.", correct: false }, { text: "Ký các hiệp ước đồng ý cắt các vùng lãnh thổ thuộc ảnh hưởng của Xiêm ở Lào, Campuchia, Mã Lai cho Anh và Pháp.", correct: true }, { text: "Ký các hiệp ước đồng ý cắt các vùng lãnh thổ thuộc ảnh hưởng của Xiêm ở Lào, Campuchia, Mã Lai cho Anh và Mỹ.", correct: false }], exp: "Nhằm tránh xung đột trực tiếp với hai đế quốc Anh và Pháp kẹp hai bên (lưu ý mốc cắt nhượng chính thức diễn ra năm 1907 cho Pháp và 1909 cho Anh dưới thời Ra-ma V)." },
+  { id: 16, lesson: 5, q: "Chính sách nhượng một số vùng lãnh thổ cho các nước phương Tây của Xiêm nhằm mục đích chủ yếu nào?", options: [{ text: "Mở rộng quan hệ thương mại với các nước phương Tây.", correct: false }, { text: "Tránh xung đột trực tiếp, giảm sức ép xâm lược và bảo vệ nền độc lập của quốc gia.", correct: true }, { text: "Tạo điều kiện để thực dân phương Tây khai thác tài nguyên.", correct: false }, { text: "Tăng cường quyền kiểm soát của Anh và Pháp đối với khu vực Đông Nam Á.", correct: false }], exp: "Xiêm chấp nhận \"chịu thiệt\" ở các vùng phụ thuộc (Lào, Campuchia, Mã Lai) để giảm sức ép xâm lược trực tiếp từ Anh và Pháp, giữ vững chủ quyền cốt lõi." }
+];
+
+const MCQ_EXT = [
+  // Bài 4 (1-40)
+  { id: 101, lesson: 4, tags: ["b4"], q: "Sự ra đời của các nhà nước dân chủ nhân dân ở Đông Âu sau Chiến tranh thế giới thứ hai có điều kiện thuận lợi nào?", options: [{ text: "Thắng lợi của Hồng quân Liên Xô trong việc tiêu diệt chủ nghĩa phát xít ở châu Âu.", correct: true }, { text: "Viện trợ kinh tế của Mỹ.", correct: false }, { text: "Sự sụp đổ của hệ thống thuộc địa ở châu Á.", correct: false }, { text: "Sự hỗ trợ trực tiếp từ Trung Quốc.", correct: false }], exp: "Thắng lợi của Hồng quân Liên Xô tiêu diệt phát xít ở châu Âu tạo điều kiện thuận lợi cho nhân dân các nước Đông Âu nổi dậy giành chính quyền." },
+  { id: 102, lesson: 4, tags: ["b4", "moc"], q: "Cộng hòa Nhân dân Ba Lan và Cộng hòa Nhân dân Ru-ma-ni được thành lập vào năm nào?", options: [{ text: "Năm 1944.", correct: true }, { text: "Năm 1945.", correct: false }, { text: "Năm 1946.", correct: false }, { text: "Năm 1949.", correct: false }], exp: "Hai nhà nước dân chủ nhân dân đầu tiên ở Đông Âu được thành lập năm 1944 là Ba Lan và Ru-ma-ni." },
+  { id: 103, lesson: 4, tags: ["b4", "moc"], q: "Nhóm các nước Đông Âu nào sau đây cùng thành lập nhà nước dân chủ nhân dân vào năm 1945?", options: [{ text: "Hung-ga-ri, Tiệp Khắc, Nam Tư, An-ba-ni.", correct: true }, { text: "Ba Lan, Ru-ma-ni, Bun-ga-ri, Đức.", correct: false }, { text: "Tiệp Khắc, Ba Lan, Bun-ga-ri, An-ba-ni.", correct: false }, { text: "Hung-ga-ri, Đức, Ru-ma-ni, Nam Tư.", correct: false }], exp: "Năm 1945 gồm 4 nước: Cộng hòa Hung-ga-ri, Cộng hòa Tiệp Khắc, Liên bang Cộng hòa dân chủ nhân dân Nam Tư, Cộng hòa nhân dân An-ba-ni." },
+  { id: 104, lesson: 4, tags: ["b4", "moc"], q: "Cộng hòa Nhân dân Bun-ga-ri được thành lập vào năm nào?", options: [{ text: "Năm 1946.", correct: true }, { text: "Năm 1944.", correct: false }, { text: "Năm 1945.", correct: false }, { text: "Năm 1949.", correct: false }], exp: "Cộng hòa Nhân dân Bun-ga-ri thành lập năm 1946." },
+  { id: 105, lesson: 4, tags: ["b4", "moc"], q: "Cộng hòa Dân chủ Đức (CHDC Đức) được thành lập vào năm nào?", options: [{ text: "Năm 1949.", correct: true }, { text: "Năm 1945.", correct: false }, { text: "Năm 1946.", correct: false }, { text: "Năm 1948.", correct: false }], exp: "Cộng hòa Dân chủ Đức thành lập năm 1949 — là nhà nước cuối cùng trong loạt 8 nước Đông Âu nêu trong đề cương." },
+  { id: 106, lesson: 4, tags: ["b4", "moc"], q: "Cặp quốc gia và năm thành lập nhà nước dân chủ nhân dân ở Đông Âu nào sau đây KHÔNG đúng?", options: [{ text: "Cộng hòa Dân chủ Đức - 1946.", correct: true }, { text: "Ba Lan - 1944.", correct: false }, { text: "Nam Tư - 1945.", correct: false }, { text: "Bun-ga-ri - 1946.", correct: false }], exp: "Cộng hòa Dân chủ Đức thành lập năm 1949, không phải năm 1946." },
+  { id: 107, lesson: 4, tags: ["b4", "moc"], q: "Quá trình phát triển của chủ nghĩa xã hội ở Đông Âu từ năm 1945 đến giữa những năm 70 của thế kỉ XX trải qua mấy giai đoạn chính?", options: [{ text: "Hai giai đoạn (1945 - 1949 và 1949 - giữa những năm 70).", correct: true }, { text: "Ba giai đoạn.", correct: false }, { text: "Bốn giai đoạn.", correct: false }, { text: "Năm giai đoạn.", correct: false }], exp: "Gồm 2 giai đoạn chính: 1945–1949 (cách mạng dân chủ nhân dân) và 1949–giữa những năm 70 (xây dựng CNXH)." },
+  { id: 108, lesson: 4, tags: ["b4", "moc"], q: "Từ năm 1945 đến năm 1949, nhiệm vụ trọng tâm mà các nước Đông Âu hoàn thành là gì?", options: [{ text: "Hoàn thành những nhiệm vụ của cách mạng dân chủ nhân dân (cải cách ruộng đất, quốc hữu hóa xí nghiệp tư bản, thực hiện quyền tự do dân chủ).", correct: true }, { text: "Công nghiệp hóa và điện khí hóa toàn quốc.", correct: false }, { text: "Chuyển sang kinh tế thị trường XHCN.", correct: false }, { text: "Cải tổ hệ thống chính trị.", correct: false }], exp: "Giai đoạn 1945–1949 thực hiện các nhiệm vụ của cách mạng dân chủ nhân dân." },
+  { id: 109, lesson: 4, tags: ["b4", "moc"], q: "Giai đoạn từ năm 1949 đến giữa những năm 70 của thế kỉ XX ở Đông Âu có đặc điểm nổi bật nào?", options: [{ text: "Giai đoạn phát triển của công cuộc xây dựng CNXH: công nghiệp hóa, điện khí hóa toàn quốc, phát triển nông nghiệp.", correct: true }, { text: "Lâm vào suy thoái và khủng hoảng trầm trọng.", correct: false }, { text: "Hoàn thành cách mạng dân chủ nhân dân.", correct: false }, { text: "Giải thể hệ thống XHCN.", correct: false }], exp: "Với sự giúp đỡ của Liên Xô và nỗ lực của nhân dân, các nước Đông Âu thực hiện công nghiệp hóa, điện khí hóa và phát triển nông nghiệp." },
+  { id: 110, lesson: 4, tags: ["b4", "moc"], q: "Nước Cộng hòa Nhân dân Trung Hoa thành lập và lựa chọn con đường đi lên chủ nghĩa xã hội vào năm nào?", options: [{ text: "Năm 1949.", correct: true }, { text: "Năm 1945.", correct: false }, { text: "Năm 1954.", correct: false }, { text: "Năm 1959.", correct: false }], exp: "Năm 1949, sau khi hoàn thành cách mạng dân tộc dân chủ nhân dân, nước CHND Trung Hoa thành lập." },
+  { id: 111, lesson: 4, tags: ["b4", "moc"], q: "Sau thắng lợi của cuộc kháng chiến chống thực dân Pháp năm nào, miền Bắc Việt Nam được giải phóng và đi lên xây dựng CNXH?", options: [{ text: "Năm 1954.", correct: true }, { text: "Năm 1945.", correct: false }, { text: "Năm 1975.", correct: false }, { text: "Năm 1976.", correct: false }], exp: "Năm 1954 miền Bắc hoàn toàn giải phóng và đi theo con đường xây dựng CNXH." },
+  { id: 112, lesson: 4, tags: ["b4", "moc"], q: "Mốc thời gian nào đánh dấu miền Nam Việt Nam được hoàn toàn giải phóng?", options: [{ text: "Tháng 4/1975.", correct: true }, { text: "Tháng 12/1975.", correct: false }, { text: "Năm 1976.", correct: false }, { text: "Năm 1954.", correct: false }], exp: "Miền Nam Việt Nam hoàn toàn giải phóng vào tháng 4/1975." },
+  { id: 113, lesson: 4, tags: ["b4", "moc"], q: "Cả nước Việt Nam hoàn thành thống nhất về mặt nhà nước và cùng tiến lên xây dựng chủ nghĩa xã hội vào năm nào?", options: [{ text: "Năm 1976.", correct: true }, { text: "Năm 1975.", correct: false }, { text: "Năm 1954.", correct: false }, { text: "Năm 1986.", correct: false }], exp: "Năm 1976 hoàn thành thống nhất đất nước về mặt nhà nước, cả nước tiến lên xây dựng CNXH." },
+  { id: 114, lesson: 4, tags: ["b4", "moc"], q: "Nước Cộng hòa Dân chủ Nhân dân Lào chính thức thành lập và đi theo con đường xây dựng CNXH vào mốc thời gian nào?", options: [{ text: "Tháng 12/1975.", correct: true }, { text: "Tháng 4/1975.", correct: false }, { text: "Năm 1976.", correct: false }, { text: "Năm 1954.", correct: false }], exp: "Tháng 12/1975, sau khi hoàn thành cách mạng giải phóng đất nước, nước CHDCND Lào chính thức thành lập." },
+  { id: 115, lesson: 4, tags: ["b4", "moc"], q: "Cách mạng Cu-ba thắng lợi, thành lập nước Cộng hòa Cu-ba vào năm nào?", options: [{ text: "Năm 1959.", correct: true }, { text: "Năm 1954.", correct: false }, { text: "Năm 1961.", correct: false }, { text: "Năm 1975.", correct: false }], exp: "Cách mạng Cu-ba thắng lợi năm 1959, thành lập nước Cộng hòa Cu-ba." },
+  { id: 116, lesson: 4, tags: ["b4", "moc"], q: "Từ năm nào Cu-ba chính thức bước vào thời kì xây dựng xã hội chủ nghĩa?", options: [{ text: "Năm 1961.", correct: true }, { text: "Năm 1959.", correct: false }, { text: "Năm 1965.", correct: false }, { text: "Năm 1991.", correct: false }], exp: "Từ năm 1961, Cu-ba bước vào thời kì xây dựng xã hội chủ nghĩa bất chấp cấm vận của Mỹ." },
+  { id: 117, lesson: 4, tags: ["b4"], q: "Sự kiện nào đánh dấu sự mở rộng, tăng cường sức mạnh của chủ nghĩa xã hội trên phạm vi toàn cầu ở châu Á?", options: [{ text: "Việc các nước châu Á, đặc biệt là Trung Quốc, đi theo con đường xây dựng CNXH.", correct: true }, { text: "Sự ra đời của Hội nghị Băng-đung.", correct: false }, { text: "Cuộc cải cách ở Xiêm.", correct: false }, { text: "Phong trào đòi độc lập ở In-đô-nê-xia.", correct: false }], exp: "Các nước châu Á (đặc biệt là Trung Quốc) đi lên CNXH đã mở rộng, tăng cường sức mạnh của CNXH toàn cầu." },
+  { id: 118, lesson: 4, tags: ["b4"], q: "Sau Chiến tranh thế giới thứ hai, không gian địa lí của hệ thống xã hội chủ nghĩa thế giới mở rộng như thế nào?", options: [{ text: "Trải dài từ châu Âu sang châu Á, lan tới vùng biển Ca-ri-bê thuộc khu vực Mỹ La-tinh.", correct: true }, { text: "Chỉ giới hạn ở Đông Âu và Liên Xô.", correct: false }, { text: "Trải dài từ châu Âu sang châu Phi và châu Đại Dương.", correct: false }, { text: "Chỉ tập trung tại khu vực châu Á - Thái Bình Dương.", correct: false }], exp: "CNXH từ phạm vi một nước đã trở thành hệ thống thế giới trải dài từ châu Âu sang châu Á đến vùng biển Ca-ri-bê (Cu-ba)." },
+  { id: 119, lesson: 4, tags: ["b4", "moc"], q: "Tốc độ tăng trưởng kinh tế của các nước XHCN Đông Âu bắt đầu có sự suy giảm từ thời điểm nào?", options: [{ text: "Nửa sau những năm 70 (thế kỉ XX).", correct: true }, { text: "Đầu những năm 60.", correct: false }, { text: "Những năm 80.", correct: false }, { text: "Đầu những năm 90.", correct: false }], exp: "Từ nửa sau những năm 70, tốc độ tăng trưởng kinh tế các nước XHCN Đông Âu bắt đầu suy giảm." },
+  { id: 120, lesson: 4, tags: ["b4", "moc"], q: "Các nước Đông Âu lâm vào thời kì suy thoái, khủng hoảng kinh tế - xã hội trầm trọng từ thời điểm nào?", options: [{ text: "Từ những năm 80 (thế kỉ XX).", correct: true }, { text: "Từ năm 1949.", correct: false }, { text: "Từ giữa những năm 60.", correct: false }, { text: "Từ năm 1991.", correct: false }], exp: "Bước sang thập niên 80, các nước Đông Âu rơi vào suy thoái và khủng hoảng kinh tế - xã hội trầm trọng." },
+  { id: 121, lesson: 4, tags: ["b4", "moc"], q: "\"Bức tường Béc-lin\" ở Đức sụp đổ vào năm nào?", options: [{ text: "Năm 1989.", correct: true }, { text: "Năm 1986.", correct: false }, { text: "Năm 1990.", correct: false }, { text: "Năm 1991.", correct: false }], exp: "Bức tường Béc-lin sụp đổ năm 1989." },
+  { id: 122, lesson: 4, tags: ["b4", "moc"], q: "Việc thống nhất nước Đức (sáp nhập Cộng hòa Dân chủ Đức vào Cộng hòa Liên bang Đức) diễn ra vào năm nào?", options: [{ text: "Năm 1990.", correct: true }, { text: "Năm 1989.", correct: false }, { text: "Năm 1991.", correct: false }, { text: "Năm 1992.", correct: false }], exp: "Nước Đức thống nhất năm 1990 sau khi CHDC Đức sáp nhập vào CHLB Đức." },
+  { id: 123, lesson: 4, tags: ["b4", "moc"], q: "Nhà nước Liên bang Xô viết tan rã, chấm dứt chế độ xã hội chủ nghĩa ở Liên Xô vào mốc thời gian nào?", options: [{ text: "Tháng 12/1991.", correct: true }, { text: "Tháng 10/1989.", correct: false }, { text: "Tháng 12/1990.", correct: false }, { text: "Tháng 4/1991.", correct: false }], exp: "Tháng 12/1991, Nhà nước Liên bang Xô viết chính thức tan rã." },
+  { id: 124, lesson: 4, tags: ["b4", "moc"], q: "Chế độ xã hội chủ nghĩa ở Liên Xô đã tồn tại trong khoảng thời gian bao lâu trước khi tan rã năm 1991?", options: [{ text: "Hơn 70 năm.", correct: true }, { text: "Gần 50 năm.", correct: false }, { text: "Gần 60 năm.", correct: false }, { text: "Hơn 90 năm.", correct: false }], exp: "Chế độ XHCN ở Liên Xô tồn tại hơn 70 năm trước khi tan rã vào tháng 12/1991." },
+  { id: 125, lesson: 4, tags: ["b4"], q: "Sự tan rã của chế độ XHCN ở Liên Xô và các nước Đông Âu đánh dấu điều gì?", options: [{ text: "Hệ thống xã hội chủ nghĩa thế giới không còn tồn tại.", correct: true }, { text: "CNXH biến mất hoàn toàn trên toàn thế giới.", correct: false }, { text: "Các nước châu Á từ bỏ con đường XHCN.", correct: false }, { text: "Chiến tranh lạnh tiếp tục leo thang mạnh mẽ.", correct: false }], exp: "Chỉ đánh dấu hệ thống XHCN thế giới không còn tồn tại, còn ở châu Á và Mỹ La-tinh nhiều nước vẫn kiên định đi lên CNXH." },
+  { id: 126, lesson: 4, tags: ["b4"], q: "Sai lầm nào trong quá trình cải cách, cải tổ đã TRỰC TIẾP dẫn đến sự sụp đổ CNXH ở Đông Âu và tan rã của Liên Xô?", options: [{ text: "Đổi mới chính trị đi trước cải tổ kinh tế; xóa bỏ vai trò lãnh đạo của Đảng Cộng sản.", correct: true }, { text: "Đổi mới kinh tế quá nhanh khi chưa thay đổi chính trị.", correct: false }, { text: "Áp dụng ồ ạt công nghệ hiện đại vào sản xuất.", correct: false }, { text: "Ngừng hẳn quan hệ ngoại giao với các nước châu Á.", correct: false }], exp: "Đây là nguyên nhân thứ ba trong đề cương." },
+  { id: 127, lesson: 4, tags: ["b4"], q: "Nguyên nhân thứ hai trong đề cương dẫn đến trì trệ kinh tế kéo dài ở Liên Xô và Đông Âu là gì?", options: [{ text: "Không áp dụng kịp thời thành tựu cách mạng khoa học - công nghệ hiện đại vào sản xuất.", correct: true }, { text: "Thiếu hoàn toàn nguồn tài nguyên khoáng sản.", correct: false }, { text: "Bị các nước châu Mỹ cô lập thương mại hoàn toàn.", correct: false }, { text: "Không có dân số trong độ tuổi lao động.", correct: false }], exp: "Không áp dụng kịp thời thành tựu KH–CN khiến năng suất lao động suy giảm, kinh tế trì trệ kéo dài." },
+  { id: 128, lesson: 4, tags: ["b4", "moc"], q: "Đường lối đổi mới ở Việt Nam bắt đầu từ năm nào?", options: [{ text: "Năm 1986.", correct: true }, { text: "Năm 1976.", correct: false }, { text: "Năm 1978.", correct: false }, { text: "Năm 1991.", correct: false }], exp: "Công cuộc Đổi mới ở Việt Nam bắt đầu từ năm 1986." },
+  { id: 129, lesson: 4, tags: ["b4", "moc"], q: "Lào bắt đầu thực hiện đường lối đổi mới toàn diện theo định hướng xã hội chủ nghĩa từ năm nào?", options: [{ text: "Năm 1986.", correct: true }, { text: "Năm 1975.", correct: false }, { text: "Năm 1978.", correct: false }, { text: "Năm 1991.", correct: false }], exp: "Từ năm 1986, Lào thực hiện đường lối đổi mới toàn diện theo định hướng XHCN." },
+  { id: 130, lesson: 4, tags: ["b4"], q: "Sau hơn 35 năm đổi mới, hai nhiệm vụ chiến lược mà nhân dân Lào thực hiện thành công là gì?", options: [{ text: "Xây dựng, bảo vệ đất nước và hội nhập quốc tế.", correct: true }, { text: "Công nghiệp hóa nặng và xuất khẩu vũ khí.", correct: false }, { text: "Xóa bỏ hoàn toàn khu vực tư nhân và đóng cửa biên giới.", correct: false }, { text: "Khôi phục chế độ cũ và mở rộng lãnh thổ.", correct: false }], exp: "Hai nhiệm vụ chiến lược của Lào là xây dựng, bảo vệ đất nước và hội nhập quốc tế." },
+  { id: 131, lesson: 4, tags: ["b4"], q: "Từ năm 1991 đến nay, những quốc gia nào ở châu Á và Mỹ La-tinh vẫn kiên định con đường xây dựng CNXH?", options: [{ text: "Trung Quốc, Việt Nam, Lào (châu Á) và Cu-ba (Mỹ La-tinh).", correct: true }, { text: "Trung Quốc, Nhật Bản, Lào và Bra-xin.", correct: false }, { text: "Việt Nam, Xiêm, Lào và Cu-ba.", correct: false }, { text: "Nga, Trung Quốc, Việt Nam và Mê-hi-cô.", correct: false }], exp: "Đó là Trung Quốc, Việt Nam, Lào ở châu Á và Cu-ba ở khu vực Mỹ La-tinh." },
+  { id: 132, lesson: 4, tags: ["b4", "moc"], q: "Trung Quốc chính thức thực hiện công cuộc cải cách - mở cửa từ mốc thời gian nào?", options: [{ text: "Tháng 12/1978.", correct: true }, { text: "Tháng 12/1975.", correct: false }, { text: "Năm 1986.", correct: false }, { text: "Năm 1991.", correct: false }], exp: "Từ tháng 12/1978, Trung Quốc thực hiện công cuộc cải cách – mở cửa." },
+  { id: 133, lesson: 4, tags: ["b4"], q: "Trung Quốc đã chuyển đổi thành công sang mô hình kinh tế nào trong công cuộc cải cách - mở cửa?", options: [{ text: "Nền kinh tế thị trường xã hội chủ nghĩa.", correct: true }, { text: "Nền kinh tế tập trung, quan liêu, bao cấp.", correct: false }, { text: "Nền kinh tế tự cung tự cấp hoàn toàn.", correct: false }, { text: "Nền kinh tế kế hoạch hóa không có thị trường.", correct: false }], exp: "Chuyển đổi thành công sang nền kinh tế thị trường xã hội chủ nghĩa." },
+  { id: 134, lesson: 4, tags: ["b4", "moc"], q: "Theo số liệu đề cương, GDP Trung Quốc tăng từ mức năm 1978 lên mức năm 2021 như thế nào?", options: [{ text: "Từ 367,9 tỉ nhân dân tệ (1978) lên 114 nghìn tỉ nhân dân tệ (2021).", correct: true }, { text: "Từ 36,79 tỉ lên 11,4 nghìn tỉ nhân dân tệ.", correct: false }, { text: "Từ 114 tỉ lên 367,9 nghìn tỉ nhân dân tệ.", correct: false }, { text: "Từ 500 tỉ lên 80 nghìn tỉ nhân dân tệ.", correct: false }], exp: "Tổng sản phẩm trong nước (GDP) của Trung Quốc tăng từ 367,9 tỉ NDT (1978) lên 114 nghìn tỉ NDT (2021)." },
+  { id: 135, lesson: 4, tags: ["b4", "moc"], q: "Bình quân tăng trưởng GDP hàng năm của Trung Quốc giai đoạn 1980 - 2017 là bao nhiêu?", options: [{ text: "9,5% (vượt xa mức trung bình thế giới là 2,9%).", correct: true }, { text: "2,9% (thấp hơn thế giới 9,5%).", correct: false }, { text: "6,5% (bằng mức trung bình thế giới).", correct: false }, { text: "14,5% (gấp đôi châu Á).", correct: false }], exp: "Bình quân tăng trưởng hàng năm giai đoạn 1980–2017 của Trung Quốc đạt 9,5% so với mức trung bình thế giới là 2,9%." },
+  { id: 136, lesson: 4, tags: ["b4", "moc"], q: "Từ năm nào quy mô GDP của Trung Quốc vươn lên đứng vị trí thứ HAI thế giới (từ thứ tám trong thập kỉ 80)?", options: [{ text: "Năm 2010.", correct: true }, { text: "Năm 2003.", correct: false }, { text: "Năm 2008.", correct: false }, { text: "Năm 2021.", correct: false }], exp: "Quy mô GDP của Trung Quốc vươn lên thứ hai thế giới từ năm 2010." },
+  { id: 137, lesson: 4, tags: ["b4", "moc"], q: "Năm 2003, Trung Quốc phóng thành công tàu vũ trụ có người lái nào?", options: [{ text: "Tàu Thần Châu 5 (trở thành nước thứ 3 sau Nga, Mỹ).", correct: true }, { text: "Tàu Thần Châu 1.", correct: false }, { text: "Tàu Phượng Hoàng 5.", correct: false }, { text: "Tàu Bắc Đẩu 5.", correct: false }], exp: "Năm 2003 phóng thành công tàu Thần Châu 5, trở thành quốc gia thứ 3 sau Nga, Mỹ có tàu cùng con người bay vào vũ trụ." },
+  { id: 138, lesson: 4, tags: ["b4"], q: "Hệ thống định vị vệ tinh do Trung Quốc tự xây dựng có tên là gì?", options: [{ text: "Bắc Đẩu.", correct: true }, { text: "Thần Châu.", correct: false }, { text: "Trường Giang.", correct: false }, { text: "Thiên Cung.", correct: false }], exp: "Hệ thống định vị vệ tinh của Trung Quốc là Bắc Đẩu." },
+  { id: 139, lesson: 4, tags: ["b4", "moc"], q: "Kế hoạch quốc gia trung hạn và dài hạn về cải cách giáo dục và phát triển của Trung Quốc (hướng tới cường quốc đổi mới sáng tạo) thuộc giai đoạn nào?", options: [{ text: "Giai đoạn 2010 - 2020.", correct: true }, { text: "Giai đoạn 1978 - 1990.", correct: false }, { text: "Giai đoạn 1995 - 2005.", correct: false }, { text: "Giai đoạn 2021 - 2030.", correct: false }], exp: "Mục tiêu của kế hoạch giai đoạn 2010–2020 là đưa Trung Quốc trở thành cường quốc đổi mới sáng tạo hàng đầu thế giới." },
+  { id: 140, lesson: 4, tags: ["b4", "moc"], q: "Thứ tự thời gian ĐÚNG của các sự kiện CNXH từ 1949 đến 1991?", options: [{ text: "CHND Trung Hoa thành lập (1949) → Cách mạng Cu-ba thắng lợi (1959) → CHDCND Lào thành lập (1975) → Bức tường Béc-lin sụp đổ (1989) → Liên Xô tan rã (1991).", correct: true }, { text: "Cách mạng Cu-ba thắng lợi → CHND Trung Hoa thành lập → CHDCND Lào thành lập → Liên Xô tan rã → Bức tường Béc-lin sụp đổ.", correct: false }, { text: "CHND Trung Hoa thành lập → CHDCND Lào thành lập → Cách mạng Cu-ba thắng lợi → Bức tường Béc-lin sụp đổ → Liên Xô tan rã.", correct: false }, { text: "CHND Trung Hoa thành lập → Cách mạng Cu-ba thắng lợi → Bức tường Béc-lin sụp đổ → CHDCND Lào thành lập → Liên Xô tan rã.", correct: false }], exp: "Trình tự đúng: 1949 → 1959 → 12/1975 → 1989 → 12/1991." },
+  // Bài 5 (41-60)
+  { id: 141, lesson: 5, tags: ["b5", "moc"], q: "Các nước phương Tây bắt đầu mở rộng quá trình xâm nhập vào các nước Đông Nam Á từ thời điểm nào?", options: [{ text: "Đầu thế kỉ XVI.", correct: true }, { text: "Cuối thế kỉ XVIII.", correct: false }, { text: "Giữa thế kỉ XIX.", correct: false }, { text: "Đầu thế kỉ XX.", correct: false }], exp: "Từ đầu thế kỉ XVI, phương Tây bắt đầu mở rộng xâm nhập vào Đông Nam Á." },
+  { id: 142, lesson: 5, tags: ["b5"], q: "Quá trình xâm nhập ban đầu của các nước phương Tây vào Đông Nam Á được thực hiện thông qua hoạt động nào?", options: [{ text: "Buôn bán và truyền giáo, sau đó là các cuộc chiến tranh xâm lược.", correct: true }, { text: "Viện trợ nông nghiệp và du lịch.", correct: false }, { text: "Liên minh quân sự chống phong kiến.", correct: false }, { text: "Trao đổi giáo dục và khoa học.", correct: false }], exp: "Lúc đầu qua buôn bán và truyền giáo, sau đó mới phát động chiến tranh xâm lược." },
+  { id: 143, lesson: 5, tags: ["b5"], q: "Mục đích CHÍNH của các nước phương Tây khi xâm lược Đông Nam Á là gì?", options: [{ text: "Cướp đoạt tài nguyên thiên nhiên, của cải, vàng bạc.", correct: true }, { text: "Khai hóa văn minh và nâng cao dân trí.", correct: false }, { text: "Giúp các nước ĐNÁ xây dựng công nghiệp nặng.", correct: false }, { text: "Ngăn chặn ảnh hưởng văn hóa từ châu Mỹ.", correct: false }], exp: "Mục đích chính là cướp đoạt tài nguyên thiên nhiên, của cải, vàng bạc." },
+  { id: 144, lesson: 5, tags: ["b5"], q: "Bối cảnh bên trong các nước Đông Nam Á khi thực dân phương Tây đẩy mạnh xâm lược?", options: [{ text: "Phần lớn các nước bước vào thời kì suy thoái, khủng hoảng của chế độ phong kiến.", correct: true }, { text: "Chế độ tư bản chủ nghĩa phát triển cực thịnh.", correct: false }, { text: "Các nước liên minh chặt chẽ về quân sự.", correct: false }, { text: "Nền kinh tế công nghiệp phát triển mạnh.", correct: false }], exp: "Chế độ phong kiến suy thoái, khủng hoảng cả về chính trị, kinh tế và xã hội." },
+  { id: 145, lesson: 5, tags: ["b5", "moc"], q: "Thực dân Hà Lan bắt đầu xâm nhập và hoàn thành xâm lược In-đô-nê-xia vào mốc thời gian nào?", options: [{ text: "Bắt đầu cuối thế kỉ XVI; hoàn thành xâm lược và đặt ách thống trị vào thế kỉ XIX.", correct: true }, { text: "Bắt đầu thế kỉ XV; hoàn thành thế kỉ XVII.", correct: false }, { text: "Bắt đầu giữa thế kỉ XIX; hoàn thành 1885.", correct: false }, { text: "Bắt đầu 1858; hoàn thành 1893.", correct: false }], exp: "Hà Lan bắt đầu xâm nhập cuối thế kỉ XVI và hoàn thành xâm lược vào thế kỉ XIX." },
+  { id: 146, lesson: 5, tags: ["b5", "moc"], q: "Sau cuộc chiến tranh Mỹ - Tây Ban Nha năm nào, Phi-líp-pin chuyển từ thuộc địa của Tây Ban Nha sang thuộc địa của Mỹ?", options: [{ text: "Năm 1898.", correct: true }, { text: "Năm 1885.", correct: false }, { text: "Năm 1893.", correct: false }, { text: "Năm 1907.", correct: false }], exp: "Cuộc chiến tranh Mỹ – Tây Ban Nha diễn ra năm 1898." },
+  { id: 147, lesson: 5, tags: ["b5", "moc"], q: "Ma-lai-xi-a, Xin-ga-po và Bru-nây hoàn toàn rơi vào tay thực dân Anh vào thời gian nào?", options: [{ text: "Cuối thế kỉ XIX - đầu thế kỉ XX.", correct: true }, { text: "Cuối thế kỉ XVI - đầu thế kỉ XVII.", correct: false }, { text: "Giữa thế kỉ XVIII.", correct: false }, { text: "Sau năm 1945.", correct: false }], exp: "Toàn bộ lãnh thổ Ma-lai-xi-a, Xin-ga-po và Bru-nây rơi vào tay Anh vào cuối thế kỉ XIX – đầu thế kỉ XX." },
+  { id: 148, lesson: 5, tags: ["b5", "moc"], q: "Trải qua hơn 60 năm (1824 - 1885), thực dân Anh đã thôn tính quốc gia nào ở Đông Nam Á?", options: [{ text: "Miến Điện (My-an-ma).", correct: true }, { text: "Phi-líp-pin.", correct: false }, { text: "In-đô-nê-xia.", correct: false }, { text: "Vương quốc Xiêm.", correct: false }], exp: "Anh tiến hành xâm lược Miến Điện trong hơn 60 năm (1824–1885)." },
+  { id: 149, lesson: 5, tags: ["b5", "moc"], q: "Thực dân Pháp phải trải qua cuộc chiến tranh kéo dài gần nửa thế kỉ (1858 - 1893) mới hoàn thành xâm chiếm những nước nào?", options: [{ text: "3 nước Đông Dương (Việt Nam, Lào, Cam-pu-chia).", correct: true }, { text: "Việt Nam, Xiêm, Miến Điện.", correct: false }, { text: "In-đô-nê-xia, Ma-lai-xi-a, Xin-ga-po.", correct: false }, { text: "Phi-líp-pin, Bru-nây, Lào.", correct: false }], exp: "Pháp hoàn thành xâm chiếm 3 nước Đông Dương (Việt Nam, Lào, Cam-pu-chia) trong giai đoạn 1858–1893." },
+  { id: 150, lesson: 5, tags: ["b5"], q: "Cặp \"Quốc gia bị xâm lược – Thực dân xâm lược\" nào sau đây KHÔNG đúng?", options: [{ text: "Phi-líp-pin – Hà Lan.", correct: true }, { text: "In-đô-nê-xia – Hà Lan.", correct: false }, { text: "Miến Điện – Anh.", correct: false }, { text: "Đông Dương – Pháp.", correct: false }], exp: "Phi-líp-pin là thuộc địa của Tây Ban Nha, sau là Mỹ (không phải Hà Lan)." },
+  { id: 151, lesson: 5, tags: ["b5"], q: "Về văn hóa - xã hội, bên cạnh chính sách ngu dân, thực dân phương Tây thi hành thủ đoạn nào để đầu độc người dân bản địa?", options: [{ text: "Đầu độc bằng rượu và thuốc phiện.", correct: true }, { text: "Cấm hoàn toàn giao thương đường biển.", correct: false }, { text: "Miễn toàn bộ thuế giáo dục.", correct: false }, { text: "Cấm người dân sản xuất lúa gạo.", correct: false }], exp: "Cùng với chính sách ngu dân, thực dân thi hành chính sách đầu độc bằng rượu, thuốc phiện để dễ bề cai trị." },
+  { id: 152, lesson: 5, tags: ["b5"], q: "Về chính trị, chính sách cai trị điển hình của thực dân phương Tây nhằm làm suy yếu sức mạnh các nước Đông Nam Á là gì?", options: [{ text: "Áp đặt cai trị trực tiếp hoặc gián tiếp và thực hiện chính sách “chia để trị”.", correct: true }, { text: "Trao quyền tự chủ hoàn toàn cho người bản địa.", correct: false }, { text: "Xóa bỏ bộ máy quân đội bảo vệ chính quyền thuộc địa.", correct: false }, { text: "Thống nhất mọi dân tộc thành một khối đoàn kết.", correct: false }], exp: "Cai trị trực tiếp hoặc gián tiếp kết hợp chính sách “chia để trị”." },
+  { id: 153, lesson: 5, tags: ["b5", "moc"], q: "Từ năm 1851, vị vua nào của Xiêm tiến hành cải cách và chủ trương mở cửa buôn bán với nước ngoài?", options: [{ text: "Vua Ra-ma IV.", correct: true }, { text: "Vua Ra-ma V.", correct: false }, { text: "Vua Ra-ma III.", correct: false }, { text: "Vua Ra-ma VI.", correct: false }], exp: "Từ năm 1851, vua Ra-ma IV tiến hành cải cách, mở cửa buôn bán với nước ngoài." },
+  { id: 154, lesson: 5, tags: ["b5", "moc"], q: "Từ năm 1868, vị vua nào của Xiêm đẩy mạnh hàng loạt cải cách quan trọng về kinh tế, chính trị, giáo dục, ngoại giao?", options: [{ text: "Vua Ra-ma V.", correct: true }, { text: "Vua Ra-ma IV.", correct: false }, { text: "Vua Ra-ma II.", correct: false }, { text: "Vua Ra-ma VII.", correct: false }], exp: "Dưới thời vua Ra-ma V (từ năm 1868), Xiêm tiến hành hàng loạt cải cách quan trọng trên nhiều lĩnh vực." },
+  { id: 155, lesson: 5, tags: ["b5", "moc"], q: "Trong nông nghiệp, biện pháp cải cách năm 1874 ở Xiêm là gì?", options: [{ text: "Áp dụng biện pháp miễn trừ và giảm thuế nông nghiệp.", correct: true }, { text: "Ban hành quy định quản lí ruộng đất hiện đại.", correct: false }, { text: "Khuyến khích xây dựng đường sắt cao tốc.", correct: false }, { text: "Công bố chương trình giáo dục đầu tiên.", correct: false }], exp: "Năm 1874, Xiêm miễn trừ và giảm thuế nông nghiệp; đến đầu TK XX ban hành quy định quản lí ruộng đất hiện đại." },
+  { id: 156, lesson: 5, tags: ["b5"], q: "Trong cải cách kinh tế, việc mở cửa buôn bán và phát triển công nghiệp, đường sắt đã biến thành phố nào của Xiêm thành trung tâm buôn bán của khu vực?", options: [{ text: "Băng Cốc.", correct: true }, { text: "Ma-ni-la.", correct: false }, { text: "Gia-các-ta.", correct: false }, { text: "Xin-ga-po.", correct: false }], exp: "Mở cửa nền kinh tế biến Băng Cốc thành trung tâm buôn bán của khu vực." },
+  { id: 157, lesson: 5, tags: ["b5", "moc"], q: "Ba mốc năm 1892, 1897 và 1898 trong cải cách của vua Ra-ma V lần lượt tương ứng với những sự kiện nào?", options: [{ text: "1892: cải cách hành chính theo mô hình phương Tây; 1897: công du châu Âu; 1898: công bố chương trình giáo dục đầu tiên.", correct: true }, { text: "1892: công du châu Âu; 1897: công bố chương trình giáo dục đầu tiên; 1898: cải cách hành chính.", correct: false }, { text: "1892: công bố chương trình giáo dục đầu tiên; 1897: cải cách hành chính; 1898: công du châu Âu.", correct: false }, { text: "1892: miễn giảm thuế nông nghiệp; 1897: cải cách hành chính; 1898: cắt đất cho Pháp.", correct: false }], exp: "Trình tự chính xác: 1892 (Hành chính) → 1897 (Công du châu Âu) → 1898 (Giáo dục)." },
+  { id: 158, lesson: 5, tags: ["b5", "moc"], q: "Theo hiệp ước năm 1907 và năm 1909, Xiêm lần lượt cắt nhượng các vùng lãnh thổ ảnh hưởng nào và cho ai?", options: [{ text: "1907: cắt Lào, Cam-pu-chia cho Pháp; 1909: cắt Mã Lai cho Anh.", correct: true }, { text: "1907: cắt Mã Lai cho Anh; 1909: cắt Lào, Cam-pu-chia cho Pháp.", correct: false }, { text: "1907: cắt Miến Điện cho Anh; 1909: cắt Phi-líp-pin cho Mỹ.", correct: false }, { text: "1907: cắt Lào cho Mỹ; 1909: cắt Cam-pu-chia cho Hà Lan.", correct: false }], exp: "Năm 1907 cắt vùng ảnh hưởng ở Lào, Cam-pu-chia cho Pháp; năm 1909 cắt vùng ảnh hưởng ở Mã Lai cho Anh." },
+  { id: 159, lesson: 5, tags: ["b5"], q: "Ý nghĩa quan trọng nhất về mô hình phát triển kinh tế - xã hội của công cuộc cải cách ở Xiêm là gì?", options: [{ text: "Đưa Xiêm phát triển theo con đường tư bản chủ nghĩa (TBCN), từng bước hội nhập với thế giới.", correct: true }, { text: "Biến Xiêm thành cường quốc quân sự số một thế giới.", correct: false }, { text: "Đưa Xiêm tiến thẳng lên chủ nghĩa xã hội.", correct: false }, { text: "Biến Xiêm thành thuộc địa kiểu mới của Hà Lan.", correct: false }], exp: "Cải cách thúc đẩy sản xuất, mở cửa xuất khẩu, đưa Xiêm phát triển theo con đường TBCN và hội nhập thế giới." },
+  { id: 160, lesson: 5, tags: ["b5", "moc"], q: "Sắp xếp đúng thứ tự thời gian các mốc ở Bài 5: (1) Pháp bắt đầu đánh Đông Dương; (2) Ra-ma V đẩy mạnh cải cách; (3) Anh hoàn thành thôn tính Miến Điện; (4) Chiến tranh Mỹ - Tây Ban Nha; (5) Xiêm cắt đất Mã Lai cho Anh.", options: [{ text: "1858 (Pháp đánh ĐD) → 1868 (Ra-ma V) → 1885 (Anh xong Miến Điện) → 1898 (Mỹ - TBN) → 1909 (cắt Mã Lai cho Anh).", correct: true }, { text: "1868 (Ra-ma V) → 1858 (Pháp đánh ĐD) → 1885 (Anh xong Miến Điện) → 1909 (cắt Mã Lai) → 1898 (Mỹ - TBN).", correct: false }, { text: "1858 (Pháp đánh ĐD) → 1885 (Anh xong Miến Điện) → 1868 (Ra-ma V) → 1898 (Mỹ - TBN) → 1909 (cắt Mã Lai).", correct: false }, { text: "1858 (Pháp đánh ĐD) → 1868 (Ra-ma V) → 1898 (Mỹ - TBN) → 1885 (Anh xong Miến Điện) → 1909 (cắt Mã Lai).", correct: false }], exp: "Trình tự thời gian đúng: 1858 → 1868 → 1885 → 1898 → 1909." }
+];
+
+const TF_QUESTIONS = [
+  {
+    id: 1, lesson: 5,
+    quote: "... Điểm chung của chính sách thống trị thực dân ở Đông Nam Á là khai thác, vơ vét và bòn rút các quốc gia trong khu vực bằng chính sách thuế khoá đánh vào các tầng lớp nhân dân bản địa, cướp ruộng đất lập đồn điền, bóc lột sức người, khai thác tài nguyên; thông qua khai thác triệt để sản phẩm nông nghiệp, tiếp tục đầu tư để bóc lột lâu dài trong công nghiệp... Vì vậy, cao su, cà phê, chè, lúa gạo là những sản vật đặc trưng của Đông Nam Á được thực dân phương Tây chú ý khai thác từ sớm.",
+    cite: "(Lương Ninh (Chủ biên), Đông Nam Á: Lịch sử từ nguyên thủy đến ngày nay, NXB Chính trị quốc gia, Hà Nội, 2018, tr. 377)",
+    items: [
+      { key: "a", text: "Đoạn tư liệu nói về quá trình xâm lược của các nước thực dân phương Tây đối với khu vực Đông Nam Á.", ans: false, exp: "Tư liệu phản ánh chính sách thống trị/khai thác bóc lột thuộc địa, không phải quá trình xâm lược." },
+      { key: "b", text: "Chính sách khai thác thuộc địa của thực dân phương Tây ở Đông Nam Á không chỉ nhằm thu lợi trước mắt mà còn hướng tới việc duy trì sự phụ thuộc lâu dài của các quốc gia trong khu vực.", ans: true, exp: "Tư liệu nêu rõ “tiếp tục đầu tư để bóc lột lâu dài trong công nghiệp...”." },
+      { key: "c", text: "Từ chính sách khai thác thuộc địa của thực dân phương Tây ở Đông Nam Á có thể nhận thấy sự chuyển biến của nền kinh tế khu vực trong thời kì này chủ yếu xuất phát từ nhu cầu phục vụ lợi ích của chính quyền thuộc địa.", ans: true, exp: "Việc tập trung khai thác nông sản đặc trưng và tài nguyên nhằm phục vụ lợi ích thực dân." },
+      { key: "d", text: "Sự phát triển của các ngành sản xuất nông sản xuất khẩu như cao su, cà phê, chè, lúa gạo dưới thời thuộc địa cho thấy thực dân phương Tây tập trung phát triển công nghiệp nặng ở Đông Nam Á.", ans: false, exp: "Các sản vật nêu trên là nông sản/cây công nghiệp nhiệt đới, không phải công nghiệp nặng." }
+    ]
+  },
+  {
+    id: 2, lesson: 5,
+    quote: "Trong tác phẩm Bản án chế độ thực dân Pháp, Nguyễn Ái Quốc đã tố cáo chính sách thống trị của thực dân Pháp: “Một bên là những người bản xứ, họ phải đổ mồ hôi, sôi nước mắt trong những lao tác nặng nhọc nhất và bạc bẽo nhất để kiếm sống một cách chật vật, và hầu như chỉ bằng sức của họ thôi để nuôi mọi ngân quỹ của chính quyền. Một bên là những người Pháp và người nước ngoài; họ đều đi lại tự do, tự dành cho mình tất cả các tài nguyên của đất nước, chiếm đoạt toàn bộ xuất nhập khẩu và tất cả các ngành nghề béo bở nhất, bóc lột trắng trợn trong cảnh dốt nát và nghèo khổ của nhân dân”.",
+    cite: "(Hồ Chí Minh, Toàn tập, Tập 1, NXB Chính trị quốc gia Sự thật, 2011, tr. 12)",
+    items: [
+      { key: "a", text: "Đoạn trích trong Bản án chế độ thực dân Pháp phản ánh sự đối lập về quyền lợi kinh tế và địa vị xã hội giữa người bản xứ với thực dân Pháp trong quá trình cai trị thuộc địa.", ans: true, exp: "Đoạn trích đối chiếu hai bên: người bản xứ lao động kiệt quệ với người Pháp nắm tài nguyên, xuất nhập khẩu, đặc quyền." },
+      { key: "b", text: "Chính sách thống trị của thực dân Pháp được Nguyễn Ái Quốc phản ánh trong tư liệu chủ yếu nhằm khai hóa văn minh và cải thiện đời sống của nhân dân thuộc địa.", ans: false, exp: "Mục đích thực chất là vơ vét, bóc lột trắng trợn trong cảnh dốt nát, nghèo khổ của nhân dân." },
+      { key: "c", text: "Những hạn chế về kinh tế và xã hội của các nước thuộc địa đầu thế kỉ XX chủ yếu bắt nguồn từ việc người dân bản địa chưa có khả năng khai thác hiệu quả nguồn tài nguyên của đất nước.", ans: false, exp: "Nguyên nhân chủ yếu là do sự áp bức, bóc lột và độc chiếm tài nguyên của chính quyền thực dân." },
+      { key: "d", text: "Từ nội dung đoạn trích có thể rút ra rằng sự giàu có của chính quyền thuộc địa và các tầng lớp thực dân ở Đông Dương có sự đóng góp lớn từ quá trình lao động và sự bóc lột đối với nhân dân bản xứ.", ans: true, exp: "Tư liệu nhấn mạnh “hầu như chỉ bằng sức của họ thôi để nuôi mọi ngân quỹ của chính quyền”." }
+    ]
+  },
+  {
+    id: 3, lesson: 5,
+    quote: "... Biện pháp bóc lột phổ biến nhất đối với các thuộc địa là tăng thuế cũ và đặt ra nhiều loại thuế mới, mở mang đồn điền, khai thác mọi tài nguyên, đẩy mạnh bắt lính, đàn áp mọi phong trào yêu nước, giải phóng dân tộc. Những biện pháp này vừa làm cho nhân dân ngày càng kiệt quệ vừa làm cho họ lệ thuộc nhiều hơn vào bộ máy thống trị. Điểm nổi bật là cùng với sự bóc lột vô nhân đạo, thực dân còn tiến hành chính sách chia để trị, vốn là chính sách cổ điển sử dụng trong phạm vi một thuộc địa và giữa các thuộc địa và chính quốc.",
+    cite: "(Phan Ngọc Liên (Chủ biên), Lịch sử thế giới cận đại, Quyển 2, Nxb Đại học Sư phạm Hà Nội, tr.106)",
+    items: [
+      { key: "a", text: "Biện pháp bóc lột phổ biến nhất của chủ nghĩa thực dân đối với các thuộc địa là tăng thuế cũ và đặt ra nhiều loại thuế mới.", ans: true, exp: "Khớp trực tiếp câu mở đầu tư liệu." },
+      { key: "b", text: "Việc tăng thuế, mở rộng đồn điền và khai thác tài nguyên của thực dân ở các thuộc địa cho thấy mục tiêu chủ yếu của các nước thực dân là phục vụ lợi ích kinh tế của chính quốc.", ans: true, exp: "Các biện pháp bóc lột nhằm vơ vét tài nguyên và nuôi chính quốc." },
+      { key: "c", text: "Những chính sách bóc lột của thực dân ở thuộc địa đã thúc đẩy nền kinh tế thuộc địa phát triển toàn diện và nâng cao đời sống của đại bộ phận nhân dân bản địa.", ans: false, exp: "Tư liệu khẳng định các biện pháp đó “làm cho nhân dân ngày càng kiệt quệ”." },
+      { key: "d", text: "Sự kết hợp giữa bóc lột kinh tế và đàn áp chính trị trong chính sách cai trị thuộc địa đã khiến các phong trào yêu nước của nhân dân gặp nhiều khó khăn trong quá trình đấu tranh.", ans: true, exp: "Kết hợp bóc lột, bắt lính, đàn áp và “chia để trị” gây khó khăn lớn cho phong trào yêu nước." }
+    ]
+  },
+  {
+    id: 4, lesson: 4,
+    quote: "... Hệ thống chủ nghĩa xã hội thế giới sau chiến tranh đã ảnh hưởng to lớn đến tiến trình phát triển của thế giới, là thành trì của hòa bình, chỗ dựa của cách mạng thế giới. Dưới tác động của chủ nghĩa xã hội hiện thực, phong trào giải phóng dân tộc phát triển mạnh mẽ, hệ thống thuộc địa chủ nghĩa đế quốc bị thủ tiêu. Hơn 100 nước đã giành độc lập, nhiều nước trong số đó đã lựa chọn định hướng đi lên chủ nghĩa xã hội. Phong trào cộng sản và công nhân quốc tế không ngừng lớn mạnh. Chủ nghĩa tư bản buộc phải tự điều chỉnh cho phù hợp. Bộ mặt thế giới có sự thay đổi căn bản. [...]. Chủ nghĩa xã hội đã đóng vai trò là nhân tố quyết định trong cuộc đấu tranh vì hòa bình, độc lập dân tộc, dân chủ và tiến bộ thế giới.",
+    cite: "(Đỗ Thanh Bình (Chủ biên), Giáo trình lịch sử thế giới hiện đại, Quyển 1, Nxb Đại học Sư phạm Hà Nội, tr.122)",
+    items: [
+      { key: "a", text: "Sự phát triển của hệ thống xã hội chủ nghĩa đã góp phần thúc đẩy phong trào giải phóng dân tộc và làm tan rã hệ thống thuộc địa của chủ nghĩa đế quốc.", ans: true, exp: "Khớp trực tiếp tư liệu (hơn 100 nước giành độc lập)." },
+      { key: "b", text: "Hệ thống xã hội chủ nghĩa được hình thành từ khi Liên bang Cộng hòa xã hội chủ nghĩa Xô viết ra đời.", ans: false, exp: "Khi Liên Xô ra đời (1922), CNXH mới ở phạm vi một nước; sau Chiến tranh thế giới thứ hai mới trở thành hệ thống thế giới." },
+      { key: "c", text: "Sự tồn tại và phát triển của hệ thống xã hội chủ nghĩa đã tác động đến sự điều chỉnh và phát triển của chủ nghĩa tư bản trong nửa sau thế kỉ XX.", ans: true, exp: "Tư liệu ghi rõ: “Chủ nghĩa tư bản buộc phải tự điều chỉnh cho phù hợp”." },
+      { key: "d", text: "Nếu rút ra bài học từ sự biến đổi của thế giới sau chiến tranh, các quốc gia đang phát triển ngày nay có thể giữ vững độc lập hoàn toàn bằng cách biệt lập với kinh tế thế giới.", ans: false, exp: "Biệt lập không giúp phát triển; bài học là chủ động hội nhập, giữ vững độc lập tự chủ." }
+    ]
+  },
+  {
+    id: 5, lesson: 4,
+    quote: "Mỗi trẻ em sinh ra ở Cu-ba, khi lên 5 tuổi, đều có quyền bắt đầu những năm tháng đi học hoàn toàn miễn phí. Học xong mẫu giáo, các em sẽ được chuyển sang học tại một trường tiểu học. Phổ cập giáo dục áp dụng với mọi trẻ em từ 6 tuổi tới hết cấp hai cơ bản (thường là 15 tuổi). Giáo dục, gồm cả giáo dục đại học đều miễn phí với mọi công dân Cu-ba, không phân biệt giàu nghèo hay thành phần xã hội. Ngày nay, chế độ giáo dục bắt buộc ở Cu-ba là từ mẫu giáo đến lớp 9.... Cu-ba đứng số 1 thế giới về tỉ lệ đầu tư ngân sách cho giáo dục, chiếm tới 13% GDP. Với số lượng đi kèm chất lượng đào tạo hiện nay, UNESCO xếp Cu-ba là nước có hệ thống giáo dục tốt nhất khu vực Mĩ La-tinh, bất chấp việc Cu-ba là một trong những quốc gia kém phát triển nhất khu vực.",
+    cite: "(Theo Tạp chí Mặt trận, Cu-ba và hệ thống phúc lợi xã hội thuộc top đầu thế giới, phát hành ngày 10/8/2018)",
+    items: [
+      { key: "a", text: "Hệ thống giáo dục miễn phí luôn là ưu tiên hàng đầu của Cu-ba, thể hiện tính ưu việt của chủ nghĩa xã hội.", ans: true, exp: "Cu-ba đứng số 1 thế giới về tỉ lệ đầu tư ngân sách cho giáo dục (13% GDP) và miễn phí cả đại học." },
+      { key: "b", text: "Cu-ba thực hiện chính sách giáo dục bắt buộc đối với mọi trẻ em đến hết cấp hai cơ bản.", ans: true, exp: "Tư liệu ghi rõ giáo dục bắt buộc từ mẫu giáo đến lớp 9 (thường là 15 tuổi, hết cấp hai cơ bản)." },
+      { key: "c", text: "Do có nền kinh tế phát triển hàng đầu khu vực Mĩ La-tinh nên Cu-ba có điều kiện tốt nhất đầu tư cho giáo dục.", ans: false, exp: "Tư liệu ghi rõ “bất chấp việc Cu-ba là một trong những quốc gia kém phát triển nhất khu vực”." },
+      { key: "d", text: "Nếu áp dụng bài học từ tư liệu vào công cuộc xây dựng xã hội học tập ở các nước đang phát triển, ưu tiên cốt lõi là bảo đảm tính công bằng trong tiếp cận giáo dục cơ bản trước khi mở rộng các bậc cao hơn.", ans: true, exp: "Đây là bài học hợp lí về công bằng giáo dục." }
+    ]
+  },
+  {
+    id: 6, lesson: 4,
+    quote: "... Năm 2020, 75% thành phố của Trung Quốc với dân số 500 nghìn người trở lên có đường sắt cao tốc. Trong khi đó, ở Tây Ban Nha, quốc gia có mạng lưới đường sắt tốc độ cao lớn nhất châu Âu và đứng thứ 2 toàn cầu chỉ có hơn 3 nghìn km đường sắt chuyên dụng đáp ứng tàu tốc độ 250km/h. Ở Vương quốc Anh chỉ có 107km, trong khi ở Mĩ chỉ có 1 tuyến đường sắt gần như đủ tiêu chuẩn cho tàu cao tốc. Đến cuối năm 2021, tổng chiều dài đường sắt của Trung Quốc đã lên đến 150 nghìn km, bao gồm 40 nghìn km đường sắt tốc cao. Đường sắt cao tốc Trung Quốc hiện chiếm 66,3% tổng chiều dài đường sắt tốc độ cao trên toàn thế giới.",
+    cite: "(Theo Tạp chí Giao thông vận tải, Trung Quốc đã trở thành cường quốc đường sắt cao tốc như thế nào?)",
+    items: [
+      { key: "a", text: "Hiện nay, Trung Quốc là quốc gia có mạng lưới đường sắt cao tốc phát triển nhất thế giới.", ans: true, exp: "Chiếm 66,3% tổng chiều dài đường sắt tốc độ cao trên toàn thế giới (40 nghìn km tính đến cuối 2021)." },
+      { key: "b", text: "Tổng chiều dài đường sắt cao tốc của Trung Quốc nhiều hơn tổng chiều dài đường sắt cao tốc của Tây Ban Nha, Anh, Mĩ cộng lại.", ans: true, exp: "Trung Quốc có 40 nghìn km, vượt xa Tây Ban Nha (~3 nghìn km), Anh (107 km) và Mĩ." },
+      { key: "c", text: "Đoạn trích phản ánh một trong những thành tựu nổi bật về khoa học - kĩ thuật và phát triển cơ sở hạ tầng của Trung Quốc hiện nay.", ans: true, exp: "Khớp với nội dung thành tựu KH-CN (đường sắt cao tốc) của Bài 4." },
+      { key: "d", text: "Từ thực tiễn mở rộng mạng lưới đường sắt cao tốc với tốc độ nhanh, có thể rút ra bài học cho các nước đang phát triển rằng: hoàn thiện hạ tầng giao thông hiện đại là một trong những đòn bẩy quan trọng để thu hẹp khoảng cách phát triển giữa các vùng kinh tế.", ans: true, exp: "75% thành phố ≥ 500 nghìn dân được kết nối tạo đòn bẩy liên vùng." }
+    ]
+  },
+  {
+    id: 7, lesson: 5,
+    quote: "Chính quyền thực dân thường chia một nước hoặc vùng thuộc địa thành các vùng miền với các hình thức cai trị khác nhau và do đó, dân cư mỗi vùng trong một nước lại chịu nhiều hình thức cai trị khác nhau, tạo ra sự mâu thuẫn giữa họ với nhau để thực dân dễ bề cai trị... Ví dụ, khi thống trị ở Ma-lai-xi-a, Xin-ga-po và Bru-nây, thực dân Anh đã hòa trộn ba khu vực này vào nhau, sau đó chia thành bốn khu vực mới với chế độ cai trị khác nhau.",
+    cite: "(Theo Lương Ninh (Chủ biên), Lịch sử Đông Nam Á, NXB Giáo dục, 2005, tr. 233-234)",
+    items: [
+      { key: "a", text: "Đoạn trích tóm tắt quá trình thực dân Anh xâm lược một số quốc gia trong khu vực Đông Nam Á.", ans: false, exp: "Tư liệu mô tả chính sách cai trị (“chia để trị”), không phải quá trình xâm lược." },
+      { key: "b", text: "“Chính quyền thực dân thường chia một nước hoặc vùng thuộc địa thành các vùng miền với các hình thức cai trị khác nhau....” là biểu hiện rõ nét của chính sách “chia để trị”.", ans: true, exp: "Khớp định nghĩa chính sách “chia để trị” trong Bài 5." },
+      { key: "c", text: "Chính quyền thực dân chia một nước hoặc vùng thuộc địa thành các vùng miền với các hình thức cai trị khác nhau nhằm mục đích chia rẽ khối đoàn kết dân tộc ở các nước thuộc địa.", ans: true, exp: "Chia nhỏ nhằm tạo mâu thuẫn để dễ bề cai trị." },
+      { key: "d", text: "Từ thực tiễn lịch sử trên, bài học kinh nghiệm hàng đầu được rút ra cho công cuộc xây dựng và bảo vệ Tổ quốc của các nước Đông Nam Á hiện nay là phải luôn củng cố khối đại đoàn kết dân tộc, cảnh giác với mọi âm mưu chia rẽ.", ans: true, exp: "Bài học cốt lõi rút ra từ chính sách “chia để trị”." }
+    ]
+  },
+  {
+    id: 8, lesson: 5,
+    quote: "Từ năm 1892, Ra-ma V tiến hành cuộc cải cách hành chính. Sau khi cử nhiều đoàn đi nghiên cứu thể chế của một số nước châu Âu, giai cấp thống trị Xiêm coi mô hình nhà nước quân chủ lập hiến của đế quốc Đức là phù hợp với tình hình Xiêm. Vua vẫn là người có quyền lực tối cao trong toàn quốc. Bên cạnh vua có Hội đồng nhà nước đóng vai trò cơ quan tư vấn, khởi thảo luật pháp. Bộ máy hành pháp của triều đình được thay thế bằng Hội đồng Chính phủ gồm 12 bộ trưởng.",
+    cite: "(Vũ Dương Ninh, Lịch sử Vương quốc Thái Lan, NXB Giáo dục, 1994, tr.92)",
+    items: [
+      { key: "a", text: "Đoạn trích cung cấp thông tin về cải cách của vua Ra-ma V trên tất cả mọi lĩnh vực.", ans: false, exp: "Đoạn trích chỉ tập trung nói về cải cách hành chính/chính trị năm 1892." },
+      { key: "b", text: "Cuộc cải cách hành chính của vua Ra-ma V bắt đầu được tiến hành từ cuối thế kỉ XVIII.", ans: false, exp: "Năm 1892 thuộc cuối thế kỉ XIX, không phải thế kỉ XVIII." },
+      { key: "c", text: "Thể chế nhà nước quân chủ lập hiến mà Xiêm xây dựng từ cuộc cải cách của vua Ra - ma V là học tập theo mô hình của phương Tây.", ans: true, exp: "Học tập mô hình nhà nước quân chủ lập hiến của đế quốc Đức (châu Âu)." },
+      { key: "d", text: "Bài học lớn nhất từ cải cách của Xiêm đối với các nước châu Á cuối thế kỉ XIX là chỉ cần sao chép nguyên vẹn thể chế phương Tây mà không cần tính đến điều kiện trong nước.", ans: false, exp: "Xiêm chỉ chọn mô hình “phù hợp với tình hình Xiêm”, không sao chép rập khuôn." }
+    ]
+  }
+];
+
+const ESSAY_QUESTIONS = [
+  { id: 1, lesson: 4, q: "Trình bày những biểu hiện của sự mở rộng chủ nghĩa xã hội ở châu Á và Mỹ La-tinh sau Chiến tranh thế giới thứ hai?", rubric: ["Ở châu Á: Năm 1949, nước Cộng hòa Nhân dân Trung Hoa ra đời, lựa chọn con đường đi lên CNXH.", "Triều Tiên, Việt Nam và Lào xây dựng CNXH ở những mức độ và thời điểm khác nhau (bổ sung mốc ôn tập: VN 1954 miền Bắc, 4/1975–1976 cả nước; Lào 12/1975).", "Ở khu vực Mỹ La-tinh: Năm 1959, thắng lợi cách mạng Cu-ba đưa Cu-ba bước vào con đường CNXH (nước XHCN đầu tiên ở Mỹ La-tinh; từ 1961 xây dựng CNXH).", "CNXH từ châu Âu đã mở rộng sang châu Á và Mỹ La-tinh, trở thành một hệ thống có phạm vi ảnh hưởng rộng lớn trên thế giới."] },
+  { id: 2, lesson: 5, q: "Theo em, điểm chung của chính sách thống trị thực dân ở Đông Nam Á là gì?", rubric: ["Khai thác kinh tế triệt để: cướp ruộng đất lập đồn điền, bóc lột sức người, khai thác cạn kiệt tài nguyên thiên nhiên, thuế khóa nặng nề.", "Biến các nước Đông Nam Á thành thị trường độc chiếm tiêu thụ hàng hóa của chính quốc, cung cấp nguyên liệu cho chính quốc.", "Đàn áp phong trào đấu tranh của các tầng lớp nhân dân.", "Chia rẽ các dân tộc với chính sách “Chia để trị”."] },
+  { id: 3, lesson: 5, q: "Từ cuộc cải cách ở Xiêm, em hãy liên hệ và rút ra bài học Việt Nam vận dụng được gì trong công cuộc đối ngoại của Việt Nam ở bối cảnh hiện nay?", rubric: ["Xây dựng quan hệ đối ngoại linh hoạt và đa phương.", "Duy trì chính sách đối ngoại độc lập tự chủ.", "Chủ động hội nhập quốc tế.", "Khéo léo trong việc cân bằng giữa các cường quốc.", "Ứng dụng công nghệ và đổi mới sáng tạo trong đối ngoại.", "Tập trung vào bảo vệ lợi ích quốc gia trong các tranh chấp quốc tế."] },
+  { id: 4, lesson: 4, q: "Trình bày sự phát triển của chủ nghĩa xã hội ở Đông Âu sau Chiến tranh thế giới thứ hai?", rubric: ["Giai đoạn 1945 - 1949: Hoàn thành cách mạng dân chủ nhân dân, thành lập nhà nước dân chủ nhân dân (nêu thêm ví dụ Ba Lan/Ru-ma-ni 1944; Hung-ga-ri/Tiệp Khắc/Nam Tư/An-ba-ni 1945; Bun-ga-ri 1946; CHDC Đức 1949).", "Tiến lên xây dựng CNXH và thực hiện nhiệm vụ của cách mạng dân chủ nhân dân (cải cách ruộng đất, quốc hữu hóa xí nghiệp, quyền tự do dân chủ).", "Giai đoạn 1950 - những năm 1970 (phần lý thuyết ghi từ 1949 đến giữa những năm 70): giai đoạn phát triển công cuộc xây dựng CNXH ở Đông Âu.", "Đạt nhiều thành tựu về kinh tế, công nghiệp, nông nghiệp, khoa học - kĩ thuật và giáo dục."] },
+  { id: 5, lesson: 5, q: "Theo em, những chính sách cai trị của thực dân phương Tây ở Đông Nam Á đã tác động như thế nào đối với các nước trong khu vực? (chọn 1 chuyển biến về chính trị hoặc kinh tế để phân tích tính tích cực và tiêu cực)", rubric: ["[Chính trị - Tích cực] Một số yếu tố tích cực về hệ thống pháp luật, quản lí hành chính,... được du nhập vào Đông Nam Á.", "[Chính trị - Tiêu cực] Từ quốc gia độc lập, có chủ quyền thành thuộc địa hoặc lệ thuộc chính trị; quyền lực nằm trong tay thực dân; một bộ phận phong kiến thành tay sai; khối đoàn kết dân tộc bị rạn nứt.", "[Kinh tế - Tích cực] Phương thức sản xuất TBCN từng bước được du nhập, tiến bộ hơn phong kiến (xuất hiện ngành kinh tế mới, đô thị hiện đại, trung tâm công nghiệp lớn...).", "[Kinh tế - Tiêu cực] Tài nguyên vơi cạn, nhân công bị bóc lột kiệt quệ; thành thị trường cung cấp nguyên - nhiên liệu và tiêu thụ độc chiếm; kinh tế bị kìm hãm, phụ thuộc, phát triển cục bộ, thiếu đồng bộ, mất cân đối."] },
+  { id: 6, lesson: 4, q: "Là một học sinh THPT có thể làm gì để đóng góp vào công cuộc xây dựng chủ nghĩa xã hội ở Việt Nam hiện nay?", rubric: ["Tích cực học tập, rèn luyện đạo đức, lối sống lành mạnh, trở thành công dân có tri thức, có trách nhiệm.", "Chấp hành tốt chủ trương, chính sách của Đảng và pháp luật của Nhà nước, nội quy nhà trường; sống trung thực, đoàn kết, nhân ái.", "Tham gia các phong trào Đoàn, tình nguyện, bảo vệ môi trường, góp phần xây dựng cộng đồng văn minh, bền vững.", "Giữ gìn, phát huy bản sắc văn hóa dân tộc, đồng thời tiếp thu có chọn lọc tinh hoa nhân loại trong thời kì hội nhập.", "Tuyên truyền, lan tỏa tinh thần yêu nước và lý tưởng XHCN đến bạn bè, người thân.", "Phê phán, đấu tranh với những hành vi đi ngược lại lợi ích quốc gia, dân tộc."] }
+];
+
+const FLASHCARDS_DATA = [
+  { tag: "Bài 4", front: "1944", back: "Ba Lan và Ru-ma-ni thành lập nhà nước dân chủ nhân dân đầu tiên ở Đông Âu." },
+  { tag: "Bài 4", front: "1945", back: "Hung-ga-ri, Tiệp Khắc, Nam Tư, An-ba-ni thành lập nhà nước dân chủ nhân dân." },
+  { tag: "Bài 4", front: "1946", back: "Cộng hòa Nhân dân Bun-ga-ri được thành lập." },
+  { tag: "Bài 4", front: "1949", back: "CHDC Đức thành lập & CHND Trung Hoa thành lập (đi lên CNXH)." },
+  { tag: "Bài 4", front: "1954", back: "Miền Bắc Việt Nam giải phóng, đi lên xây dựng CNXH." },
+  { tag: "Bài 4", front: "1959 & 1961", back: "1959: Cách mạng Cu-ba thắng lợi. 1961: Cu-ba bước vào thời kì xây dựng CNXH." },
+  { tag: "Bài 4", front: "4/1975 & 1976", back: "4/1975: Giải phóng hoàn toàn miền Nam. 1976: Thống nhất VN về mặt nhà nước." },
+  { tag: "Bài 4", front: "12/1975", back: "Nước CHDCND Lào chính thức thành lập, đi lên xây dựng CNXH." },
+  { tag: "Bài 4", front: "12/1978", back: "Trung Quốc bắt đầu cải cách – mở cửa (kinh tế thị trường XHCN)." },
+  { tag: "Bài 4", front: "1986", back: "Việt Nam và Lào cùng bắt đầu đường lối Đổi mới." },
+  { tag: "Bài 4", front: "1989 & 1990", back: "1989: Bức tường Béc-lin sụp đổ. 1990: Thống nhất nước Đức." },
+  { tag: "Bài 4", front: "12/1991", back: "Liên bang Xô viết tan rã sau hơn 70 năm tồn tại." },
+  { tag: "Bài 4", front: "2003", back: "Trung Quốc phóng thành công tàu Thần Châu 5 (nước thứ 3 có người bay vào vũ trụ)." },
+  { tag: "Bài 4", front: "2010 & 2021 (TQ)", back: "2010: GDP đứng thứ 2 thế giới. 2021: GDP đạt 114 nghìn tỉ nhân dân tệ." },
+  { tag: "Bài 4", front: "9,5% vs 2,9%", back: "Tăng trưởng GDP bình quân Trung Quốc (1980–2017) so với trung bình thế giới." },
+  { tag: "Bài 5", front: "Đầu TK XVI", back: "Phương Tây bắt đầu xâm nhập Đông Nam Á (buôn bán, truyền giáo)." },
+  { tag: "Bài 5", front: "1824 – 1885", back: "Thực dân Anh thôn tính Miến Điện (My-an-ma) trong hơn 60 năm." },
+  { tag: "Bài 5", front: "1851 & 1868", back: "1851: Vua Ra-ma IV cải cách mở cửa. 1868: Vua Ra-ma V đẩy mạnh cải cách toàn diện." },
+  { tag: "Bài 5", front: "1858 – 1893", back: "Pháp hoàn thành xâm chiếm 3 nước Đông Dương (VN, Lào, Cam-pu-chia)." },
+  { tag: "Bài 5", front: "1874", back: "Xiêm miễn trừ và giảm thuế nông nghiệp." },
+  { tag: "Bài 5", front: "1892", back: "Ra-ma V cải cách hành chính theo mô hình phương Tây (quân chủ lập hiến Đức)." },
+  { tag: "Bài 5", front: "1897 & 1898", back: "1897: Ra-ma V công du châu Âu. 1898: GD đầu tiên Xiêm & Chiến tranh Mỹ–TBN (Phi-líp-pin → Mỹ)." },
+  { tag: "Bài 5", front: "1907 & 1909", back: "1907: Xiêm cắt Lào/CPC cho Pháp. 1909: Xiêm cắt Mã Lai cho Anh." }
+];
+
+// ==================== 2. TIỆN ÍCH, STORAGE & TRẠNG THÁI ====================
+const LETTERS = ["A", "B", "C", "D"];
+function fisherYates(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function tfScoreGDPT(c) {
+  return c === 4 ? 1.0 : c === 3 ? 0.5 : c === 2 ? 0.25 : c === 1 ? 0.1 : 0;
+}
+
+const TABS = [
+  { id: "core", label: "Phần I: MCQ Gốc (16)", short: "16" },
+  { id: "ext", label: "Mở rộng Lý thuyết & Mốc TG (60)", short: "60" },
+  { id: "tf", label: "Phần II: Đúng / Sai (8 câu – 32 ý)", short: "32 ý" },
+  { id: "essay", label: "Phần III: Tự luận (6 câu)", short: "6" },
+  { id: "mock", label: "Thi thử 45 phút", short: "Thi" },
+  { id: "notes", label: "Timeline & Tóm tắt", short: "SVG" }
+];
+
+const state = {
+  tab: "core",
+  filter: "all",
+  extTopic: "all",
+  shuffleQuestions: false,
+  coreList: [],
+  extList: [],
+  tfList: [],
+  mcqAnswers: {},
+  tfAnswers: {},
+  essayDraft: {},
+  essayChecks: {},
+  essayOpen: {},
+  // Mock exam
+  mockTfCount: 3,
+  mockData: null,
+  mockMcqAns: {},
+  mockTfAns: {},
+  mockEssayChecks: {},
+  mockEssayOpen: {},
+  mockEssayDraft: {},
+  mockSubmitted: false,
+  timerOn: false,
+  timerSec: 45 * 60,
+  timerInterval: null,
+  // Flashcards
+  fcList: FLASHCARDS_DATA.slice(),
+  fcIdx: 0,
+  fcFlipped: false
+};
+
+function saveProgress() {
+  try {
+    localStorage.setItem("ls11_v2_progress", JSON.stringify({
+      mcqAnswers: state.mcqAnswers,
+      tfAnswers: state.tfAnswers,
+      essayDraft: state.essayDraft,
+      essayChecks: state.essayChecks
+    }));
+  } catch (e) {}
+}
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem("ls11_v2_progress");
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d.mcqAnswers) state.mcqAnswers = d.mcqAnswers;
+    if (d.tfAnswers) state.tfAnswers = d.tfAnswers;
+    if (d.essayDraft) state.essayDraft = d.essayDraft;
+    if (d.essayChecks) state.essayChecks = d.essayChecks;
+  } catch (e) {}
+}
+
+function prepareMcqList(source, shuffleQ) {
+  const items = source.map(q => ({ ...q, shuffledOptions: fisherYates(q.options) }));
+  return shuffleQ ? fisherYates(items) : items;
+}
+function initLists() {
+  state.coreList = prepareMcqList(MCQ_CORE, state.shuffleQuestions);
+  state.extList = prepareMcqList(MCQ_EXT, state.shuffleQuestions);
+  state.tfList = state.shuffleQuestions ? fisherYates(TF_QUESTIONS) : TF_QUESTIONS.slice();
+}
+
+function generateMockExam() {
+  // Blueprint: 16 Theory MCQs (2.0đ) + 8 Core MCQs (1.0đ) + 3 or 4 T/F + 2 Essays (3.0đ)
+  const t16 = fisherYates(MCQ_EXT).slice(0, 16).map(q => ({ ...q, badge: "Lý thuyết (0.125đ)", pts: 0.125, shuffledOptions: fisherYates(q.options) }));
+  const c8 = fisherYates(MCQ_CORE).slice(0, 8).map(q => ({ ...q, badge: "MCQ gốc (0.125đ)", pts: 0.125, shuffledOptions: fisherYates(q.options) }));
+  const tfN = fisherYates(TF_QUESTIONS).slice(0, state.mockTfCount);
+  const e2 = fisherYates(ESSAY_QUESTIONS).slice(0, 2);
+  state.mockData = { mcqs: [...t16, ...c8], tfs: tfN, essays: e2 };
+  state.mockMcqAns = {};
+  state.mockTfAns = {};
+  state.mockEssayChecks = {};
+  state.mockEssayOpen = {};
+  state.mockEssayDraft = {};
+  state.mockSubmitted = false;
+  resetTimer(false);
+}
+
+// ==================== 3. THEME & MOBILE BAR ====================
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  try { localStorage.setItem("ls11_theme", t); } catch (e) {}
+}
+function toggleTheme() {
+  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+}
+(function () {
+  try { const s = localStorage.getItem("ls11_theme"); if (s) applyTheme(s); } catch (e) {}
+})();
+
+let lastScrollY = window.scrollY;
+window.addEventListener("scroll", () => {
+  const bar = document.getElementById("mobileTopbar");
+  const drawer = document.getElementById("mobileDrawer");
+  if (!bar || drawer.classList.contains("open")) return;
+  const curY = window.scrollY;
+  if (curY > lastScrollY && curY > 90) bar.classList.add("hidden-bar");
+  else bar.classList.remove("hidden-bar");
+  lastScrollY = curY;
+}, { passive: true });
+
+document.getElementById("mMenuBtn").addEventListener("click", () => {
+  const d = document.getElementById("mobileDrawer");
+  const open = d.classList.toggle("open");
+  document.getElementById("mMenuBtn").textContent = open ? "✕" : "≡";
+});
+document.getElementById("mThemeBtn").addEventListener("click", toggleTheme);
+document.getElementById("dThemeBtn").addEventListener("click", toggleTheme);
+
+// ==================== 4. TIMER ====================
+function formatTime(sec) {
+  return `${Math.floor(sec / 60).toString().padStart(2, "0")}:${(sec % 60).toString().padStart(2, "0")}`;
+}
+function resetTimer(start) {
+  if (state.timerInterval) clearInterval(state.timerInterval);
+  state.timerInterval = null;
+  state.timerSec = 45 * 60;
+  state.timerOn = !!start;
+  if (start) {
+    state.timerInterval = setInterval(() => {
+      if (state.timerSec > 0) {
+        state.timerSec--;
+        const el = document.getElementById("mockTimerVal");
+        if (el) el.textContent = formatTime(state.timerSec);
+      } else {
+        clearInterval(state.timerInterval);
+        state.timerOn = false;
+      }
+    }, 1000);
+  }
+}
+
+// ==================== 5. RENDER ====================
+function renderTabs() {
+  const sideHtml = TABS.map(t => `
+    <button class="tab-btn ${state.tab === t.id ? "active" : ""}" onclick="switchTab('${t.id}')">
+      <span>${t.label}</span>
+      <span class="badge">${t.short}</span>
+    </button>
+  `).join("");
+  document.getElementById("dNavTabs").innerHTML = sideHtml;
+  document.getElementById("mNavTabs").innerHTML = sideHtml;
+
+  document.getElementById("topTabsBar").innerHTML = TABS.map(t => `
+    <button class="top-tab-pill ${state.tab === t.id ? "active" : ""}" onclick="switchTab('${t.id}')">
+      ${t.label}
+    </button>
+  `).join("");
+}
+
+function switchTab(id) {
+  state.tab = id;
+  state.filter = "all";
+  if (id === "mock" && !state.mockData) generateMockExam();
+  const d = document.getElementById("mobileDrawer");
+  if (d.classList.contains("open")) {
+    d.classList.remove("open");
+    document.getElementById("mMenuBtn").textContent = "≡";
+  }
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderFilters() {
+  const fb = document.getElementById("filterBar");
+  if (state.tab === "notes" || state.tab === "mock" || state.tab === "essay") {
+    fb.innerHTML = "";
+    return;
+  }
+  let html = "";
+  if (state.tab === "ext") {
+    const topics = [
+      { id: "all", label: "Tất cả (60)" },
+      { id: "moc", label: "Mốc thời gian" },
+      { id: "b4", label: "Bài 4: CNXH" },
+      { id: "b5", label: "Bài 5: ĐNÁ & Xiêm" }
+    ];
+    html += topics.map(t => `<button class="filter-pill ${state.extTopic === t.id ? "active" : ""}" onclick="setExtTopic('${t.id}')">${t.label}</button>`).join("");
+  }
+  const states = [
+    { id: "all", label: "Tất cả trạng thái" },
+    { id: "unanswered", label: "Chưa làm" },
+    { id: "wrong", label: "Làm sai" }
+  ];
+  html += states.map(f => `<button class="filter-pill ${state.filter === f.id ? "active" : ""}" onclick="setFilter('${f.id}')">${f.label}</button>`).join("");
+  fb.innerHTML = html;
+}
+
+function setFilter(f) { state.filter = f; renderAll(); }
+function setExtTopic(t) { state.extTopic = t; renderAll(); }
+
+function getMcqStats(list, ansMap) {
+  let c = 0, w = 0;
+  list.forEach(q => {
+    const p = ansMap[q.id];
+    if (p !== undefined) {
+      if (q.shuffledOptions[p].correct) c++; else w++;
+    }
+  });
+  return { total: list.length, correct: c, wrong: w, left: list.length - c - w };
+}
+function getTfStats(list, ansMap) {
+  let c = 0, w = 0, gdpt = 0;
+  list.forEach(q => {
+    let qc = 0;
+    q.items.forEach(it => {
+      const v = ansMap[`${q.id}_${it.key}`];
+      if (v !== undefined) { if (v === it.ans) { c++; qc++; } else w++; }
+    });
+    gdpt += tfScoreGDPT(qc);
+  });
+  const total = list.length * 4;
+  return { total, correct: c, wrong: w, left: total - c - w, gdpt, linear: c * 0.25 };
+}
+
+function updateStatsAndPalette() {
+  let total = 0, correct = 0, wrong = 0, left = 0, scoreText = "Điểm: 0.00";
+  const pal = document.getElementById("dPalette");
+  const palSec = document.getElementById("paletteSection");
+  let palHtml = "";
+
+  if (state.tab === "core" || state.tab === "ext") {
+    const list = state.tab === "core" ? state.coreList : state.extList;
+    const s = getMcqStats(list, state.mcqAnswers);
+    total = s.total; correct = s.correct; wrong = s.wrong; left = s.left;
+    const sc = total ? (correct * (10 / total)).toFixed(2) : "0.00";
+    scoreText = `Điểm (thang 10): ${sc}`;
+    palSec.style.display = "block";
+    palHtml = list.map((q, i) => {
+      const p = state.mcqAnswers[q.id];
+      const cls = p !== undefined ? (q.shuffledOptions[p].correct ? "p-correct" : "p-wrong") : "";
+      return `<button class="pal-btn ${cls}" onclick="jumpTo('q-mcq-${q.id}')">${i + 1}</button>`;
+    }).join("");
+  } else if (state.tab === "tf") {
+    const s = getTfStats(state.tfList, state.tfAnswers);
+    total = s.total; correct = s.correct; wrong = s.wrong; left = s.left;
+    scoreText = `GDPT: ${s.gdpt.toFixed(2)}đ | Đều: ${s.linear.toFixed(2)}đ`;
+    palSec.style.display = "block";
+    palHtml = state.tfList.map((q, i) => {
+      let qc = 0, answered = 0;
+      q.items.forEach(it => {
+        const v = state.tfAnswers[`${q.id}_${it.key}`];
+        if (v !== undefined) { answered++; if (v === it.ans) qc++; }
+      });
+      let cls = "";
+      if (answered === 4) cls = qc === 4 ? "p-correct" : (qc === 0 ? "p-wrong" : "p-partial");
+      else if (answered > 0) cls = "p-partial";
+      return `<button class="pal-btn ${cls}" onclick="jumpTo('q-tf-${q.id}')">C${i + 1}</button>`;
+    }).join("");
+  } else if (state.tab === "essay") {
+    total = ESSAY_QUESTIONS.length;
+    let pts = 0;
+    ESSAY_QUESTIONS.forEach(q => {
+      const hit = q.rubric.filter((_, idx) => state.essayChecks[`${q.id}_${idx}`]).length;
+      if (hit > 0) correct++;
+      pts += (hit / q.rubric.length) * 0.5;
+    });
+    left = total - correct;
+    scoreText = `Tự chấm: ${pts.toFixed(2)} / 3.00đ`;
+    palSec.style.display = "none";
+  } else if (state.tab === "mock" && state.mockData) {
+    const ms = getMcqStats(state.mockData.mcqs, state.mockMcqAns);
+    const ts = getTfStats(state.mockData.tfs, state.mockTfAns);
+    let ePts = 0;
+    state.mockData.essays.forEach(q => {
+      const hit = q.rubric.filter((_, idx) => state.mockEssayChecks[`${q.id}_${idx}`]).length;
+      ePts += (hit / q.rubric.length) * 1.5;
+    });
+    const mPts = ms.correct * 0.125;
+    const totalPts = mPts + ts.gdpt + ePts;
+    const maxPts = 3 + state.mockTfCount + 3;
+    total = ms.total + ts.total;
+    correct = ms.correct + ts.correct;
+    wrong = ms.wrong + ts.wrong;
+    left = total - correct - wrong;
+    scoreText = `Tổng: ${totalPts.toFixed(2)} / ${maxPts}.00đ`;
+    palSec.style.display = "none";
+  } else {
+    palSec.style.display = "none";
+    scoreText = "Ôn tập trực quan";
+  }
+
+  const done = correct + wrong;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("dPctText").textContent = pct + "%";
+  document.getElementById("dProgressFill").style.width = pct + "%";
+  document.getElementById("mProgressFill").style.width = pct + "%";
+  document.getElementById("dCorrect").textContent = correct;
+  document.getElementById("dWrong").textContent = wrong;
+  document.getElementById("dLeft").textContent = left;
+  document.getElementById("dScoreSummary").textContent = scoreText;
+  document.getElementById("mStatText").textContent = `Tiến độ: ${done}/${total} (${pct}%)`;
+  document.getElementById("mScoreText").textContent = scoreText;
+  if (pal) pal.innerHTML = palHtml;
+}
+
+function jumpTo(domId) {
+  const el = document.getElementById(domId);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function renderMcqCard(q, idx, ansMap, isMock, customBadge) {
+  const pick = ansMap[q.id];
+  const answered = pick !== undefined;
+  const maxLen = Math.max(...q.shuffledOptions.map(o => o.text.length));
+  const twoCol = maxLen < 58 ? "two-col" : "";
+  const correctIdx = q.shuffledOptions.findIndex(o => o.correct);
+  const correctLetter = LETTERS[correctIdx];
+  const correctText = q.shuffledOptions[correctIdx].text;
+  const isRight = answered && q.shuffledOptions[pick].correct;
+  const isMoc = q.tags && q.tags.includes("moc");
+
+  const optsHtml = q.shuffledOptions.map((opt, oi) => {
+    let cls = "";
+    if (answered) {
+      if (opt.correct) cls = "is-correct";
+      else if (oi === pick) cls = "is-wrong";
+    }
+    return `
+      <button class="opt-btn ${cls}" ${answered ? "disabled" : ""} onclick="pickMcq(${q.id}, ${oi}, ${isMock})">
+        <span class="opt-letter">${LETTERS[oi]}</span>
+        <span>${opt.text}</span>
+      </button>
+    `;
+  }).join("");
+
+  return `
+    <div class="card" id="q-mcq-${q.id}">
+      <div class="q-meta">
+        <span class="badge ${q.lesson === 4 ? "badge-b4" : "badge-b5"}">Bài ${q.lesson}</span>
+        ${isMoc ? `<span class="badge badge-moc">Mốc TG</span>` : ""}
+        ${customBadge ? `<span class="badge">${customBadge}</span>` : ""}
+        <span class="small-muted">Câu ${idx + 1}</span>
+      </div>
+      <p class="q-text">${q.q}</p>
+      <div class="options-grid ${twoCol}">${optsHtml}</div>
+      ${answered ? `
+        <div class="explain-box ${isRight ? "ok" : "err"}">
+          <strong>${isRight ? "✓ Chính xác!" : "✗ Chưa đúng."}</strong>
+          Đáp án đúng: <strong>${correctLetter}</strong> — ${correctText}
+          <div style="margin-top:4px;"><em>Giải thích:</em> ${q.exp}</div>
+        </div>
+      ` : ""}
+    </div>
+  `;
+}
+
+function renderTfCard(q, idx, ansMap, isMock) {
+  let qc = 0;
+  const itemsHtml = q.items.map(it => {
+    const k = `${q.id}_${it.key}`;
+    const pick = ansMap[k];
+    const done = pick !== undefined;
+    if (done && pick === it.ans) qc++;
+    return `
+      <div class="tf-item">
+        <p class="tf-statement"><strong>${it.key})</strong> ${it.text}</p>
+        <div class="tf-actions">
+          <button class="tf-btn ${done && pick === true ? (it.ans === true ? "picked-correct" : "picked-wrong") : (done && it.ans === true ? "picked-correct" : "")}" ${done ? "disabled" : ""} onclick="pickTf(${q.id}, '${it.key}', true, ${isMock})">✓ Đúng</button>
+          <button class="tf-btn ${done && pick === false ? (it.ans === false ? "picked-correct" : "picked-wrong") : (done && it.ans === false ? "picked-correct" : "")}" ${done ? "disabled" : ""} onclick="pickTf(${q.id}, '${it.key}', false, ${isMock})">✗ Sai</button>
+        </div>
+        ${done ? `
+          <div class="explain-box ${pick === it.ans ? "ok" : "err"}" style="margin-top:8px;">
+            <strong>${pick === it.ans ? "✓ Chính xác!" : "✗ Chưa đúng."}</strong> Đáp án: <strong>${it.ans ? "ĐÚNG" : "SAI"}</strong>. ${it.exp}
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <div class="card" id="q-tf-${q.id}">
+      <div class="q-meta">
+        <span class="badge ${q.lesson === 4 ? "badge-b4" : "badge-b5"}">Bài ${q.lesson}</span>
+        <span class="small-muted">Câu Đúng/Sai số ${idx + 1}</span>
+      </div>
+      <div class="source-quote">“${q.quote}”<span class="source-cite">${q.cite}</span></div>
+      ${itemsHtml}
+      <div class="tf-score-row">
+        <span>Số ý đúng: <strong>${qc}/4 ý</strong> (tính đều 0.25đ/ý: <strong>${(qc * 0.25).toFixed(2)}đ</strong>)</span>
+        <span>Thang GDPT 2018: <strong>${tfScoreGDPT(qc).toFixed(2)}đ</strong></span>
+      </div>
+    </div>
+  `;
+}
+
+function renderEssayCard(q, idx, isMock) {
+  const openMap = isMock ? state.mockEssayOpen : state.essayOpen;
+  const chkMap = isMock ? state.mockEssayChecks : state.essayChecks;
+  const draftMap = isMock ? state.mockEssayDraft : state.essayDraft;
+  const maxPts = isMock ? 1.5 : 0.5;
+  const hit = q.rubric.filter((_, i) => chkMap[`${q.id}_${i}`]).length;
+  const curPts = ((hit / q.rubric.length) * maxPts).toFixed(2);
+
+  return `
+    <div class="card">
+      <div class="q-meta">
+        <span class="badge ${q.lesson === 4 ? "badge-b4" : "badge-b5"}">Bài ${q.lesson}</span>
+        <span class="small-muted">Câu tự luận ${idx + 1} (${maxPts.toFixed(2)}đ)</span>
+      </div>
+      <p class="q-text">${q.q}</p>
+      <textarea class="essay-area" placeholder="Gõ dàn ý hoặc câu trả lời nháp của em vào đây..." oninput="saveDraft(${q.id}, this.value, ${isMock})">${draftMap[q.id] || ""}</textarea>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+        <button class="btn btn-primary btn-sm" onclick="toggleEssayRubric(${q.id}, ${isMock})">
+          ${openMap[q.id] ? "Ẩn đáp án mẫu" : "Hiện / Ẩn đáp án mẫu & Checklist tự chấm"}
+        </button>
+        <span class="small-muted">Tự chấm: <strong>${hit}/${q.rubric.length} ý (${curPts}đ)</strong></span>
+      </div>
+      <div class="checklist ${openMap[q.id] ? "open" : ""}">
+        ${q.rubric.map((r, i) => `
+          <label class="chk-row">
+            <input type="checkbox" ${chkMap[`${q.id}_${i}`] ? "checked" : ""} onchange="toggleEssayCheck(${q.id}, ${i}, ${isMock})">
+            <span>${r}</span>
+          </label>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function renderNotesTab() {
+  const b4Marks = [
+    { x: 60, y: 36, yr: "1944", tx: "Ba Lan, Ru-ma-ni" },
+    { x: 170, y: 148, yr: "1945", tx: "Hung, Tiệp, NT, AB" },
+    { x: 280, y: 36, yr: "1946", tx: "Bun-ga-ri" },
+    { x: 390, y: 148, yr: "1949", tx: "Đức & TQ" },
+    { x: 500, y: 36, yr: "1954", tx: "MB Việt Nam" },
+    { x: 610, y: 148, yr: "1959/61", tx: "Cu-ba" },
+    { x: 720, y: 36, yr: "1975–76", tx: "VN & Lào" },
+    { x: 830, y: 148, yr: "12/1978", tx: "TQ cải cách" },
+    { x: 940, y: 36, yr: "1986", tx: "VN/Lào đổi mới" },
+    { x: 1050, y: 148, yr: "1989–90", tx: "Berlin / Đức" },
+    { x: 1160, y: 36, yr: "12/1991", tx: "LX tan rã" },
+    { x: 1270, y: 148, yr: "2003", tx: "Thần Châu 5" },
+    { x: 1380, y: 36, yr: "2010–21", tx: "GDP #2 / 114k tỉ" }
+  ];
+  const b5Marks = [
+    { x: 70, y: 36, yr: "Đầu TK XVI", tx: "PT xâm nhập" },
+    { x: 200, y: 148, yr: "Cuối TK XVI", tx: "HL→Inđô; TBN→PLP" },
+    { x: 340, y: 36, yr: "1824–85", tx: "Anh→Miến Điện" },
+    { x: 470, y: 148, yr: "1851", tx: "Ra-ma IV" },
+    { x: 600, y: 36, yr: "1858–93", tx: "Pháp→Đông Dương" },
+    { x: 730, y: 148, yr: "1868", tx: "Ra-ma V" },
+    { x: 860, y: 36, yr: "1874", tx: "Giảm thuế NN" },
+    { x: 990, y: 148, yr: "1892", tx: "Hành chính PT" },
+    { x: 1120, y: 36, yr: "1897", tx: "Công du Âu" },
+    { x: 1250, y: 148, yr: "1898", tx: "Mỹ–TBN; GD Xiêm" },
+    { x: 1380, y: 36, yr: "1907 / 1909", tx: "Cắt Pháp / Anh" }
+  ];
+
+  const fc = state.fcList[state.fcIdx];
+  return `
+    <div class="card">
+      <h2 style="margin-top:0;">🃏 Flashcard Mốc thời gian & Số liệu (${state.fcIdx + 1}/${state.fcList.length})</h2>
+      <p class="small-muted">Chạm/nhấn vào thẻ để lật xem sự kiện chi tiết.</p>
+      <div class="flashcard-wrap">
+        <div class="flashcard ${state.fcFlipped ? "flipped" : ""}" onclick="flipCard()">
+          <div class="fc-tag">${fc.tag} • ${state.fcFlipped ? "Mặt sau (Sự kiện)" : "Mặt trước (Mốc TG / Số liệu)"}</div>
+          <div class="fc-main">${state.fcFlipped ? fc.back : fc.front}</div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn btn-sm" onclick="moveCard(-1)">◀ Trước</button>
+        <button class="btn btn-primary btn-sm" onclick="flipCard()">↻ Lật thẻ</button>
+        <button class="btn btn-sm" onclick="moveCard(1)">Tiếp ▶</button>
+        <button class="btn btn-sm" onclick="shuffleCards()">🔀 Trộn thẻ</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">📅 Timeline 1 – Bài 4: Chủ nghĩa xã hội (1944 – 2021)</h2>
+      <p class="small-muted">Cuộn ngang trên điện thoại để xem đầy đủ các mốc lịch sử.</p>
+      <div class="timeline-scroll">
+        <svg viewBox="0 0 1440 190" width="1420" height="186" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline Bài 4">
+          <line x1="30" y1="92" x2="1410" y2="92" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+          ${b4Marks.map(m => `
+            <line x1="${m.x}" y1="92" x2="${m.x}" y2="${m.y < 92 ? 60 : 124}" stroke="var(--border)" stroke-width="2"/>
+            <circle cx="${m.x}" cy="92" r="8" fill="var(--accent)" stroke="var(--card)" stroke-width="2"/>
+            <text x="${m.x}" y="${m.y}" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">${m.yr}</text>
+            <text x="${m.x}" y="${m.y + 16}" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">${m.tx}</text>
+          `).join("")}
+        </svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">📅 Timeline 2 – Bài 5: ĐNÁ & Cải cách ở Xiêm (TK XVI – 1909)</h2>
+      <div class="timeline-scroll">
+        <svg viewBox="0 0 1440 190" width="1420" height="186" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline Bài 5">
+          <line x1="30" y1="92" x2="1410" y2="92" stroke="var(--accent-2)" stroke-width="4" stroke-linecap="round"/>
+          ${b5Marks.map(m => `
+            <line x1="${m.x}" y1="92" x2="${m.x}" y2="${m.y < 92 ? 60 : 124}" stroke="var(--border)" stroke-width="2"/>
+            <circle cx="${m.x}" cy="92" r="8" fill="var(--accent-2)" stroke="var(--card)" stroke-width="2"/>
+            <text x="${m.x}" y="${m.y}" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">${m.yr}</text>
+            <text x="${m.x}" y="${m.y + 16}" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600">${m.tx}</text>
+          `).join("")}
+        </svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">🌏 Bảng tóm tắt 1: Quá trình xâm lược Đông Nam Á</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Khu vực</th><th>Nước bị xâm lược</th><th>Thực dân</th><th>Quá trình xâm lược</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="3">Đông Nam Á hải đảo</td><td>In-đô-nê-xi-a</td><td>Hà Lan</td><td>Cuối TK XVI bắt đầu xâm nhập; đến TK XIX hoàn thành xâm lược và thống trị.</td></tr>
+            <tr><td>Phi-líp-pin</td><td>Tây Ban Nha, sau là Mỹ</td><td>Từ TK XVI là thuộc địa TBN; sau chiến tranh Mỹ–TBN (1898) chuyển sang Mỹ.</td></tr>
+            <tr><td>Ma-lai-xi-a, Xin-ga-po, Bru-nây</td><td>Anh</td><td>Cuối TK XIX – đầu TK XX toàn bộ rơi vào tay Anh.</td></tr>
+            <tr><td rowspan="3">Đông Nam Á lục địa</td><td>Miến Điện (My-an-ma)</td><td>Anh</td><td>Trải qua hơn 60 năm (1824 – 1885), Anh thôn tính Miến Điện.</td></tr>
+            <tr><td>3 nước Đông Dương (VN, Lào, Cam-pu-chia)</td><td>Pháp</td><td>Chiến tranh kéo dài gần nửa thế kỉ (1858 – 1893).</td></tr>
+            <tr><td>Vương quốc Xiêm (Thái Lan)</td><td>—</td><td>Giữ được độc lập nhưng lệ thuộc, là “vùng đệm” giữa Anh và Pháp.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">⚙️ Bảng tóm tắt 2: Công cuộc cải cách ở Xiêm</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Lĩnh vực</th><th>Nội dung cải cách tiêu biểu</th></tr></thead>
+          <tbody>
+            <tr><td>Kinh tế</td><td>Miễn trừ và giảm thuế nông nghiệp (1874), quy định quản lý ruộng đất hiện đại (đầu TK XX); khuyến khích đầu tư công nghiệp, đường sắt → Băng Cốc thành trung tâm buôn bán.</td></tr>
+            <tr><td>Hành chính</td><td>Từ năm 1892, Ra-ma V cải cách hành chính theo mô hình phương Tây (quân chủ lập hiến Đức).</td></tr>
+            <tr><td>Giáo dục</td><td>Công bố chương trình giáo dục đầu tiên ở Xiêm (1898).</td></tr>
+            <tr><td>Ngoại giao</td><td>Công du châu Âu (1897) xóa bỏ hiệp ước bất bình đẳng; cắt nhượng vùng ảnh hưởng ở Lào, Cam-pu-chia cho Pháp (1907) và Mã Lai cho Anh (1909).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderAll() {
+  renderTabs();
+  renderFilters();
+  const vc = document.getElementById("viewContainer");
+
+  if (state.tab === "core") {
+    const list = state.coreList.filter(q => {
+      if (state.filter === "unanswered") return state.mcqAnswers[q.id] === undefined;
+      if (state.filter === "wrong") return state.mcqAnswers[q.id] !== undefined && !q.shuffledOptions[state.mcqAnswers[q.id]].correct;
+      return true;
+    });
+    vc.innerHTML = `<div class="section-header"><h2>Phần I: 16 Câu Trắc nghiệm Gốc (Đề cương)</h2></div>` +
+      (list.length ? list.map((q, i) => renderMcqCard(q, i, state.mcqAnswers, false, "MCQ gốc")).join("") : `<div class="card empty-state">Không có câu hỏi nào phù hợp với bộ lọc hiện tại.</div>`);
+  } else if (state.tab === "ext") {
+    const list = state.extList.filter(q => {
+      if (state.extTopic !== "all" && (!q.tags || !q.tags.includes(state.extTopic))) return false;
+      if (state.filter === "unanswered") return state.mcqAnswers[q.id] === undefined;
+      if (state.filter === "wrong") return state.mcqAnswers[q.id] !== undefined && !q.shuffledOptions[state.mcqAnswers[q.id]].correct;
+      return true;
+    });
+    vc.innerHTML = `<div class="section-header"><h2>Mở rộng Lý thuyết & Mốc thời gian (${list.length}/60 câu)</h2></div>` +
+      (list.length ? list.map((q, i) => renderMcqCard(q, i, state.mcqAnswers, false, "Mở rộng")).join("") : `<div class="card empty-state">Không có câu hỏi nào phù hợp với bộ lọc hiện tại.</div>`);
+  } else if (state.tab === "tf") {
+    const list = state.tfList.filter(q => {
+      if (state.filter === "unanswered") return q.items.some(it => state.tfAnswers[`${q.id}_${it.key}`] === undefined);
+      if (state.filter === "wrong") return q.items.some(it => state.tfAnswers[`${q.id}_${it.key}`] !== undefined && state.tfAnswers[`${q.id}_${it.key}`] !== it.ans);
+      return true;
+    });
+    vc.innerHTML = `<div class="section-header"><h2>Phần II: Trắc nghiệm Đúng / Sai (8 câu – 32 ý)</h2></div>` +
+      (list.length ? list.map((q, i) => renderTfCard(q, i, state.tfAnswers, false)).join("") : `<div class="card empty-state">Không có câu tư liệu nào phù hợp với bộ lọc hiện tại.</div>`);
+  } else if (state.tab === "essay") {
+    vc.innerHTML = `<div class="section-header"><h2>Phần III: Tự luận & Checklist Tự chấm (6 câu – 3.0đ)</h2></div>` +
+      ESSAY_QUESTIONS.map((q, i) => renderEssayCard(q, i, false)).join("");
+  } else if (state.tab === "mock") {
+    if (!state.mockData) generateMockExam();
+    const { mcqs, tfs, essays } = state.mockData;
+    const ms = getMcqStats(mcqs, state.mockMcqAns);
+    const ts = getTfStats(tfs, state.mockTfAns);
+    let ePts = 0;
+    essays.forEach(q => {
+      const hit = q.rubric.filter((_, i) => state.mockEssayChecks[`${q.id}_${i}`]).length;
+      ePts += (hit / q.rubric.length) * 1.5;
+    });
+    const mPts = ms.correct * 0.125;
+    const maxPts = 3 + state.mockTfCount + 3;
+
+    vc.innerHTML = `
+      <div class="card">
+        <div class="section-header" style="margin-bottom:8px;">
+          <h2 style="margin:0;">🎲 Thi thử 45 phút (Theo cấu trúc đề cương)</h2>
+          <div class="timer-pill" id="mockTimerVal">${formatTime(state.timerSec)}</div>
+        </div>
+        <p class="small-muted" style="margin:0 0 10px;">
+          Cấu trúc: <strong>16 MCQ Lý thuyết (2.0đ) + 8 MCQ Gốc (1.0đ)</strong> + <strong>${state.mockTfCount} câu Đúng/Sai (${state.mockTfCount}.0đ)</strong> + <strong>2 Tự luận (3.0đ)</strong>.
+        </p>
+        <div class="action-row">
+          <button class="btn ${state.mockTfCount === 3 ? "btn-primary" : ""} btn-sm" onclick="setMockTfCount(3)">3 câu Đ/S (3+3+3=9đ)</button>
+          <button class="btn ${state.mockTfCount === 4 ? "btn-primary" : ""} btn-sm" onclick="setMockTfCount(4)">4 câu Đ/S (3+4+3=10đ)</button>
+          <button class="btn btn-sm" onclick="toggleTimer()">${state.timerOn ? "⏸ Tạm dừng" : "▶ Bắt đầu 45p"}</button>
+          <button class="btn btn-sm" onclick="resetTimer(false); renderAll();">↺ Reset giờ</button>
+          <button class="btn btn-primary btn-sm" onclick="submitMock()">✔ Nộp bài & Chấm điểm</button>
+          <button class="btn btn-sm" onclick="newMockExam()">🔄 Bốc đề mới</button>
+        </div>
+      </div>
+      ${state.mockSubmitted ? `
+        <div class="summary-panel">
+          <h3>📊 Kết quả bài thi thử</h3>
+          <p style="margin:4px 0;">• <strong>Phần I (MCQ 24 câu):</strong> ${ms.correct}/24 câu đúng = <strong>${mPts.toFixed(2)} / 3.00đ</strong></p>
+          <p style="margin:4px 0;">• <strong>Phần II (Đúng/Sai ${state.mockTfCount} câu):</strong> ${ts.correct}/${ts.total} ý đúng — GDPT 2018: <strong>${ts.gdpt.toFixed(2)} / ${state.mockTfCount}.00đ</strong></p>
+          <p style="margin:4px 0;">• <strong>Phần III (Tự luận tự chấm 2 câu):</strong> <strong>${ePts.toFixed(2)} / 3.00đ</strong></p>
+          <p style="margin:8px 0 0; font-size:1.1rem;"><strong>TỔNG ĐIỂM: ${(mPts + ts.gdpt + ePts).toFixed(2)} / ${maxPts}.00đ</strong></p>
+        </div>
+      ` : ""}
+      <h3>A. Trắc nghiệm nhiều lựa chọn (24 câu – 3.0đ)</h3>
+      ${mcqs.map((q, i) => renderMcqCard(q, i, state.mockMcqAns, true, q.badge)).join("")}
+      <h3>B. Trắc nghiệm Đúng / Sai (${state.mockTfCount} câu – ${state.mockTfCount}.0đ)</h3>
+      ${tfs.map((q, i) => renderTfCard(q, i, state.mockTfAns, true)).join("")}
+      <h3>C. Tự luận tự chấm (2 câu – 3.0đ)</h3>
+      ${essays.map((q, i) => renderEssayCard(q, i, true)).join("")}
+    `;
+  } else if (state.tab === "notes") {
+    vc.innerHTML = renderNotesTab();
+  }
+
+  updateStatsAndPalette();
+}
+
+// ==================== 6. TƯƠNG TÁC ====================
+function pickMcq(id, optIdx, isMock) {
+  if (isMock) state.mockMcqAns[id] = optIdx;
+  else { state.mcqAnswers[id] = optIdx; saveProgress(); }
+  renderAll();
+}
+function pickTf(qid, key, val, isMock) {
+  if (isMock) state.mockTfAns[`${qid}_${key}`] = val;
+  else { state.tfAnswers[`${qid}_${key}`] = val; saveProgress(); }
+  renderAll();
+}
+function saveDraft(qid, val, isMock) {
+  if (isMock) state.mockEssayDraft[qid] = val;
+  else { state.essayDraft[qid] = val; saveProgress(); }
+}
+function toggleEssayRubric(qid, isMock) {
+  if (isMock) state.mockEssayOpen[qid] = !state.mockEssayOpen[qid];
+  else state.essayOpen[qid] = !state.essayOpen[qid];
+  renderAll();
+}
+function toggleEssayCheck(qid, idx, isMock) {
+  const k = `${qid}_${idx}`;
+  if (isMock) state.mockEssayChecks[k] = !state.mockEssayChecks[k];
+  else { state.essayChecks[k] = !state.essayChecks[k]; saveProgress(); }
+  renderAll();
+}
+function setMockTfCount(n) { state.mockTfCount = n; generateMockExam(); renderAll(); }
+function newMockExam() { generateMockExam(); renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function submitMock() {
+  state.mockSubmitted = true;
+  if (state.timerInterval) clearInterval(state.timerInterval);
+  state.timerOn = false;
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function toggleTimer() {
+  if (state.timerOn) {
+    clearInterval(state.timerInterval);
+    state.timerOn = false;
+  } else {
+    state.timerOn = true;
+    state.timerInterval = setInterval(() => {
+      if (state.timerSec > 0) {
+        state.timerSec--;
+        const el = document.getElementById("mockTimerVal");
+        if (el) el.textContent = formatTime(state.timerSec);
+      } else {
+        clearInterval(state.timerInterval);
+        state.timerOn = false;
+      }
+    }, 1000);
+  }
+  renderAll();
+}
+function flipCard() { state.fcFlipped = !state.fcFlipped; renderAll(); }
+function moveCard(delta) {
+  state.fcIdx = (state.fcIdx + delta + state.fcList.length) % state.fcList.length;
+  state.fcFlipped = false;
+  renderAll();
+}
+function shuffleCards() {
+  state.fcList = fisherYates(FLASHCARDS_DATA);
+  state.fcIdx = 0;
+  state.fcFlipped = false;
+  renderAll();
+}
+
+function handleShuffleAll() {
+  initLists();
+  if (state.tab === "mock") generateMockExam();
+  else if (state.tab === "core") state.coreList.forEach(q => delete state.mcqAnswers[q.id]);
+  else if (state.tab === "ext") state.extList.forEach(q => delete state.mcqAnswers[q.id]);
+  saveProgress();
+  renderAll();
+}
+function handleResetTab() {
+  if (state.tab === "core") state.coreList.forEach(q => delete state.mcqAnswers[q.id]);
+  else if (state.tab === "ext") state.extList.forEach(q => delete state.mcqAnswers[q.id]);
+  else if (state.tab === "tf") state.tfAnswers = {};
+  else if (state.tab === "essay") { state.essayChecks = {}; state.essayDraft = {}; state.essayOpen = {}; }
+  else if (state.tab === "mock") generateMockExam();
+  saveProgress();
+  renderAll();
+}
+
+["dShuffleBtn", "mShuffleBtn"].forEach(id => document.getElementById(id).addEventListener("click", handleShuffleAll));
+["dResetBtn", "mResetBtn"].forEach(id => document.getElementById(id).addEventListener("click", handleResetTab));
+["dShuffleQChk", "mShuffleQChk"].forEach(id => {
+  document.getElementById(id).addEventListener("change", (e) => {
+    state.shuffleQuestions = e.target.checked;
+    document.getElementById("dShuffleQChk").checked = state.shuffleQuestions;
+    document.getElementById("mShuffleQChk").checked = state.shuffleQuestions;
+    initLists();
+    renderAll();
+  });
+});
+
+// Khởi động ứng dụng
+loadProgress();
+initLists();
+renderAll();
+</script>
+</body>
+</html>
